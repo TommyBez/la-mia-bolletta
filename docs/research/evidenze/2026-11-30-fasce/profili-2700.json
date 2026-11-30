@@ -1,0 +1,102 @@
+{
+  "A": {
+    "kWh_F1_F2_F3": [
+      2400,
+      150,
+      150
+    ],
+    "spesa_annua_in_graduatoria_euro": {
+      "ForGreen": 1052.61,
+      "Ecogreen": 1065.54,
+      "Illumia": 1092.21,
+      "Astea": 1252.26
+    }
+  },
+  "B": {
+    "kWh_F1_F2_F3": [
+      150,
+      2400,
+      150
+    ],
+    "spesa_annua_in_graduatoria": [
+      {
+        "codice": "014830ESVFL02XXSHTDF2726SDBAPNXX",
+        "nome": "WeForGreen EcoHome Luce - Prosumer DOM",
+        "importo": "€ 1.031,85 annui"
+      },
+      {
+        "codice": "028866ESVFP01XXPL166491567262400",
+        "nome": "PLACET Variabile",
+        "importo": "€ 1.044,79 annui"
+      },
+      {
+        "codice": "000155ESVFL10XXZZ03855Z261111E2A",
+        "nome": "Luce Flex",
+        "importo": "€ 1.071,45 annui"
+      },
+      {
+        "codice": "001046ESVFL01XXGIUE1AB2261261029",
+        "nome": "GIUSTA LUCE BIO DOMESTICA",
+        "importo": "€ 1.231,50 annui"
+      }
+    ]
+  },
+  "C": {
+    "kWh_F1_F2_F3": [
+      150,
+      150,
+      2400
+    ],
+    "spesa_annua_in_graduatoria": [
+      {
+        "codice": "014830ESVFL02XXSHTDF2726SDBAPNXX",
+        "nome": "WeForGreen EcoHome Luce - Prosumer DOM",
+        "importo": "€ 1.031,85 annui"
+      },
+      {
+        "codice": "028866ESVFP01XXPL166491567262400",
+        "nome": "PLACET Variabile",
+        "importo": "€ 1.044,79 annui"
+      },
+      {
+        "codice": "000155ESVFL10XXZZ03855Z261111E2A",
+        "nome": "Luce Flex",
+        "importo": "€ 1.071,45 annui"
+      },
+      {
+        "codice": "001046ESVFL01XXGIUE1AB2261261029",
+        "nome": "GIUSTA LUCE BIO DOMESTICA",
+        "importo": "€ 1.231,50 annui"
+      }
+    ]
+  },
+  "D": {
+    "kWh_F1_F2_F3": [
+      891,
+      837,
+      972
+    ],
+    "spesa_annua_in_graduatoria": [
+      {
+        "codice": "014830ESVFL02XXSHTDF2726SDBAPNXX",
+        "nome": "WeForGreen EcoHome Luce - Prosumer DOM",
+        "importo": "€ 1.038,69 annui"
+      },
+      {
+        "codice": "028866ESVFP01XXPL166491567262400",
+        "nome": "PLACET Variabile",
+        "importo": "€ 1.051,62 annui"
+      },
+      {
+        "codice": "000155ESVFL10XXZZ03855Z261111E2A",
+        "nome": "Luce Flex",
+        "importo": "€ 1.078,29 annui"
+      },
+      {
+        "codice": "001046ESVFL01XXGIUE1AB2261261029",
+        "nome": "GIUSTA LUCE BIO DOMESTICA",
+        "importo": "€ 1.238,34 annui"
+      }
+    ]
+  }
+}
