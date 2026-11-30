@@ -1,0 +1,22 @@
+{
+  "url": "https://www.ilportaleofferte.it/portaleOfferte/it/dettaglio_offerta_ml.page",
+  "header": "Commodity: Gas Data: Mon Nov 30 17:43:51 CET 2026 Tipo di offerta: Variabile Classe contatore: Portata < G6 Consumo annuo: 1000 Smc Tipo cliente: Domestico CAP: Milano Cliente Vulnerabile: No",
+  "offer": "Codice offerta: 014850GSVML01XX000CECREGA2611DGV",
+  "index": "Indice: PSV (mensile)",
+  "rows": [
+    "Vendita di gas naturale € 1.094,90",
+    "Quota Fissa Annuale - Quota Fissa Annuale 96,000000",
+    "Quota Fissa Annuale - Quota Fissa Annuale 96,000000",
+    "SPREAD - SPREAD 0,049500",
+    "SPREAD - SPREAD 0,049500",
+    "Spesa annua stimata 1.725,87 €"
+  ],
+  "form": {
+    "city": "Milano",
+    "istat": "015146",
+    "use": true,
+    "cooking": false,
+    "heat": true,
+    "volume": "1000"
+  }
+}

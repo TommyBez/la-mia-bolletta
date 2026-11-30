@@ -1,0 +1,22 @@
+{
+  "url": "https://www.ilportaleofferte.it/portaleOfferte/it/dettaglio_offerta_ml.page",
+  "header": "Commodity: Gas Data: Mon Nov 30 17:44:37 CET 2026 Tipo di offerta: Variabile Classe contatore: Portata < G6 Consumo annuo: 1000 Smc Tipo cliente: Domestico CAP: Bologna Cliente Vulnerabile: No",
+  "offer": "Codice offerta: 014850GSVML01XX000CECREGA2611DGV",
+  "index": "Indice: PSV (mensile)",
+  "rows": [
+    "Vendita di gas naturale € 1.029,62",
+    "Quota Fissa Annuale - Quota Fissa Annuale 96,000000",
+    "Quota Fissa Annuale - Quota Fissa Annuale 96,000000",
+    "SPREAD - SPREAD 0,049500",
+    "SPREAD - SPREAD 0,049500",
+    "Spesa annua stimata 1.681,21 €"
+  ],
+  "form": {
+    "city": "Bologna",
+    "istat": "037006",
+    "use": true,
+    "cooking": true,
+    "heat": false,
+    "volume": "1000"
+  }
+}
