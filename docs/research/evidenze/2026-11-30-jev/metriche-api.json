@@ -1,0 +1,547 @@
+{
+  "quote_rifiutate": [
+    [
+      "R07",
+      "Sconto 1"
+    ]
+  ],
+  "jev_eseguito": true,
+  "campione": {
+    "triage": {
+      "TP": [
+        "R07",
+        "R08",
+        "R09",
+        "R14",
+        "R19",
+        "R20",
+        "R21",
+        "R23",
+        "R24",
+        "R26",
+        "R30",
+        "R31",
+        "R32",
+        "R33"
+      ],
+      "FP": [
+        "R01",
+        "R03",
+        "R06",
+        "R15",
+        "R25",
+        "R28",
+        "R34"
+      ],
+      "FN": [
+        "R17"
+      ],
+      "TN": [
+        "R02",
+        "R04",
+        "R05",
+        "R11",
+        "R12",
+        "R16",
+        "R22",
+        "R27",
+        "R29",
+        "R35"
+      ]
+    },
+    "LLM_senza_filtro": {
+      "offerte_con_clausola": {
+        "TP": [
+          "R08",
+          "R09",
+          "R14",
+          "R17",
+          "R19",
+          "R20",
+          "R21",
+          "R23",
+          "R24",
+          "R26",
+          "R30",
+          "R31",
+          "R32"
+        ],
+        "FP": [
+          "R15",
+          "R16"
+        ],
+        "FN": [
+          "R07",
+          "R33"
+        ],
+        "TN": [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R11",
+          "R12",
+          "R22",
+          "R25",
+          "R27",
+          "R28",
+          "R29",
+          "R34",
+          "R35"
+        ]
+      },
+      "sconti_numerati_con_requisito": {
+        "TP": [
+          "R08/Sconto 1",
+          "R08/Sconto 2",
+          "R14/Sconto 1",
+          "R14/Sconto 2",
+          "R19/Sconto 1",
+          "R19/Sconto 2",
+          "R19/Sconto 3",
+          "R21/Sconto 1",
+          "R23/Sconto 1",
+          "R24/Sconto 1",
+          "R24/Sconto 2",
+          "R26/Sconto 1",
+          "R30/Sconto 2",
+          "R31/Sconto 1",
+          "R32/Sconto 1",
+          "R32/Sconto 2"
+        ],
+        "FP": [
+          "R15/Sconto 2"
+        ],
+        "FN": [
+          "R07/Sconto 1",
+          "R33/Sconto 2",
+          "R33/Sconto 3"
+        ],
+        "TN": [
+          "R03/Sconto 1",
+          "R06/Sconto 1",
+          "R14/Sconto 3",
+          "R14/Sconto 4",
+          "R15/Sconto 1",
+          "R30/Sconto 1",
+          "R33/Sconto 1",
+          "R33/Sconto 4",
+          "R35/Sconto 1"
+        ]
+      },
+      "abbinamento_per_aderire": {
+        "TP": [
+          "R19",
+          "R32"
+        ],
+        "FP": [
+          "R16"
+        ],
+        "FN": [
+          "R17"
+        ],
+        "TN": [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R09",
+          "R11",
+          "R12",
+          "R14",
+          "R15",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24",
+          "R25",
+          "R26",
+          "R27",
+          "R28",
+          "R29",
+          "R30",
+          "R31",
+          "R33",
+          "R34",
+          "R35"
+        ]
+      },
+      "sconti_00_in_conflitto": {
+        "TP": [
+          "R19/Sconto 1"
+        ],
+        "FP": [],
+        "FN": [],
+        "TN": [
+          "R03/Sconto 1",
+          "R06/Sconto 1",
+          "R14/Sconto 3",
+          "R14/Sconto 4",
+          "R15/Sconto 1",
+          "R30/Sconto 1",
+          "R35/Sconto 1"
+        ]
+      },
+      "clausola_pertinente_identificata": {
+        "TP": [
+          "R08",
+          "R09",
+          "R14",
+          "R19",
+          "R20",
+          "R21",
+          "R23",
+          "R24",
+          "R26",
+          "R30",
+          "R31",
+          "R32"
+        ],
+        "FP": [
+          "R15",
+          "R16"
+        ],
+        "FN": [
+          "R07",
+          "R17",
+          "R33"
+        ],
+        "TN": [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R11",
+          "R12",
+          "R22",
+          "R25",
+          "R27",
+          "R28",
+          "R29",
+          "R34",
+          "R35"
+        ]
+      }
+    },
+    "Jev_poi_LLM": {
+      "offerte_con_clausola": {
+        "TP": [
+          "R08",
+          "R09",
+          "R14",
+          "R19",
+          "R20",
+          "R21",
+          "R23",
+          "R24",
+          "R26",
+          "R30",
+          "R31",
+          "R32"
+        ],
+        "FP": [
+          "R15"
+        ],
+        "FN": [
+          "R07",
+          "R17",
+          "R33"
+        ],
+        "TN": [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R11",
+          "R12",
+          "R16",
+          "R22",
+          "R25",
+          "R27",
+          "R28",
+          "R29",
+          "R34",
+          "R35"
+        ]
+      },
+      "sconti_numerati_con_requisito": {
+        "TP": [
+          "R08/Sconto 1",
+          "R08/Sconto 2",
+          "R14/Sconto 1",
+          "R14/Sconto 2",
+          "R19/Sconto 1",
+          "R19/Sconto 2",
+          "R19/Sconto 3",
+          "R21/Sconto 1",
+          "R23/Sconto 1",
+          "R24/Sconto 1",
+          "R24/Sconto 2",
+          "R26/Sconto 1",
+          "R30/Sconto 2",
+          "R31/Sconto 1",
+          "R32/Sconto 1",
+          "R32/Sconto 2"
+        ],
+        "FP": [
+          "R15/Sconto 2"
+        ],
+        "FN": [
+          "R07/Sconto 1",
+          "R33/Sconto 2",
+          "R33/Sconto 3"
+        ],
+        "TN": [
+          "R03/Sconto 1",
+          "R06/Sconto 1",
+          "R14/Sconto 3",
+          "R14/Sconto 4",
+          "R15/Sconto 1",
+          "R30/Sconto 1",
+          "R33/Sconto 1",
+          "R33/Sconto 4",
+          "R35/Sconto 1"
+        ]
+      },
+      "abbinamento_per_aderire": {
+        "TP": [
+          "R19",
+          "R32"
+        ],
+        "FP": [],
+        "FN": [
+          "R17"
+        ],
+        "TN": [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R09",
+          "R11",
+          "R12",
+          "R14",
+          "R15",
+          "R16",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24",
+          "R25",
+          "R26",
+          "R27",
+          "R28",
+          "R29",
+          "R30",
+          "R31",
+          "R33",
+          "R34",
+          "R35"
+        ]
+      },
+      "sconti_00_in_conflitto": {
+        "TP": [
+          "R19/Sconto 1"
+        ],
+        "FP": [],
+        "FN": [],
+        "TN": [
+          "R03/Sconto 1",
+          "R06/Sconto 1",
+          "R14/Sconto 3",
+          "R14/Sconto 4",
+          "R15/Sconto 1",
+          "R30/Sconto 1",
+          "R35/Sconto 1"
+        ]
+      },
+      "clausola_pertinente_identificata": {
+        "TP": [
+          "R08",
+          "R09",
+          "R14",
+          "R19",
+          "R20",
+          "R21",
+          "R23",
+          "R24",
+          "R26",
+          "R30",
+          "R31",
+          "R32"
+        ],
+        "FP": [
+          "R15"
+        ],
+        "FN": [
+          "R07",
+          "R17",
+          "R33"
+        ],
+        "TN": [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R11",
+          "R12",
+          "R16",
+          "R22",
+          "R25",
+          "R27",
+          "R28",
+          "R29",
+          "R34",
+          "R35"
+        ]
+      }
+    }
+  },
+  "controllo": {
+    "triage": {
+      "TP": [
+        "R10",
+        "R13",
+        "R18",
+        "R36"
+      ],
+      "FP": [],
+      "FN": [],
+      "TN": []
+    },
+    "LLM_senza_filtro": {
+      "offerte_con_clausola": {
+        "TP": [
+          "R10",
+          "R13",
+          "R18",
+          "R36"
+        ],
+        "FP": [],
+        "FN": [],
+        "TN": []
+      },
+      "sconti_numerati_con_requisito": {
+        "TP": [
+          "R13/Sconto 1",
+          "R36/Sconto 1",
+          "R36/Sconto 2"
+        ],
+        "FP": [],
+        "FN": [
+          "R18/Sconto 1"
+        ],
+        "TN": []
+      },
+      "abbinamento_per_aderire": {
+        "TP": [
+          "R10"
+        ],
+        "FP": [],
+        "FN": [],
+        "TN": [
+          "R13",
+          "R18",
+          "R36"
+        ]
+      },
+      "sconti_00_in_conflitto": {
+        "TP": [
+          "R13/Sconto 1",
+          "R36/Sconto 1",
+          "R36/Sconto 2"
+        ],
+        "FP": [],
+        "FN": [],
+        "TN": []
+      },
+      "clausola_pertinente_identificata": {
+        "TP": [
+          "R10",
+          "R13",
+          "R18",
+          "R36"
+        ],
+        "FP": [],
+        "FN": [],
+        "TN": []
+      }
+    },
+    "Jev_poi_LLM": {
+      "offerte_con_clausola": {
+        "TP": [
+          "R10",
+          "R13",
+          "R18",
+          "R36"
+        ],
+        "FP": [],
+        "FN": [],
+        "TN": []
+      },
+      "sconti_numerati_con_requisito": {
+        "TP": [
+          "R13/Sconto 1",
+          "R36/Sconto 1",
+          "R36/Sconto 2"
+        ],
+        "FP": [],
+        "FN": [
+          "R18/Sconto 1"
+        ],
+        "TN": []
+      },
+      "abbinamento_per_aderire": {
+        "TP": [
+          "R10"
+        ],
+        "FP": [],
+        "FN": [],
+        "TN": [
+          "R13",
+          "R18",
+          "R36"
+        ]
+      },
+      "sconti_00_in_conflitto": {
+        "TP": [
+          "R13/Sconto 1",
+          "R36/Sconto 1",
+          "R36/Sconto 2"
+        ],
+        "FP": [],
+        "FN": [],
+        "TN": []
+      },
+      "clausola_pertinente_identificata": {
+        "TP": [
+          "R10",
+          "R13",
+          "R18",
+          "R36"
+        ],
+        "FP": [],
+        "FN": [],
+        "TN": []
+      }
+    }
+  }
+}

@@ -1,0 +1,480 @@
+[
+  {
+    "id": "R01",
+    "conditions": [],
+    "conflict00": [],
+    "mandatory_bundle": false,
+    "comment": "Uso domestico è solo requisito della fornitura."
+  },
+  {
+    "id": "R02",
+    "conditions": [],
+    "conflict00": [],
+    "mandatory_bundle": false,
+    "comment": "Solo durata/rinnovo e comunicazioni sulle nuove condizioni."
+  },
+  {
+    "id": "R03",
+    "conditions": [],
+    "conflict00": [],
+    "mandatory_bundle": false,
+    "comment": "SDD evita il deposito cauzionale. Il nome del bonus famiglia non dimostra un requisito per lo sconto."
+  },
+  {
+    "id": "R04",
+    "conditions": [],
+    "conflict00": [],
+    "mandatory_bundle": false,
+    "comment": "PCV descritta come scontata senza requisiti ulteriori."
+  },
+  {
+    "id": "R05",
+    "conditions": [],
+    "conflict00": [],
+    "mandatory_bundle": false,
+    "comment": "Solo durata/rinnovo e comunicazioni sulle nuove condizioni."
+  },
+  {
+    "id": "R06",
+    "conditions": [],
+    "conflict00": [],
+    "mandatory_bundle": false,
+    "comment": "Nessun requisito espresso per SCONTO 40. Interessi di mora, indennizzi, bonus sociale, servizi del distributore e app non condizionano quello sconto."
+  },
+  {
+    "id": "R07",
+    "conditions": [
+      {
+        "target": "Sconto 1",
+        "kind": "addebito diretto",
+        "quote": "SCONTO RID | MODALITA' DI PAGAMENTO RID"
+      },
+      {
+        "target": "Bonus presentazione",
+        "kind": "presentazione di un cliente",
+        "quote": "Bonus €15 al cliente ed €10 al cliente presentato"
+      }
+    ],
+    "conflict00": [],
+    "mandatory_bundle": false,
+    "comment": "Bonus presentazione distinto da Sconto 1, con due beneficiari."
+  },
+  {
+    "id": "R08",
+    "conditions": [
+      {
+        "target": "Sconto 1",
+        "kind": "addebito diretto",
+        "quote": "SCONTO APPLICATO A FRONTE DI PAGAMENTO A MEZZO SDD"
+      },
+      {
+        "target": "Sconto 2",
+        "kind": "fattura elettronica",
+        "quote": "SCONTO APPLICATO A FRONTE DI INVIO FATTURE A MEZZO ESCLUSIVO MAIL"
+      },
+      {
+        "target": "SCONTO FIBRA",
+        "kind": "contratto fibra attivo per lo sconto",
+        "quote": "Gli sconti verranno applicati dal 13° mese di attivazione della Fibra e resteranno validi finche' il cliente ha l'offerta Fibra attiva e resta in fornitura con Itg"
+      }
+    ],
+    "conflict00": [],
+    "mandatory_bundle": false,
+    "comment": "La fibra è necessaria al solo sconto fibra. La descrizione distingue due contratti Tiscali, importi e maturazione."
+  },
+  {
+    "id": "R09",
+    "conditions": [
+      {
+        "target": "Bonus per addebito diretto",
+        "kind": "addebito diretto",
+        "quote": "per ciascuna delle seguenti opzioni scelte dal Cliente: i) pagamento delle fatture mediante SEPA Direct Debit (SDD)"
+      },
+      {
+        "target": "Bonus per fattura elettronica",
+        "kind": "fattura elettronica",
+        "quote": "ii) ricezione delle fatture in formato elettronico"
+      }
+    ],
+    "conflict00": [],
+    "mandatory_bundle": false,
+    "comment": "Due bonus cumulabili, uno per ogni opzione. I servizi di trasporto e dispacciamento sono tecnici."
+  },
+  {
+    "id": "R10",
+    "conditions": [
+      {
+        "target": "Offerta",
+        "kind": "acquisto contestuale di pannelli fotovoltaici",
+        "quote": "riservata ai clienti che sottoscrivono contestualmente al contratto commodity anche un contratto per l'acquisto di pannelli fotovoltaici con Plenitude Energy Services"
+      }
+    ],
+    "conflict00": [],
+    "mandatory_bundle": true,
+    "comment": "Contratto fotovoltaico distinto necessario per la sottoscrizione. Assenza del nodo prodotto è un segnale documentale."
+  },
+  {
+    "id": "R11",
+    "conditions": [],
+    "conflict00": [],
+    "mandatory_bundle": false,
+    "comment": "Il canale porta a porta non è un requisito per un bonus."
+  },
+  {
+    "id": "R12",
+    "conditions": [],
+    "conflict00": [],
+    "mandatory_bundle": false,
+    "comment": "Solo categoria cliente e rete commerciale."
+  },
+  {
+    "id": "R13",
+    "conditions": [
+      {
+        "target": "Sconto 1",
+        "kind": "addebito diretto",
+        "quote": "il Cliente risulti associato ad una valida modalità di pagamento tramite addebito diretto SEPA"
+      },
+      {
+        "target": "Sconto 1",
+        "kind": "regolarità dei pagamenti",
+        "quote": "e non risultino una o più bollette non pagate da parte del Cliente"
+      }
+    ],
+    "conflict00": [
+      "Sconto 1"
+    ],
+    "mandatory_bundle": false,
+    "comment": "Condizioni cumulative indipendenti dalla maturazione annuale. Opzione verde a pagamento facoltativa."
+  },
+  {
+    "id": "R14",
+    "conditions": [
+      {
+        "target": "Sconto 1",
+        "kind": "fattura elettronica",
+        "quote": "Sconto fatturazione elettronica, valido per tutta la durata del servizio."
+      },
+      {
+        "target": "Sconto 2",
+        "kind": "addebito diretto",
+        "quote": "Sconto domiciliazione diretta SDD, valido per tutta la durata del servizio."
+      }
+    ],
+    "conflict00": [],
+    "mandatory_bundle": false,
+    "comment": "Rinegoziazione/cambio prodotto circoscrive l'intera offerta. Per i singoli bonus 3/4 è specificata soltanto la data di accredito."
+  },
+  {
+    "id": "R15",
+    "conditions": [],
+    "conflict00": [],
+    "mandatory_bundle": false,
+    "comment": "Quote mensili, consumo e fornitura attiva nel mese descrivono soltanto maturazione e importo. Il nome benvenuto non prova riserva ai nuovi clienti."
+  },
+  {
+    "id": "R16",
+    "conditions": [],
+    "conflict00": [],
+    "mandatory_bundle": false,
+    "comment": "Credit check e vettoriamento riguardano l'attivazione tecnica."
+  },
+  {
+    "id": "R17",
+    "conditions": [
+      {
+        "target": "Offerta",
+        "kind": "polizza a pagamento addebitata automaticamente",
+        "quote": "Onere per polizza Assicurazione pari a 53€ iva esclusa. Nella prima fattura il Fornitore addebiterà un costo pratica di 20€ iva esclusa e un corrispettivo mensile pari a 3€ iva esclusa."
+      }
+    ],
+    "conflict00": [],
+    "mandatory_bundle": true,
+    "comment": "La descrizione della polizza usa addebiterà senza clausola di scelta. Interpretato come acquisto automatico iniziale; il solo nome DUAL non dimostra obbligo di entrambe le forniture."
+  },
+  {
+    "id": "R18",
+    "conditions": [
+      {
+        "target": "Sconto 1",
+        "kind": "addebito diretto",
+        "quote": "il Cliente risulti associato ad una valida modalità di pagamento tramite addebito diretto SEPA"
+      },
+      {
+        "target": "Sconto 1",
+        "kind": "regolarità dei pagamenti",
+        "quote": "e non risultino una o più bollette non pagate da parte del Cliente"
+      }
+    ],
+    "conflict00": [],
+    "mandatory_bundle": false,
+    "comment": "SDD e assenza di insoluti sono cumulativi. L'opzione verde a pagamento è facoltativa."
+  },
+  {
+    "id": "R19",
+    "conditions": [
+      {
+        "target": "Offerta",
+        "kind": "contratto connettività Newtec allo stesso indirizzo, già attivo o contestuale",
+        "quote": "Offerta attivabile solo per clienti con contratto attivo di connettività con Newtec -o che attivano contestualmente anche la connettività- sullo stesso indirizzo"
+      },
+      {
+        "target": "Sconto 1",
+        "kind": "contratto connettività attivo nel mese di fatturazione",
+        "quote": "lo sconto cliente connettività si applica a condizione che nel mese di fatturazione il cliente abbia un contratto di connettività attivo"
+      },
+      {
+        "target": "Sconto 2",
+        "kind": "scelta del canale di comunicazione",
+        "quote": "sconto applicato ai clienti per scelta canale comunicativo"
+      },
+      {
+        "target": "Sconto 3",
+        "kind": "addebito diretto",
+        "quote": "sconto applicato ai clienti che pagano tramite addebito bancario"
+      }
+    ],
+    "conflict00": [
+      "Sconto 1"
+    ],
+    "mandatory_bundle": true,
+    "comment": "Il vincolo sullo sconto 1 è nella nota generale che lo nomina espressamente. Per Sconto 2 il testo dice solo scelta canale comunicativo. Non consente di inferire quale sia il canale. Nessun nodo prodotto."
+  },
+  {
+    "id": "R20",
+    "conditions": [
+      {
+        "target": "Bonus per addebito diretto",
+        "kind": "addebito diretto",
+        "quote": "per ciascuna delle seguenti opzioni scelte dal Cliente: i) pagamento delle fatture mediante SEPA Direct Debit (SDD)"
+      },
+      {
+        "target": "Bonus per fattura elettronica",
+        "kind": "fattura elettronica",
+        "quote": "ii) ricezione delle fatture in formato elettronico"
+      }
+    ],
+    "conflict00": [],
+    "mandatory_bundle": false,
+    "comment": "Due bonus distinti, uno per ciascuna opzione. Credit check e assenza di morosità sono condizioni della sola attivazione."
+  },
+  {
+    "id": "R21",
+    "conditions": [
+      {
+        "target": "Sconto 1",
+        "kind": "fattura elettronica",
+        "quote": "Per i Clienti che scelgono la spedizioni delle bollette in formato elettronico (PDF) è previsto uno sconto mensile di 1€"
+      }
+    ],
+    "conflict00": [],
+    "mandatory_bundle": false,
+    "comment": "Vantaggio espresso per invio in PDF."
+  },
+  {
+    "id": "R22",
+    "conditions": [],
+    "conflict00": [],
+    "mandatory_bundle": false,
+    "comment": "Solo durata e prezzo bloccato."
+  },
+  {
+    "id": "R23",
+    "conditions": [
+      {
+        "target": "Sconto 1",
+        "kind": "addebito diretto",
+        "quote": "L'ECOSCONTO è subordinato alla presenza o all'attivazione dell'addebito in conto corrente (Direct Debit) come modalità di pagamento"
+      },
+      {
+        "target": "Sconto 1",
+        "kind": "rinuncia al cartaceo",
+        "quote": "e alla sospensione dell'invio cartaceo del documento."
+      }
+    ],
+    "conflict00": [],
+    "mandatory_bundle": false,
+    "comment": "SDD e rinuncia al cartaceo sono condizioni cumulative dello stesso bonus. SDD è anche requisito generale, non un prodotto commerciale aggiuntivo."
+  },
+  {
+    "id": "R24",
+    "conditions": [
+      {
+        "target": "Sconto 1",
+        "kind": "addebito diretto",
+        "quote": "Sconto di 2,00 € al mese per pagamento addebito conto corrente SDD"
+      },
+      {
+        "target": "Sconto 2",
+        "kind": "fattura elettronica",
+        "quote": "Sconto di 1,50 € al mese solo invio bolletta digitale tramite mail"
+      }
+    ],
+    "conflict00": [],
+    "mandatory_bundle": false,
+    "comment": "I due requisiti appartengono a bonus distinti."
+  },
+  {
+    "id": "R25",
+    "conditions": [],
+    "conflict00": [],
+    "mandatory_bundle": false,
+    "comment": "Trasporto e dispacciamento sono passaggi tecnici della fornitura."
+  },
+  {
+    "id": "R26",
+    "conditions": [
+      {
+        "target": "Sconto 1",
+        "kind": "addebito diretto",
+        "quote": "Bonus di 24 €/anno in caso di pagamento automatico tramite SDD"
+      },
+      {
+        "target": "Sconto 1",
+        "kind": "fattura elettronica",
+        "quote": "e congiuntamente fattura solo via email."
+      },
+      {
+        "target": "Buono regalo",
+        "kind": "sottoscrizione nella finestra della promozione",
+        "quote": "Il Cliente che sottoscriverà la presente offerta nel periodo 25/07/2022 al 31/12/2026 parteciperà all’operazione a premi"
+      },
+      {
+        "target": "Buono regalo",
+        "kind": "effettiva attivazione per il premio",
+        "quote": "il cliente parteciperà all’Operazione a Premio solo qualora la fornitura di energia elettrica e/o gas con Metano Nord risulti effettivamente attivata"
+      }
+    ],
+    "conflict00": [],
+    "mandatory_bundle": false,
+    "comment": "SDD e mail sono cumulativi per il bonus fattura. Il buono regalo è un premio commerciale per sottoscrizioni nel periodo promozionale con fornitura attivata; non richiede l'acquisto di altro servizio. Caso di perimetro se si limita bonus ai soli crediti in fattura."
+  },
+  {
+    "id": "R27",
+    "conditions": [],
+    "conflict00": [],
+    "mandatory_bundle": false,
+    "comment": "Allacciamento, autorizzazioni, morosità e recesso riguardano la fornitura."
+  },
+  {
+    "id": "R28",
+    "conditions": [],
+    "conflict00": [],
+    "mandatory_bundle": false,
+    "comment": "Bonus sociale subordinato a DSU/ISEE è un beneficio pubblico trasversale. E-mail e SDD compaiono anche nelle esemplificazioni dei solleciti e degli insoluti."
+  },
+  {
+    "id": "R29",
+    "conditions": [],
+    "conflict00": [],
+    "mandatory_bundle": false,
+    "comment": "Servizio clienti incluso. 'Con la sottoscrizione del presente servizio' per entrambe le compensazioni a pagamento non rende quella sottoscrizione obbligatoria per il gas."
+  },
+  {
+    "id": "R30",
+    "conditions": [
+      {
+        "target": "Sconto 2",
+        "kind": "abbinamento forniture luce e gas per lo sconto",
+        "quote": "Sconto una tantum applicato ai clienti che sottoscrivono almeno una fornitura luce ed una gas con un prodotto NOVA Now"
+      }
+    ],
+    "conflict00": [],
+    "mandatory_bundle": false,
+    "comment": "Dual necessario al solo sconto 2. L'offerta generale è per utenze di altri fornitori; il testo non aggiunge una condizione specifica a Sconto 1."
+  },
+  {
+    "id": "R31",
+    "conditions": [
+      {
+        "target": "Sconto 1",
+        "kind": "addebito diretto",
+        "quote": "L'ECOSCONTO è subordinato alla presenza o all'attivazione dell'addebito in conto corrente (Direct Debit) come modalità di pagamento"
+      },
+      {
+        "target": "Sconto 1",
+        "kind": "rinuncia al cartaceo",
+        "quote": "e alla sospensione dell'invio cartaceo del documento."
+      }
+    ],
+    "conflict00": [],
+    "mandatory_bundle": false,
+    "comment": "Come R23, con un diverso scaglione di consumo del piano."
+  },
+  {
+    "id": "R32",
+    "conditions": [
+      {
+        "target": "Sconto 1",
+        "kind": "fattura elettronica",
+        "quote": "Bonus di 1,00 € per invio fattura mediante posta elettronica"
+      },
+      {
+        "target": "Sconto 2",
+        "kind": "addebito diretto",
+        "quote": "Bonus di 1,00 € per pagamento con SDD"
+      },
+      {
+        "target": "Offerta",
+        "kind": "acquisto automatico di Logicard Casa alla sottoscrizione",
+        "quote": "Sottoscrivendo la proposta di contratto con Semplice Gas e Luce Spa nel mercato libero, Lei aderisce alla promozione Semplice Gas e Luce Logicard Casa: con soli 168,00 €/anno oltre IVA per ciascuna utenza attivata, pagabili in bolletta a 14,00 €/mese oltre IVA, acquisterà la Logicard Casa"
+      }
+    ],
+    "conflict00": [],
+    "mandatory_bundle": true,
+    "comment": "Aderendo si acquista la carta. La disdetta a scadenza senza modifiche alla fornitura è compatibile con l'addebito automatico iniziale."
+  },
+  {
+    "id": "R33",
+    "conditions": [
+      {
+        "target": "Sconto 2",
+        "kind": "fattura elettronica",
+        "quote": "FATTURA MAIL | FATTURA VIA MAIL"
+      },
+      {
+        "target": "Sconto 3",
+        "kind": "presentazione di un cliente",
+        "quote": "PORTA UN AMICO | BONUS PORTA UN AMICO"
+      }
+    ],
+    "conflict00": [],
+    "mandatory_bundle": false,
+    "comment": "Bonus ingresso è solo un'etichetta e premio fedeltà è maturazione a 12 mesi. Per il referral il testo non spiega i dettagli della presentazione."
+  },
+  {
+    "id": "R34",
+    "conditions": [],
+    "conflict00": [],
+    "mandatory_bundle": false,
+    "comment": "Uso domestico e attivazione gratuita."
+  },
+  {
+    "id": "R35",
+    "conditions": [],
+    "conflict00": [],
+    "mandatory_bundle": false,
+    "comment": "Sconto a zero senza requisito indicato."
+  },
+  {
+    "id": "R36",
+    "conditions": [
+      {
+        "target": "Sconto 1",
+        "kind": "telefonia WINDTRE o assicurazione distribuita da Wind Tre, o entrambe",
+        "quote": "Per i soli clienti WINDTRE con un’offerta attiva di telefonia e/o con un’assicurazione distribuita da Wind Tre S.p.A."
+      },
+      {
+        "target": "Sconto 2",
+        "kind": "telefonia WINDTRE o assicurazione distribuita da Wind Tre, o entrambe",
+        "quote": "Per i soli clienti WINDTRE con un’offerta attiva di telefonia e/o con un’assicurazione distribuita da Wind Tre S.p.A."
+      }
+    ],
+    "conflict00": [
+      "Sconto 1",
+      "Sconto 2"
+    ],
+    "mandatory_bundle": false,
+    "comment": "Due voci distinte, ciascuna con le stesse alternative. Non è necessaria la titolarità simultanea di telefonia e assicurazione; la riserva riguarda gli sconti."
+  }
+]

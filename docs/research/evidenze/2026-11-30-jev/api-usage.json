@@ -1,0 +1,1907 @@
+{
+  "fingerprint": "7d8e92fca9c02f66486993b1cb03e6b342183494e603be5989973c328b30020e",
+  "endpoint": "https://ai-gateway.vercel.sh/v1/chat/completions",
+  "settings": {
+    "model": "openai/gpt-5.4-mini",
+    "reasoning_effort": "low",
+    "max_completion_tokens": 3500,
+    "stream": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "offerta",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "conditions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "target": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "bonus",
+                      "bundle_access",
+                      "bundle_discount"
+                    ]
+                  },
+                  "requirement": {
+                    "type": "string"
+                  },
+                  "quote": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "target",
+                  "kind",
+                  "requirement",
+                  "quote"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "id",
+            "conditions"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "prompt": "Leggi il testo di una singola offerta italiana luce o gas. Estrai esclusivamente condizioni commerciali esplicite nei seguenti ambiti.\n1. Un requisito che deve soddisfare il cliente per ricevere uno sconto, bonus o credito commerciale dell'offerta. Tralascia i benefici che richiedono soltanto la normale attivazione o durata della fornitura, il decorso del tempo o una soglia di consumo.\n2. Un obbligo di acquistare, attivare o già possedere un altro prodotto o servizio per aderire all'offerta o per ottenere un suo sconto.\nDistingui i requisiti di un beneficio dai termini generali dell'offerta. Non dedurre condizioni implicite. I servizi solo facoltativi e i metodi di pagamento semplicemente ammessi non sono vincoli.\nRiporta l'id fornito. Per ciascun vincolo indica il suo target (\"Adesione\" per l'accesso alla fornitura, \"Sconto N\" con il numero originale per uno sconto numerato, altrimenti un'etichetta specifica del beneficio). Usa \"bundle_access\" per un altro prodotto necessario all'adesione, \"bundle_discount\" per un altro prodotto necessario al beneficio, \"bonus\" per le altre condizioni di un beneficio. Sintetizza in italiano tutti i requisiti espliciti del singolo vincolo, mantenendo alternative e condizioni congiunte. In quote copia un passaggio letterale continuo del testo fornito a sostegno dell'estrazione. Se non ci sono condizioni pertinenti restituisci conditions vuoto.",
+  "priceSource": "https://ai-gateway.vercel.sh/v1/models",
+  "ratesUSDPerToken": {
+    "input": 7.5e-7,
+    "cachedInput": 7.5e-8,
+    "output": 0.0000045
+  },
+  "inputSha256": "314aa2c3281231e5fea441bad8000fdf7a76010dd2e0b8246838fc5d7d741b49",
+  "routingSha256": "173fd95bdaa8826345c07f47ccf40316ff0ec8821377c9c7e54afbb984b41f14",
+  "frozenAt": "2026-11-30T18:08:05.755Z",
+  "calls": [
+    {
+      "id": "R01",
+      "stage": "cascade",
+      "requestSha256": "f5b4a6fef680f5c896511a2e16fc635f4c85a18b422cdc44b822456c52a62fee",
+      "startedAt": "2026-11-30T18:08:05.759Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PT90W0NJ6F6WRWJDP20KW9",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 493,
+        "completion_tokens": 405,
+        "total_tokens": 898,
+        "cost": 0.00219225,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 386,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.00219225,
+        "gateway_cost": 0.00219225
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.00219225,
+      "result": {
+        "id": "R01",
+        "conditions": []
+      },
+      "literalQuotes": [],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:08:11.986Z"
+    },
+    {
+      "id": "R03",
+      "stage": "cascade",
+      "requestSha256": "43ce30b7fcc2ee0b7ddfc3582fd6cf221d6208f4a0e72903043ffbcd59ac4393",
+      "startedAt": "2026-11-30T18:08:11.988Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PT96TKKXSSC4T8S01FXGKJ",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 555,
+        "completion_tokens": 151,
+        "total_tokens": 706,
+        "cost": 0.00109575,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 132,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.00109575,
+        "gateway_cost": 0.00109575
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.00109575,
+      "result": {
+        "id": "R03",
+        "conditions": []
+      },
+      "literalQuotes": [],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:08:14.228Z"
+    },
+    {
+      "id": "R06",
+      "stage": "cascade",
+      "requestSha256": "2804abdb3dc1fb5120f68b38347f16b5183d3b75bbfb76f1dc0401eadc2c2845",
+      "startedAt": "2026-11-30T18:08:11.989Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PT96WWAZ9GQACCMFK67NKS",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 2992,
+        "completion_tokens": 110,
+        "total_tokens": 3102,
+        "cost": 0.002739,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 91,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.002739,
+        "gateway_cost": 0.002739
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.002739,
+      "result": {
+        "id": "R06",
+        "conditions": []
+      },
+      "literalQuotes": [],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:08:15.074Z"
+    },
+    {
+      "id": "R07",
+      "stage": "cascade",
+      "requestSha256": "69b9f25f8d2914339a2af66af5041f15c61920f1e46c182969a098183e460296",
+      "startedAt": "2026-11-30T18:08:11.990Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PT96XEFRS8NMVS28PHBDFD",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 628,
+        "completion_tokens": 392,
+        "total_tokens": 1020,
+        "cost": 0.002235,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 329,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.002235,
+        "gateway_cost": 0.002235
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.002235,
+      "result": {
+        "id": "R07",
+        "conditions": [
+          {
+            "target": "Sconto 1",
+            "kind": "bonus",
+            "requirement": "Per ottenere lo sconto è richiesta la modalità di pagamento RID.",
+            "quote": "SCONTO SDD | MODALITA' DI PAGAMENTO RID"
+          }
+        ]
+      },
+      "literalQuotes": [
+        false
+      ],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:08:17.572Z"
+    },
+    {
+      "id": "R08",
+      "stage": "cascade",
+      "requestSha256": "8fe0493e477506bf50562600b3e75822371778a90f9e92a0eba80b8ee92a74e1",
+      "startedAt": "2026-11-30T18:08:11.991Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PT96XGDS89ZHVZASYJEXJD",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 877,
+        "completion_tokens": 626,
+        "total_tokens": 1503,
+        "cost": 0.00347475,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 377,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.00347475,
+        "gateway_cost": 0.00347475
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.00347475,
+      "result": {
+        "id": "R08",
+        "conditions": [
+          {
+            "target": "Sconto 1",
+            "kind": "bonus",
+            "requirement": "pagamento a mezzo SDD, cioè domiciliazione bancaria",
+            "quote": "SCONTO APPLICATO A FRONTE DI PAGAMENTO A MEZZO SDD | DOMICILIAZIONE BANCARIA"
+          },
+          {
+            "target": "Sconto 2",
+            "kind": "bonus",
+            "requirement": "invio delle fatture a mezzo esclusivo mail",
+            "quote": "SCONTO APPLICATO A FRONTE DI INVIO FATTURE A MEZZO ESCLUSIVO MAIL"
+          },
+          {
+            "target": "SCONTO FIBRA",
+            "kind": "bundle_discount",
+            "requirement": "in presenza dell'offerta Tiscali Casa Fibra Power oppure Tiscali Casa Fibra Power Home Safe",
+            "quote": "3€/mese per fornitura attiva (fino ad un massimo di 6€/mese per cliente) in caso di offerta Tiscali Casa Fibra Power; 2,5€/mese per fornitura attiva (fino ad un massimo di 5€/mese per cliente) in caso di offerta Tiscali Casa Fibra Power Home Safe."
+          }
+        ]
+      },
+      "literalQuotes": [
+        true,
+        true,
+        true
+      ],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:08:18.674Z"
+    },
+    {
+      "id": "R09",
+      "stage": "cascade",
+      "requestSha256": "be5b49b5ab6361fb7c1eb88211d08fca033d777aa7b9ba559d812942b91718c8",
+      "startedAt": "2026-11-30T18:08:18.676Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PT9DF2NM47R45NHCSBDDVA",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 592,
+        "completion_tokens": 308,
+        "total_tokens": 900,
+        "cost": 0.00183,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 161,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.00183,
+        "gateway_cost": 0.00183
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.00183,
+      "result": {
+        "id": "R09",
+        "conditions": [
+          {
+            "target": "bonus",
+            "kind": "bonus",
+            "requirement": "Il cliente deve scegliere una o entrambe le seguenti opzioni: pagamento delle fatture mediante SEPA Direct Debit (SDD) e/o ricezione delle fatture in formato elettronico; il bonus di 1,00 €/mese spetta per ciascuna opzione scelta.",
+            "quote": "Levigas riconoscerà un bonus di 1,00 €/mese per ciascuna delle seguenti opzioni scelte dal Cliente: i) pagamento delle fatture mediante SEPA Direct Debit (SDD) ii) ricezione delle fatture in formato elettronico"
+          }
+        ]
+      },
+      "literalQuotes": [
+        true
+      ],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:08:22.585Z"
+    },
+    {
+      "id": "R10",
+      "stage": "cascade",
+      "requestSha256": "3d3f66bd2ed5322c3ed9ba645238d1dfefdd441c932f9cb78dfec788d7a672bb",
+      "startedAt": "2026-11-30T18:08:18.677Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PT9DBJ5S7GVA2G8TZMTBES",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 664,
+        "completion_tokens": 171,
+        "total_tokens": 835,
+        "cost": 0.0012675,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 55,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.0012675,
+        "gateway_cost": 0.0012675
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.0012675,
+      "result": {
+        "id": "R10",
+        "conditions": [
+          {
+            "target": "Adesione",
+            "kind": "bundle_access",
+            "requirement": "Per aderire all’offerta luce il cliente deve sottoscrivere contestualmente al contratto commodity anche un contratto per l’acquisto di pannelli fotovoltaici con Plenitude Energy Services.",
+            "quote": "riservata ai clienti che sottoscrivono contestualmente al contratto commodity anche un contratto per l'acquisto di pannelli fotovoltaici con Plenitude Energy Services"
+          }
+        ]
+      },
+      "literalQuotes": [
+        true
+      ],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:08:21.233Z"
+    },
+    {
+      "id": "R13",
+      "stage": "cascade",
+      "requestSha256": "68a8927e2382d243763094e3edea0aad0d0f1024dc70531f71925fea22f59c3a",
+      "startedAt": "2026-11-30T18:08:18.678Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PT9DBPVWSBP4Z9X524N8N2",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 714,
+        "completion_tokens": 402,
+        "total_tokens": 1116,
+        "cost": 0.0023445,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 81,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.0023445,
+        "gateway_cost": 0.0023445
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.0023445000000000002,
+      "result": {
+        "id": "R13",
+        "conditions": [
+          {
+            "target": "Adesione",
+            "kind": "bonus",
+            "requirement": "L’attivazione della fornitura è subordinata all’esito positivo delle verifiche sull’assenza di precedenti morosità e alla valutazione sull’affidabilità creditizia del Cliente.",
+            "quote": "L'attivazione della fornitura è condizionata all’esito positivo delle verifiche sull’assenza di precedenti morosità e alla valutazione sull’affidabilità creditizia del Cliente."
+          },
+          {
+            "target": "Sconto 1",
+            "kind": "bonus",
+            "requirement": "Per ottenere il Bonus Flex 40, il Cliente non deve risolvere il contratto con ARGOS prima dell’anno dalla data di decorrenza del contratto; inoltre, al termine dell’anno deve risultare associato a una valida modalità di pagamento tramite addebito diretto SEPA e non devono risultare una o più bollette non pagate.",
+            "quote": "Bonus una tantum del valore di 40,00 € + IVA, erogato in bolletta qualora il Cliente non risolva il contratto con ARGOS prima dell’anno, dalla data di decorrenza del contratto. L'erogazione del Bonus “Flex 40” è comunque subordinata al fatto che, al termine dell'anno, il Cliente risulti associato ad una valida modalità di pagamento tramite addebito diretto SEPA e non risultino una o più bollette non pagate da parte del Cliente."
+          }
+        ]
+      },
+      "literalQuotes": [
+        true,
+        true
+      ],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:08:22.052Z"
+    },
+    {
+      "id": "R14",
+      "stage": "cascade",
+      "requestSha256": "09bb2dd5c3da9fd72c455412f0ca72ee69004788bd6dc90fdeb77f3bffab8cad",
+      "startedAt": "2026-11-30T18:08:18.679Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PT9DCACAVS28Z1N294AT8C",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 668,
+        "completion_tokens": 462,
+        "total_tokens": 1130,
+        "cost": 0.00258,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 316,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.00258,
+        "gateway_cost": 0.00258
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.0025800000000000003,
+      "result": {
+        "id": "R14",
+        "conditions": [
+          {
+            "target": "Sconto 1",
+            "kind": "bonus",
+            "requirement": "Sottoscrivere la fatturazione elettronica per ottenere lo sconto BOL.",
+            "quote": "Sconto 1 [Sconto BOL]: Sconto fatturazione elettronica, valido per tutta la durata del servizio."
+          },
+          {
+            "target": "Sconto 2",
+            "kind": "bonus",
+            "requirement": "Attivare la domiciliazione diretta SDD per ottenere lo sconto SDD.",
+            "quote": "Sconto 2 [Sconto SDD]: Sconto domiciliazione diretta SDD, valido per tutta la durata del servizio."
+          }
+        ]
+      },
+      "literalQuotes": [
+        true,
+        true
+      ],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:08:23.228Z"
+    },
+    {
+      "id": "R15",
+      "stage": "cascade",
+      "requestSha256": "15dadc9027342f7636a0fa91add679d793b59e80ad00678631b33eed6fc628da",
+      "startedAt": "2026-11-30T18:08:23.229Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PT9HSYTPFWTM49D19P5NXC",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 1187,
+        "completion_tokens": 188,
+        "total_tokens": 1375,
+        "cost": 0.00173625,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 104,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.00173625,
+        "gateway_cost": 0.00173625
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.00173625,
+      "result": {
+        "id": "R15",
+        "conditions": [
+          {
+            "target": "Sconto 2",
+            "kind": "bonus",
+            "requirement": "Il cliente deve risultare effettivamente in fornitura con Metano Nord nel mese di competenza.",
+            "quote": "a condizione che il cliente risulti effettivamente in fornitura con Metano Nord nel relativo mese di competenza"
+          }
+        ]
+      },
+      "literalQuotes": [
+        true
+      ],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:08:26.458Z"
+    },
+    {
+      "id": "R18",
+      "stage": "cascade",
+      "requestSha256": "fe14fa699a4d175840fc0d88d476c564b53e1768633656e3dda29fde203c7eb3",
+      "startedAt": "2026-11-30T18:08:23.230Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PT9HTQS6MHK7GMXW4AF4D4",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 772,
+        "completion_tokens": 375,
+        "total_tokens": 1147,
+        "cost": 0.0022665,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 223,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.0022665,
+        "gateway_cost": 0.0022665
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.0022665,
+      "result": {
+        "id": "R18",
+        "conditions": [
+          {
+            "target": "Bonus 1",
+            "kind": "bonus",
+            "requirement": "al termine di ogni mese di fornitura attiva, il Cliente deve risultare associato a una valida modalità di pagamento tramite addebito diretto SEPA e non devono risultare una o più bollette non pagate",
+            "quote": "L'erogazione del “Bonus 4,17” è comunque subordinata al fatto che, al termine di ogni mese di fornitura attiva, il Cliente risulti associato ad una valida modalità di pagamento tramite addebito diretto SEPA e non risultino una o più bollette non pagate da parte del Cliente."
+          }
+        ]
+      },
+      "literalQuotes": [
+        true
+      ],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:08:27.044Z"
+    },
+    {
+      "id": "R19",
+      "stage": "cascade",
+      "requestSha256": "56b3e26ab6ff19ba32cf17bc435981f4890584f280f91ad8d85252cab9388f05",
+      "startedAt": "2026-11-30T18:08:23.230Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PT9HTBSHP3AS0WW179SQN5",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 746,
+        "completion_tokens": 631,
+        "total_tokens": 1377,
+        "cost": 0.003399,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 336,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.003399,
+        "gateway_cost": 0.003399
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.003399,
+      "result": {
+        "id": "R19",
+        "conditions": [
+          {
+            "target": "Adesione",
+            "kind": "bundle_access",
+            "requirement": "Avere un contratto attivo di connettività con Newtec oppure attivare contestualmente anche la connettività, sullo stesso indirizzo.",
+            "quote": "Offerta attivabile solo per clienti con contratto attivo di connettività con Newtec -o che attivano contestualmente anche la connettività- sullo stesso indirizzo"
+          },
+          {
+            "target": "Sconto 1",
+            "kind": "bonus",
+            "requirement": "Nel mese di fatturazione il cliente deve avere un contratto di connettività attivo.",
+            "quote": "lo sconto cliente connettività si applica a condizione che nel mese di fatturazione il cliente abbia un contratto di connettività attivo"
+          },
+          {
+            "target": "Sconto 2",
+            "kind": "bonus",
+            "requirement": "Scegliere il canale comunicativo previsto per ottenere lo sconto.",
+            "quote": "sconto applicato ai clienti per scelta canale comunicativo pari a 4 €Mese"
+          },
+          {
+            "target": "Sconto 3",
+            "kind": "bonus",
+            "requirement": "Pagare tramite addebito bancario; è indicato anche l'addetto conto corrente.",
+            "quote": "sconto applicato ai clienti che pagano tramite addebito bancario pari a 4 €Mese | Add. Conto Corrente"
+          }
+        ]
+      },
+      "literalQuotes": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:08:30.010Z"
+    },
+    {
+      "id": "R20",
+      "stage": "cascade",
+      "requestSha256": "c55790d8c8cddfe55f563db445049dff95c371b972d34021260d7d942da33a9d",
+      "startedAt": "2026-11-30T18:08:23.231Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PT9HTC5KWRGMJDJ8A6FX29",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 601,
+        "completion_tokens": 398,
+        "total_tokens": 999,
+        "cost": 0.00224175,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 167,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.00224175,
+        "gateway_cost": 0.00224175
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.0022417500000000003,
+      "result": {
+        "id": "R20",
+        "conditions": [
+          {
+            "target": "Adesione",
+            "kind": "bonus",
+            "requirement": "La fornitura è subordinata all'assenza di morosità pregressa e all'esito positivo delle valutazioni di affidabilità creditizia (credit check).",
+            "quote": "La fornitura è subordinata dall'assenza di morosità pregressa e all'esito positivo delle valutazioni di affidabilità creditizia (credit check)."
+          },
+          {
+            "target": "Bonus SDD",
+            "kind": "bonus",
+            "requirement": "Scegliere il pagamento delle fatture mediante SEPA Direct Debit (SDD).",
+            "quote": "Levigas riconoscerà un bonus di 1,00 €/mese per ciascuna delle seguenti opzioni scelte dal Cliente: i) pagamento delle fatture mediante SEPA Direct Debit (SDD)"
+          },
+          {
+            "target": "Bonus bolletta elettronica",
+            "kind": "bonus",
+            "requirement": "Scegliere la ricezione delle fatture in formato elettronico.",
+            "quote": "ii) ricezione delle fatture in formato elettronico"
+          }
+        ]
+      },
+      "literalQuotes": [
+        true,
+        true,
+        true
+      ],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:08:27.297Z"
+    },
+    {
+      "id": "R21",
+      "stage": "cascade",
+      "requestSha256": "24b64216d1511e1e89d2aa26d081268eb37113a8a9b62e94393caa99889fa58e",
+      "startedAt": "2026-11-30T18:08:30.010Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PT9REVG8CD9MP15NX51D3J",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 533,
+        "completion_tokens": 139,
+        "total_tokens": 672,
+        "cost": 0.00102525,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 45,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.00102525,
+        "gateway_cost": 0.00102525
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.00102525,
+      "result": {
+        "id": "R21",
+        "conditions": [
+          {
+            "target": "Sconto 1",
+            "kind": "bonus",
+            "requirement": "Il cliente deve scegliere la spedizione delle bollette in formato elettronico (PDF).",
+            "quote": "Per i Clienti che scelgono la spedizioni delle bollette in formato elettronico (PDF) è previsto uno sconto mensile di 1€ per punto di prelievo."
+          }
+        ]
+      },
+      "literalQuotes": [
+        true
+      ],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:08:32.748Z"
+    },
+    {
+      "id": "R23",
+      "stage": "cascade",
+      "requestSha256": "1745f9bf3a01ec55d1d694126099a5277ad75944399367870c8c3abd7e46b57d",
+      "startedAt": "2026-11-30T18:08:30.011Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PT9REQY7WDY9AGPNBDR3DY",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 985,
+        "completion_tokens": 420,
+        "total_tokens": 1405,
+        "cost": 0.00262875,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 184,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.00262875,
+        "gateway_cost": 0.00262875
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.00262875,
+      "result": {
+        "id": "R23",
+        "conditions": [
+          {
+            "target": "Adesione",
+            "kind": "bonus",
+            "requirement": "Aver un consumo annuo fino a 2500 Smc e attivare l’addebito diretto in conto corrente (Sepa Core Direct Debit) come metodo di pagamento delle bollette.",
+            "quote": "L’offerta è riservata ai soli clienti finali domestici con consumo annuo fino a 2500 Smc; condizione necessaria per poter sottoscrivere l’offerta è anche l’attivazione dell’addebito diretto in conto corrente (Sepa Core Direct Debit) come metodo di pagamento delle bollette."
+          },
+          {
+            "target": "Sconto 1",
+            "kind": "bonus",
+            "requirement": "Avere l’addebito in conto corrente (Direct Debit) come modalità di pagamento e sospendere l’invio cartaceo del documento.",
+            "quote": "L'ECOSCONTO è subordinato alla presenza o all'attivazione dell'addebito in conto corrente (Direct Debit) come modalità di pagamento e alla sospensione dell'invio cartaceo del documento."
+          }
+        ]
+      },
+      "literalQuotes": [
+        true,
+        true
+      ],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:08:33.939Z"
+    },
+    {
+      "id": "R24",
+      "stage": "cascade",
+      "requestSha256": "a362713118cb389950ee66787f808497f3bf25e1bf6b6347c200360e43c8c51e",
+      "startedAt": "2026-11-30T18:08:30.011Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PT9RF1P5AFVPJP974XKJX8",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 549,
+        "completion_tokens": 259,
+        "total_tokens": 808,
+        "cost": 0.00157725,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 133,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.00157725,
+        "gateway_cost": 0.00157725
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.00157725,
+      "result": {
+        "id": "R24",
+        "conditions": [
+          {
+            "target": "Sconto 1",
+            "kind": "bonus",
+            "requirement": "pagamento con addebito su conto corrente SDD / domiciliazione bancaria",
+            "quote": "Sconto di 2,00 € al mese per pagamento addebito conto corrente SDD | Domiciliazione bancaria"
+          },
+          {
+            "target": "Sconto 2",
+            "kind": "bonus",
+            "requirement": "solo invio della bolletta digitale tramite mail",
+            "quote": "Sconto di 1,50 € al mese solo invio bolletta digitale tramite mail"
+          }
+        ]
+      },
+      "literalQuotes": [
+        true,
+        true
+      ],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:08:33.715Z"
+    },
+    {
+      "id": "R25",
+      "stage": "cascade",
+      "requestSha256": "d7104e1a4d92ea2d880b57e59236c9e3f8bdc9998d1817c232ca9593d9566335",
+      "startedAt": "2026-11-30T18:08:30.012Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PT9RF2Z84FH800CS1F9Z68",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 533,
+        "completion_tokens": 175,
+        "total_tokens": 708,
+        "cost": 0.00118725,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 156,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.00118725,
+        "gateway_cost": 0.00118725
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.00118725,
+      "result": {
+        "id": "R25",
+        "conditions": []
+      },
+      "literalQuotes": [],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:08:32.460Z"
+    },
+    {
+      "id": "R26",
+      "stage": "cascade",
+      "requestSha256": "578ffed49c64d478675cfe844a67887d5cfda64fbf4008b8c3a9f8edc0a6f93f",
+      "startedAt": "2026-11-30T18:08:33.940Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PT9W94HQBHHJVP2DXJ2ZZ6",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 1160,
+        "completion_tokens": 327,
+        "total_tokens": 1487,
+        "cost": 0.0023415,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 250,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.0023415,
+        "gateway_cost": 0.0023415
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.0023415,
+      "result": {
+        "id": "R26",
+        "conditions": [
+          {
+            "target": "Sconto 1",
+            "kind": "bonus",
+            "requirement": "pagamento automatico tramite SDD e fattura solo via email",
+            "quote": "Bonus di 24 €/anno in caso di pagamento automatico tramite SDD e congiuntamente fattura solo via email."
+          }
+        ]
+      },
+      "literalQuotes": [
+        true
+      ],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:08:38.311Z"
+    },
+    {
+      "id": "R28",
+      "stage": "cascade",
+      "requestSha256": "ea7f4e2f04f6fa1b1a1f60074c78ef04ad5474a82d31b3e6bd7ae6e4f7c4890c",
+      "startedAt": "2026-11-30T18:08:33.942Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PT9W9N7T8BB7WHGVRGZ9CJ",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 3384,
+        "completion_tokens": 57,
+        "total_tokens": 3441,
+        "cost": 0.0027945,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 38,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.0027945,
+        "gateway_cost": 0.0027945
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.0027945,
+      "result": {
+        "id": "R28",
+        "conditions": []
+      },
+      "literalQuotes": [],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:08:36.427Z"
+    },
+    {
+      "id": "R30",
+      "stage": "cascade",
+      "requestSha256": "7c374fd5cf3d46e392a401fb689560bc9c464f50b6bf91066eebfb207cffe6a0",
+      "startedAt": "2026-11-30T18:08:33.943Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PT9W9WQHJH84S6QRYGKGN4",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 596,
+        "completion_tokens": 207,
+        "total_tokens": 803,
+        "cost": 0.0013785,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 111,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.0013785,
+        "gateway_cost": 0.0013785
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.0013785,
+      "result": {
+        "id": "R30",
+        "conditions": [
+          {
+            "target": "Sconto 2",
+            "kind": "bundle_discount",
+            "requirement": "Per ottenere lo sconto, il cliente deve sottoscrivere almeno una fornitura luce e una fornitura gas con un prodotto NOVA Now.",
+            "quote": "Sconto applicato ai clienti che sottoscrivono almeno una fornitura luce ed una gas con un prodotto NOVA Now"
+          }
+        ]
+      },
+      "literalQuotes": [
+        true
+      ],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:08:37.583Z"
+    },
+    {
+      "id": "R31",
+      "stage": "cascade",
+      "requestSha256": "94c3eaacfa96f62316f86ff8173c76af2aafbf83354086fd68d0be929b6b44b3",
+      "startedAt": "2026-11-30T18:08:33.944Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PT9WAN31BTF0YS7T6HAZMZ",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 983,
+        "completion_tokens": 758,
+        "total_tokens": 1741,
+        "cost": 0.00414825,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 516,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.00414825,
+        "gateway_cost": 0.00414825
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.00414825,
+      "result": {
+        "id": "R31",
+        "conditions": [
+          {
+            "target": "Adesione",
+            "kind": "bonus",
+            "requirement": "Cliente finale domestico con consumo annuo fino a 2500 Smc e attivazione dell’addebito diretto in conto corrente (Sepa Core Direct Debit) come metodo di pagamento delle bollette.",
+            "quote": "L’offerta è riservata ai soli clienti finali domestici con consumo annuo fino a 2500 Smc; condizione necessaria per poter sottoscrivere l’offerta è anche l’attivazione dell’addebito diretto in conto corrente (Sepa Core Direct Debit) come metodo di pagamento delle bollette."
+          },
+          {
+            "target": "Sconto 1",
+            "kind": "bonus",
+            "requirement": "Presenza o attivazione dell’addebito in conto corrente (Direct Debit) come modalità di pagamento e sospensione dell’invio cartaceo del documento.",
+            "quote": "L'ECOSCONTO è subordinato alla presenza o all'attivazione dell'addebito in conto corrente (Direct Debit) come modalità di pagamento e alla sospensione dell'invio cartaceo del documento."
+          }
+        ]
+      },
+      "literalQuotes": [
+        true,
+        true
+      ],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:08:40.032Z"
+    },
+    {
+      "id": "R32",
+      "stage": "cascade",
+      "requestSha256": "10d171e119eb812008a322a4859e25cf88883cc533ea3db830af724ab584e31d",
+      "startedAt": "2026-11-30T18:08:40.033Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PTA2D90ZSPG142JS9JS8Z6",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 1043,
+        "completion_tokens": 756,
+        "total_tokens": 1799,
+        "cost": 0.00418425,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 481,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.00418425,
+        "gateway_cost": 0.00418425
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.0041842500000000005,
+      "result": {
+        "id": "R32",
+        "conditions": [
+          {
+            "target": "Sconto 1",
+            "kind": "bonus",
+            "requirement": "Per ottenere il bonus bisogna richiedere l’invio della fattura mediante posta elettronica.",
+            "quote": "Bonus di 1,00 € per invio fattura mediante posta elettronica"
+          },
+          {
+            "target": "Sconto 2",
+            "kind": "bonus",
+            "requirement": "Per ottenere il bonus bisogna pagare con SDD oppure con domiciliazione bancaria.",
+            "quote": "Bonus di 1,00 € per pagamento con SDD | Bonus di 1,00 € per pagamento con domiciliazione bancaria"
+          },
+          {
+            "target": "Adesione",
+            "kind": "bundle_access",
+            "requirement": "Per aderire alla promozione è necessario sottoscrivere la proposta di contratto con Semplice Gas e Luce Spa nel mercato libero, con acquisto della Logicard Casa.",
+            "quote": "Sottoscrivendo la proposta di contratto con Semplice Gas e Luce Spa nel mercato libero, Lei aderisce alla promozione Semplice Gas e Luce Logicard Casa: con soli 168,00 €/anno oltre IVA per ciascuna utenza attivata, pagabili in bolletta a 14,00 €/mese oltre IVA, acquisterà la Logicard Casa"
+          }
+        ]
+      },
+      "literalQuotes": [
+        true,
+        true,
+        true
+      ],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:08:46.294Z"
+    },
+    {
+      "id": "R33",
+      "stage": "cascade",
+      "requestSha256": "88084f1dde19b3ec16a3a87dcbfcad3106910bfef4d26799fc79b80dc653575a",
+      "startedAt": "2026-11-30T18:08:40.034Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PTA2D5KJ9Q6DV5K5FM615G",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 585,
+        "completion_tokens": 87,
+        "total_tokens": 672,
+        "cost": 0.00083025,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 68,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.00083025,
+        "gateway_cost": 0.00083025
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.00083025,
+      "result": {
+        "id": "R33",
+        "conditions": []
+      },
+      "literalQuotes": [],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:08:43.153Z"
+    },
+    {
+      "id": "R34",
+      "stage": "cascade",
+      "requestSha256": "57263f0ee37ebc42f872cf67798dee309827cf3f7efb72b43d09f462e263ad73",
+      "startedAt": "2026-11-30T18:08:40.036Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PTA2DDDCYKMEX6FJ9S1RQR",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 488,
+        "completion_tokens": 62,
+        "total_tokens": 550,
+        "cost": 0.000645,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 43,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.000645,
+        "gateway_cost": 0.000645
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.000645,
+      "result": {
+        "id": "R34",
+        "conditions": []
+      },
+      "literalQuotes": [],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:08:43.169Z"
+    },
+    {
+      "id": "R36",
+      "stage": "cascade",
+      "requestSha256": "2e0b4f84b1e0b54eb9723d0fddad0585e57c3ada5354138448eaeaeb70c1b864",
+      "startedAt": "2026-11-30T18:08:40.037Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PTA2DQNXT5KC7DN5AS31EY",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 1231,
+        "completion_tokens": 425,
+        "total_tokens": 1656,
+        "cost": 0.00283575,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 77,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.00283575,
+        "gateway_cost": 0.00283575
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.00283575,
+      "result": {
+        "id": "R36",
+        "conditions": [
+          {
+            "target": "Sconto 1",
+            "kind": "bonus",
+            "requirement": "Essere cliente WINDTRE con un’offerta attiva di telefonia e/o con un’assicurazione distribuita da Wind Tre S.p.A. come intermediario assicurativo.",
+            "quote": "Per i soli clienti WINDTRE con un’offerta attiva di telefonia e/o con un’assicurazione distribuita da Wind Tre S.p.A. quale intermediario assicurativo iscritto in sezione A-Agenti del RUI con n. A000732828 sottoposto a vigilanza di IVASS e titolare del marchio WINDTRE ASSICURAZIONI, hai diritto a uno sconto del 50% sul contributo fisso pari a 6,50€ al mese (pari a 78€ all'anno)."
+          },
+          {
+            "target": "Sconto 2",
+            "kind": "bonus",
+            "requirement": "Essere cliente WINDTRE con un’offerta attiva di telefonia e/o con un’assicurazione distribuita da Wind Tre S.p.A. come intermediario assicurativo.",
+            "quote": "Per i soli clienti WINDTRE con un’offerta attiva di telefonia e/o con un’assicurazione distribuita da Wind Tre S.p.A. quale intermediario assicurativo iscritto in sezione A-Agenti del RUI con n. A000732828 sottoposto a vigilanza di IVASS e titolare del marchio WINDTRE ASSICURAZIONI, hai diritto a uno sconto del 50% sul corrispettivo al consumo pari a 0,0139 €/kWh."
+          }
+        ]
+      },
+      "literalQuotes": [
+        true,
+        true
+      ],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:08:43.861Z"
+    },
+    {
+      "id": "R02",
+      "stage": "audit",
+      "requestSha256": "ef7c4eff0136e02a0236b4c39cc6b0f887b8a5630533a443d11514522e31085e",
+      "startedAt": "2026-11-30T18:08:53.217Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PTAF63GDM0J9Y0E2GNC2ND",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 756,
+        "completion_tokens": 41,
+        "total_tokens": 797,
+        "cost": 0.0007515,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 22,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.0007515,
+        "gateway_cost": 0.0007515
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.0007515,
+      "result": {
+        "id": "R02",
+        "conditions": []
+      },
+      "literalQuotes": [],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:08:54.819Z"
+    },
+    {
+      "id": "R04",
+      "stage": "audit",
+      "requestSha256": "b1a7efdfcd10ab7eb16916ed2e3647d4ad85255083f90486d0e5e3238ff96af5",
+      "startedAt": "2026-11-30T18:08:54.822Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PTAH7RX9BANAVT7Z60BF66",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 746,
+        "completion_tokens": 65,
+        "total_tokens": 811,
+        "cost": 0.000852,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 46,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.000852,
+        "gateway_cost": 0.000852
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.000852,
+      "result": {
+        "id": "R04",
+        "conditions": []
+      },
+      "literalQuotes": [],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:08:58.208Z"
+    },
+    {
+      "id": "R05",
+      "stage": "audit",
+      "requestSha256": "9e4992cdfc9a4dacf4e453d24b8cd116aa66e29cc8e90f4a99178d1586baf21d",
+      "startedAt": "2026-11-30T18:08:54.824Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PTAH7S0FDEAZCXSZ719KK7",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 757,
+        "completion_tokens": 47,
+        "total_tokens": 804,
+        "cost": 0.00077925,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 28,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.00077925,
+        "gateway_cost": 0.00077925
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.00077925,
+      "result": {
+        "id": "R05",
+        "conditions": []
+      },
+      "literalQuotes": [],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:08:57.983Z"
+    },
+    {
+      "id": "R11",
+      "stage": "audit",
+      "requestSha256": "00e28f654496897121b80b4a0b707e72e5acf2c55dc840e2446b34f4dcb1e627",
+      "startedAt": "2026-11-30T18:08:54.825Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PTAGZ9VVQJ8K09KED63F1V",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 493,
+        "completion_tokens": 45,
+        "total_tokens": 538,
+        "cost": 0.00057225,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 26,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.00057225,
+        "gateway_cost": 0.00057225
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.0005722500000000001,
+      "result": {
+        "id": "R11",
+        "conditions": []
+      },
+      "literalQuotes": [],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:08:57.635Z"
+    },
+    {
+      "id": "R12",
+      "stage": "audit",
+      "requestSha256": "09d219784b0a05fd75801fb72718e23d912509855c46c55d3d5efa07880cf922",
+      "startedAt": "2026-11-30T18:08:54.827Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PTAGZ4Y8A9GYJ18J207C9R",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 505,
+        "completion_tokens": 64,
+        "total_tokens": 569,
+        "cost": 0.00066675,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 45,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.00066675,
+        "gateway_cost": 0.00066675
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.00066675,
+      "result": {
+        "id": "R12",
+        "conditions": []
+      },
+      "literalQuotes": [],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:08:58.236Z"
+    },
+    {
+      "id": "R16",
+      "stage": "audit",
+      "requestSha256": "de5182835bd062abc5b32825731bb6d3ae0db7ddd6c5900a7dd0e51edb43e30c",
+      "startedAt": "2026-11-30T18:08:58.237Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PTAM1P71J7XCARVCR4PZQ5",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 695,
+        "completion_tokens": 135,
+        "total_tokens": 830,
+        "cost": 0.00112875,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.00112875,
+        "gateway_cost": 0.00112875
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.00112875,
+      "result": {
+        "id": "R16",
+        "conditions": [
+          {
+            "target": "Adesione",
+            "kind": "bundle_access",
+            "requirement": "L'attivazione della fornitura e l'efficacia del contratto sono subordinate all'assenza di morosità pregressa attribuibile al cliente e all'esito positivo del credit check.",
+            "quote": "L'attivazione della fornitura e quindi l'efficacia del Contratto è subordinata all'assenza di situazioni di morosità pregressa attribuibile al Cliente e all'esito positivo delle valutazioni sulla sua affidabilità creditizia (credit check)."
+          }
+        ]
+      },
+      "literalQuotes": [
+        true
+      ],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:08:59.948Z"
+    },
+    {
+      "id": "R17",
+      "stage": "audit",
+      "requestSha256": "ab4e34022bfb6bd6c5d680aaa2784bfc7154e0ab668be0818c9b5e5bf2f28638",
+      "startedAt": "2026-11-30T18:08:58.239Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PTAM22NGYMR7FSV8529XS1",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 620,
+        "completion_tokens": 534,
+        "total_tokens": 1154,
+        "cost": 0.002868,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 427,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.002868,
+        "gateway_cost": 0.002868
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.0028680000000000003,
+      "result": {
+        "id": "R17",
+        "conditions": [
+          {
+            "target": "Adesione",
+            "kind": "bonus",
+            "requirement": "La fornitura è subordinata all’assenza di morosità pregressa e all’esito positivo delle valutazioni di affidabilità creditizia (credit check).",
+            "quote": "La fornitura è subordinata dall'assenza di morosità pregressa e all'esito positivo delle valutazioni di affidabilità creditizia (credit check)."
+          }
+        ]
+      },
+      "literalQuotes": [
+        true
+      ],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:09:04.193Z"
+    },
+    {
+      "id": "R22",
+      "stage": "audit",
+      "requestSha256": "0442864a8a14d1ee7bff70258905d5abc84ac3d7e86a1130e0c8c2b062555297",
+      "startedAt": "2026-11-30T18:08:58.241Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PTAM26JH08YPDE5QN1JAE9",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 516,
+        "completion_tokens": 70,
+        "total_tokens": 586,
+        "cost": 0.000702,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 51,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.000702,
+        "gateway_cost": 0.000702
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.000702,
+      "result": {
+        "id": "R22",
+        "conditions": []
+      },
+      "literalQuotes": [],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:09:00.972Z"
+    },
+    {
+      "id": "R27",
+      "stage": "audit",
+      "requestSha256": "03deec901a04995e393ee6cc703661be7ea829b5d0f624299adb06c0156c7394",
+      "startedAt": "2026-11-30T18:08:58.242Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PTAM32VDQPBYY2V20RTPJV",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 1848,
+        "completion_tokens": 48,
+        "total_tokens": 1896,
+        "cost": 0.001602,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 29,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.001602,
+        "gateway_cost": 0.001602
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.0016020000000000001,
+      "result": {
+        "id": "R27",
+        "conditions": []
+      },
+      "literalQuotes": [],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:09:00.751Z"
+    },
+    {
+      "id": "R29",
+      "stage": "audit",
+      "requestSha256": "3768104260bf04d5d8c9edea4a348e5f8f31f67bc83cd538300a88180a8bdbf7",
+      "startedAt": "2026-11-30T18:09:04.195Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PTASW9J11JR17JS95BJNCH",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 1744,
+        "completion_tokens": 65,
+        "total_tokens": 1809,
+        "cost": 0.0016005,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 46,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.0016005,
+        "gateway_cost": 0.0016005
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.0016005000000000001,
+      "result": {
+        "id": "R29",
+        "conditions": []
+      },
+      "literalQuotes": [],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:09:07.054Z"
+    },
+    {
+      "id": "R35",
+      "stage": "audit",
+      "requestSha256": "01ea3a41b9e190bc808160aafcec87f5421ff8739c7262e33d3cca6b68ba7760",
+      "startedAt": "2026-11-30T18:09:04.196Z",
+      "httpStatus": 200,
+      "gatewayId": "gen_01M8PTAST3F4J0NPZ0FQ7VTM6A",
+      "returnedModel": "openai/gpt-5.4-mini",
+      "usage": {
+        "prompt_tokens": 535,
+        "completion_tokens": 92,
+        "total_tokens": 627,
+        "cost": 0.00081525,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": null,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 73,
+          "image_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "market_cost": 0.00081525,
+        "gateway_cost": 0.00081525
+      },
+      "provider": null,
+      "finishReason": "stop",
+      "estimatedCostUsd": 0.00081525,
+      "result": {
+        "id": "R35",
+        "conditions": []
+      },
+      "literalQuotes": [],
+      "status": "ok",
+      "finishedAt": "2026-11-30T18:09:07.156Z"
+    }
+  ]
+}

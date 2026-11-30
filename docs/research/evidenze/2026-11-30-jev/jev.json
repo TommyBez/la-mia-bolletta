@@ -1,0 +1,614 @@
+[
+  {
+    "id": "R01",
+    "route": true,
+    "probabilities": {
+      "discount": 0.37,
+      "product": 0.1
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 588,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.000024696",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "92905702f1afa5307722d494b47f57b763b8e25b4c86dd7b86925bdc4d46de8e",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R02",
+    "route": false,
+    "probabilities": {
+      "discount": 0.04,
+      "product": 0.04
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 881,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.000037002",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "284315ef0d69f24b99a3e4aa5ac1bc570955df316c598229064a20fcd18425c4",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R03",
+    "route": true,
+    "probabilities": {
+      "discount": 0.61,
+      "product": 0.28
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 654,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.000027468",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "d0e015d9d05f53462e81e76c69ba7a1351b10c5be9ebdf3b463d56781a77dc77",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R04",
+    "route": false,
+    "probabilities": {
+      "discount": 0.23,
+      "product": 0.11
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 861,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.000036162",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "37ee4be3feafd6989a25921d7fa22b2aee2807937fc6cf05a14421bf54e74b66",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R05",
+    "route": false,
+    "probabilities": {
+      "discount": 0.05,
+      "product": 0.1
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 882,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.000037044",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "f6a29bd9cfac400c6416d30125db7ffaa05ad267dbe9cc6b8ae047d0a7597050",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R06",
+    "route": true,
+    "probabilities": {
+      "discount": 0.46,
+      "product": 0.04
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 3332,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.000139944",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "48cd1c105159bc984cdb88aae99eeb5bbc8cf049ca09b95b886a705a73a68bd2",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R07",
+    "route": true,
+    "probabilities": {
+      "discount": 0.95,
+      "product": 0.11
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 733,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.000030786",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "6989e76399cf322215b64e0372047f5cff2f24e9a48b1f5c32d41de9eddb3355",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R08",
+    "route": true,
+    "probabilities": {
+      "discount": 0.99,
+      "product": 0.87
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 993,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.000041706",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "09e4b234dacf641abcc39a09f54eb58af4d658302310040960bd0a1e3050158f",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R09",
+    "route": true,
+    "probabilities": {
+      "discount": 0.98,
+      "product": 0.19
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 688,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.000028896",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "4eb6109ea5403e66ee175d535dd4a4311f7fd1e50c69e3594b5cce7ef71a7e99",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R10",
+    "route": true,
+    "probabilities": {
+      "discount": 0.5,
+      "product": 0.98
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 782,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.000032844",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "988cd46b8b2a4f2126990c53b638f8d78dfa723f38ff18b9564a1203ea6ccca7",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R11",
+    "route": false,
+    "probabilities": {
+      "discount": 0.05,
+      "product": 0.11
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 594,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.000024948",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "6246d8207651ea40d9e78d2e852e3041124a281ac2b32c6d2dfe413ad60bf8e3",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R12",
+    "route": false,
+    "probabilities": {
+      "discount": 0.07,
+      "product": 0.04
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 605,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.00002541",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "0dc2b631721f8c2962181e3aa8663ff0f400d95cfc0d53f2e2def820527fca4b",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R13",
+    "route": true,
+    "probabilities": {
+      "discount": 0.98,
+      "product": 0.18
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 835,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.00003507",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "bca0759069863f01e809141f1ce45c4906040a1f8bd8c53e214fc7819e047672",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R14",
+    "route": true,
+    "probabilities": {
+      "discount": 0.98,
+      "product": 0.16
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 766,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.000032172",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "38c1a7fe5e9c021049d9a885dced910794a2934ead44daf95d66f7fdb13af5b8",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R15",
+    "route": true,
+    "probabilities": {
+      "discount": 0.87,
+      "product": 0.26
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 1344,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.000056448",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "9fd13a76aeac468358f553616151fedc3f19f91c4497a5c8837a96e1c439b46c",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R16",
+    "route": false,
+    "probabilities": {
+      "discount": 0.12,
+      "product": 0.03
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 814,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.000034188",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "1a267d92eac3406a0559789e39e27e6576565f19c35b5294adf21289b8fdb8e2",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R17",
+    "route": false,
+    "probabilities": {
+      "discount": 0.1,
+      "product": 0.24
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 723,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.000030366",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "ec9f62d5c97a57684ea9946fec9c3884aca6d81d0548123da890f10e6dd351fe",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R18",
+    "route": true,
+    "probabilities": {
+      "discount": 0.99,
+      "product": 0.18
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 890,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.00003738",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "00b3a6c8690a08f623c1e53dc9fbf50628b00d7dd292d5a478a3b7e7f0525af6",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R19",
+    "route": true,
+    "probabilities": {
+      "discount": 0.99,
+      "product": 0.97
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 863,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.000036246",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "7338462b6b8eff9c7a53038a28ca82a2e0b5fd1bba7f2f3726e30a4763da54bc",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R20",
+    "route": true,
+    "probabilities": {
+      "discount": 0.98,
+      "product": 0.1
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 702,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.000029484",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "cb35e88a962818bd67f3c3108c67c800f2b816d707b3b381ac2f37e89ef037e9",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R21",
+    "route": true,
+    "probabilities": {
+      "discount": 0.99,
+      "product": 0.09
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 630,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.00002646",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "da8855de453aa1e591ce600504f171b88a0ef8f61cbad5d23201db0dafc4d019",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R22",
+    "route": false,
+    "probabilities": {
+      "discount": 0.03,
+      "product": 0.05
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 610,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.00002562",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "42163100261fe5844a023f93d0f28e3dafb2ddc31e418a429add565094fd06a2",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R23",
+    "route": true,
+    "probabilities": {
+      "discount": 0.98,
+      "product": 0.13
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 1121,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.000047082",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "40ea7271f05fa17799b22278d9e345bae6364f13602c1fdbaaaef59c992b3665",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R24",
+    "route": true,
+    "probabilities": {
+      "discount": 0.99,
+      "product": 0.07
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 640,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.00002688",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "6dd52dfd2985ebdb2cb380d43278d2e51235fbd7e803f65a719188f677091513",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R25",
+    "route": true,
+    "probabilities": {
+      "discount": 0.11,
+      "product": 0.35
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 626,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.000026292",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "c43c74d9b1ab3f4c82d573543408080051ac0015ba9eef85564f9a0088703475",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R26",
+    "route": true,
+    "probabilities": {
+      "discount": 0.98,
+      "product": 0.1
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 1313,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.000055146",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "359e340796faec533728304e4bd1a4137648df3ac1d8885d70cef7b160d73633",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R27",
+    "route": false,
+    "probabilities": {
+      "discount": 0.06,
+      "product": 0.05
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 2059,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.000086478",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "1bb7e30f8410c635b59ad5c940279fb7d6dc098ac700a15f924579c7fc5fbe28",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R28",
+    "route": true,
+    "probabilities": {
+      "discount": 0.94,
+      "product": 0.13
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 3755,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.00015771",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "4a74fdb0f82234575797c8ea16b5845780e34a691bb24136f4e97af6a50ae880",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R29",
+    "route": false,
+    "probabilities": {
+      "discount": 0.19,
+      "product": 0.07
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 1964,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.000082488",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "bd22221a53bf8ce35e21e7f98c65899565ca3b897b297b359cfaafb9243938d8",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R30",
+    "route": true,
+    "probabilities": {
+      "discount": 0.93,
+      "product": 0.84
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 692,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.000029064",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "f7fa014c9c1d1e99a880bc21c9bc3d64bb209dd61b8e7de8bbdce42a41ae499d",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R31",
+    "route": true,
+    "probabilities": {
+      "discount": 0.98,
+      "product": 0.12
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 1118,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.000046956",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "a76c9d1ad214ab8efb964b526e3ff49a9379ba3a6ee97b9bb6576cc6776a279f",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R32",
+    "route": true,
+    "probabilities": {
+      "discount": 0.99,
+      "product": 0.43
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 1172,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.000049224",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "193e4bba8c2a010b7fe7c84c1b60b6be78240789ff1e39d39d4197403efd87b7",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R33",
+    "route": true,
+    "probabilities": {
+      "discount": 0.93,
+      "product": 0.09
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 679,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.000028518",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "37cf9f08c047d5d553e85ea1ca35a6e3319f10969b5e65422a4177d893349aba",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R34",
+    "route": true,
+    "probabilities": {
+      "discount": 0.25,
+      "product": 0.48
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 580,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.00002436",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "0447953fbdabf374d0c5bea404c6550aff9cca5f347da4bdeece8fa4052a3687",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R35",
+    "route": false,
+    "probabilities": {
+      "discount": 0.07,
+      "product": 0.03
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 631,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.000026502",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "c3cdd7b3f895c93c9e2c9478ce9bea1daa1a965eb57226f88440117c94b850a3",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  },
+  {
+    "id": "R36",
+    "route": true,
+    "probabilities": {
+      "discount": 0.99,
+      "product": 0.92
+    },
+    "model": "typesafe-ai/jev-1.14.0",
+    "usage": {
+      "input_tokens": 1411,
+      "output_tokens": 36
+    },
+    "gateway_cost_usd": "0.000059262",
+    "gateway_provider": "typesafe-ai",
+    "text_sha256": "bed61af8cbc5ee392578985a54ecbfe3d39a00e0169b39967e47b0c62d9b6330",
+    "config_sha256": "0f5593afe69c9923a20762a31c0b4a739107dae2f1717d61324d1d08176a90ad"
+  }
+]

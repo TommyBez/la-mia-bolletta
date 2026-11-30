@@ -1,0 +1,376 @@
+[
+  {
+    "id": "R01",
+    "conditions": []
+  },
+  {
+    "id": "R02",
+    "conditions": []
+  },
+  {
+    "id": "R03",
+    "conditions": []
+  },
+  {
+    "id": "R04",
+    "conditions": []
+  },
+  {
+    "id": "R05",
+    "conditions": []
+  },
+  {
+    "id": "R06",
+    "conditions": []
+  },
+  {
+    "id": "R07",
+    "conditions": [
+      {
+        "target": "Sconto 1",
+        "kind": "bonus",
+        "requirement": "Per ottenere lo sconto è richiesta la modalità di pagamento RID.",
+        "quote": "SCONTO SDD | MODALITA' DI PAGAMENTO RID"
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "conditions": [
+      {
+        "target": "Sconto 1",
+        "kind": "bonus",
+        "requirement": "pagamento a mezzo SDD, cioè domiciliazione bancaria",
+        "quote": "SCONTO APPLICATO A FRONTE DI PAGAMENTO A MEZZO SDD | DOMICILIAZIONE BANCARIA"
+      },
+      {
+        "target": "Sconto 2",
+        "kind": "bonus",
+        "requirement": "invio delle fatture a mezzo esclusivo mail",
+        "quote": "SCONTO APPLICATO A FRONTE DI INVIO FATTURE A MEZZO ESCLUSIVO MAIL"
+      },
+      {
+        "target": "SCONTO FIBRA",
+        "kind": "bundle_discount",
+        "requirement": "in presenza dell'offerta Tiscali Casa Fibra Power oppure Tiscali Casa Fibra Power Home Safe",
+        "quote": "3€/mese per fornitura attiva (fino ad un massimo di 6€/mese per cliente) in caso di offerta Tiscali Casa Fibra Power; 2,5€/mese per fornitura attiva (fino ad un massimo di 5€/mese per cliente) in caso di offerta Tiscali Casa Fibra Power Home Safe."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "conditions": [
+      {
+        "target": "bonus",
+        "kind": "bonus",
+        "requirement": "Il cliente deve scegliere una o entrambe le seguenti opzioni: pagamento delle fatture mediante SEPA Direct Debit (SDD) e/o ricezione delle fatture in formato elettronico; il bonus di 1,00 €/mese spetta per ciascuna opzione scelta.",
+        "quote": "Levigas riconoscerà un bonus di 1,00 €/mese per ciascuna delle seguenti opzioni scelte dal Cliente: i) pagamento delle fatture mediante SEPA Direct Debit (SDD) ii) ricezione delle fatture in formato elettronico"
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "conditions": [
+      {
+        "target": "Adesione",
+        "kind": "bundle_access",
+        "requirement": "Per aderire all’offerta luce il cliente deve sottoscrivere contestualmente al contratto commodity anche un contratto per l’acquisto di pannelli fotovoltaici con Plenitude Energy Services.",
+        "quote": "riservata ai clienti che sottoscrivono contestualmente al contratto commodity anche un contratto per l'acquisto di pannelli fotovoltaici con Plenitude Energy Services"
+      }
+    ]
+  },
+  {
+    "id": "R11",
+    "conditions": []
+  },
+  {
+    "id": "R12",
+    "conditions": []
+  },
+  {
+    "id": "R13",
+    "conditions": [
+      {
+        "target": "Adesione",
+        "kind": "bonus",
+        "requirement": "L’attivazione della fornitura è subordinata all’esito positivo delle verifiche sull’assenza di precedenti morosità e alla valutazione sull’affidabilità creditizia del Cliente.",
+        "quote": "L'attivazione della fornitura è condizionata all’esito positivo delle verifiche sull’assenza di precedenti morosità e alla valutazione sull’affidabilità creditizia del Cliente."
+      },
+      {
+        "target": "Sconto 1",
+        "kind": "bonus",
+        "requirement": "Per ottenere il Bonus Flex 40, il Cliente non deve risolvere il contratto con ARGOS prima dell’anno dalla data di decorrenza del contratto; inoltre, al termine dell’anno deve risultare associato a una valida modalità di pagamento tramite addebito diretto SEPA e non devono risultare una o più bollette non pagate.",
+        "quote": "Bonus una tantum del valore di 40,00 € + IVA, erogato in bolletta qualora il Cliente non risolva il contratto con ARGOS prima dell’anno, dalla data di decorrenza del contratto. L'erogazione del Bonus “Flex 40” è comunque subordinata al fatto che, al termine dell'anno, il Cliente risulti associato ad una valida modalità di pagamento tramite addebito diretto SEPA e non risultino una o più bollette non pagate da parte del Cliente."
+      }
+    ]
+  },
+  {
+    "id": "R14",
+    "conditions": [
+      {
+        "target": "Sconto 1",
+        "kind": "bonus",
+        "requirement": "Sottoscrivere la fatturazione elettronica per ottenere lo sconto BOL.",
+        "quote": "Sconto 1 [Sconto BOL]: Sconto fatturazione elettronica, valido per tutta la durata del servizio."
+      },
+      {
+        "target": "Sconto 2",
+        "kind": "bonus",
+        "requirement": "Attivare la domiciliazione diretta SDD per ottenere lo sconto SDD.",
+        "quote": "Sconto 2 [Sconto SDD]: Sconto domiciliazione diretta SDD, valido per tutta la durata del servizio."
+      }
+    ]
+  },
+  {
+    "id": "R15",
+    "conditions": [
+      {
+        "target": "Sconto 2",
+        "kind": "bonus",
+        "requirement": "Il cliente deve risultare effettivamente in fornitura con Metano Nord nel mese di competenza.",
+        "quote": "a condizione che il cliente risulti effettivamente in fornitura con Metano Nord nel relativo mese di competenza"
+      }
+    ]
+  },
+  {
+    "id": "R16",
+    "conditions": [
+      {
+        "target": "Adesione",
+        "kind": "bundle_access",
+        "requirement": "L'attivazione della fornitura e l'efficacia del contratto sono subordinate all'assenza di morosità pregressa attribuibile al cliente e all'esito positivo del credit check.",
+        "quote": "L'attivazione della fornitura e quindi l'efficacia del Contratto è subordinata all'assenza di situazioni di morosità pregressa attribuibile al Cliente e all'esito positivo delle valutazioni sulla sua affidabilità creditizia (credit check)."
+      }
+    ]
+  },
+  {
+    "id": "R17",
+    "conditions": [
+      {
+        "target": "Adesione",
+        "kind": "bonus",
+        "requirement": "La fornitura è subordinata all’assenza di morosità pregressa e all’esito positivo delle valutazioni di affidabilità creditizia (credit check).",
+        "quote": "La fornitura è subordinata dall'assenza di morosità pregressa e all'esito positivo delle valutazioni di affidabilità creditizia (credit check)."
+      }
+    ]
+  },
+  {
+    "id": "R18",
+    "conditions": [
+      {
+        "target": "Bonus 1",
+        "kind": "bonus",
+        "requirement": "al termine di ogni mese di fornitura attiva, il Cliente deve risultare associato a una valida modalità di pagamento tramite addebito diretto SEPA e non devono risultare una o più bollette non pagate",
+        "quote": "L'erogazione del “Bonus 4,17” è comunque subordinata al fatto che, al termine di ogni mese di fornitura attiva, il Cliente risulti associato ad una valida modalità di pagamento tramite addebito diretto SEPA e non risultino una o più bollette non pagate da parte del Cliente."
+      }
+    ]
+  },
+  {
+    "id": "R19",
+    "conditions": [
+      {
+        "target": "Adesione",
+        "kind": "bundle_access",
+        "requirement": "Avere un contratto attivo di connettività con Newtec oppure attivare contestualmente anche la connettività, sullo stesso indirizzo.",
+        "quote": "Offerta attivabile solo per clienti con contratto attivo di connettività con Newtec -o che attivano contestualmente anche la connettività- sullo stesso indirizzo"
+      },
+      {
+        "target": "Sconto 1",
+        "kind": "bonus",
+        "requirement": "Nel mese di fatturazione il cliente deve avere un contratto di connettività attivo.",
+        "quote": "lo sconto cliente connettività si applica a condizione che nel mese di fatturazione il cliente abbia un contratto di connettività attivo"
+      },
+      {
+        "target": "Sconto 2",
+        "kind": "bonus",
+        "requirement": "Scegliere il canale comunicativo previsto per ottenere lo sconto.",
+        "quote": "sconto applicato ai clienti per scelta canale comunicativo pari a 4 €Mese"
+      },
+      {
+        "target": "Sconto 3",
+        "kind": "bonus",
+        "requirement": "Pagare tramite addebito bancario; è indicato anche l'addetto conto corrente.",
+        "quote": "sconto applicato ai clienti che pagano tramite addebito bancario pari a 4 €Mese | Add. Conto Corrente"
+      }
+    ]
+  },
+  {
+    "id": "R20",
+    "conditions": [
+      {
+        "target": "Adesione",
+        "kind": "bonus",
+        "requirement": "La fornitura è subordinata all'assenza di morosità pregressa e all'esito positivo delle valutazioni di affidabilità creditizia (credit check).",
+        "quote": "La fornitura è subordinata dall'assenza di morosità pregressa e all'esito positivo delle valutazioni di affidabilità creditizia (credit check)."
+      },
+      {
+        "target": "Bonus SDD",
+        "kind": "bonus",
+        "requirement": "Scegliere il pagamento delle fatture mediante SEPA Direct Debit (SDD).",
+        "quote": "Levigas riconoscerà un bonus di 1,00 €/mese per ciascuna delle seguenti opzioni scelte dal Cliente: i) pagamento delle fatture mediante SEPA Direct Debit (SDD)"
+      },
+      {
+        "target": "Bonus bolletta elettronica",
+        "kind": "bonus",
+        "requirement": "Scegliere la ricezione delle fatture in formato elettronico.",
+        "quote": "ii) ricezione delle fatture in formato elettronico"
+      }
+    ]
+  },
+  {
+    "id": "R21",
+    "conditions": [
+      {
+        "target": "Sconto 1",
+        "kind": "bonus",
+        "requirement": "Il cliente deve scegliere la spedizione delle bollette in formato elettronico (PDF).",
+        "quote": "Per i Clienti che scelgono la spedizioni delle bollette in formato elettronico (PDF) è previsto uno sconto mensile di 1€ per punto di prelievo."
+      }
+    ]
+  },
+  {
+    "id": "R22",
+    "conditions": []
+  },
+  {
+    "id": "R23",
+    "conditions": [
+      {
+        "target": "Adesione",
+        "kind": "bonus",
+        "requirement": "Aver un consumo annuo fino a 2500 Smc e attivare l’addebito diretto in conto corrente (Sepa Core Direct Debit) come metodo di pagamento delle bollette.",
+        "quote": "L’offerta è riservata ai soli clienti finali domestici con consumo annuo fino a 2500 Smc; condizione necessaria per poter sottoscrivere l’offerta è anche l’attivazione dell’addebito diretto in conto corrente (Sepa Core Direct Debit) come metodo di pagamento delle bollette."
+      },
+      {
+        "target": "Sconto 1",
+        "kind": "bonus",
+        "requirement": "Avere l’addebito in conto corrente (Direct Debit) come modalità di pagamento e sospendere l’invio cartaceo del documento.",
+        "quote": "L'ECOSCONTO è subordinato alla presenza o all'attivazione dell'addebito in conto corrente (Direct Debit) come modalità di pagamento e alla sospensione dell'invio cartaceo del documento."
+      }
+    ]
+  },
+  {
+    "id": "R24",
+    "conditions": [
+      {
+        "target": "Sconto 1",
+        "kind": "bonus",
+        "requirement": "pagamento con addebito su conto corrente SDD / domiciliazione bancaria",
+        "quote": "Sconto di 2,00 € al mese per pagamento addebito conto corrente SDD | Domiciliazione bancaria"
+      },
+      {
+        "target": "Sconto 2",
+        "kind": "bonus",
+        "requirement": "solo invio della bolletta digitale tramite mail",
+        "quote": "Sconto di 1,50 € al mese solo invio bolletta digitale tramite mail"
+      }
+    ]
+  },
+  {
+    "id": "R25",
+    "conditions": []
+  },
+  {
+    "id": "R26",
+    "conditions": [
+      {
+        "target": "Sconto 1",
+        "kind": "bonus",
+        "requirement": "pagamento automatico tramite SDD e fattura solo via email",
+        "quote": "Bonus di 24 €/anno in caso di pagamento automatico tramite SDD e congiuntamente fattura solo via email."
+      }
+    ]
+  },
+  {
+    "id": "R27",
+    "conditions": []
+  },
+  {
+    "id": "R28",
+    "conditions": []
+  },
+  {
+    "id": "R29",
+    "conditions": []
+  },
+  {
+    "id": "R30",
+    "conditions": [
+      {
+        "target": "Sconto 2",
+        "kind": "bundle_discount",
+        "requirement": "Per ottenere lo sconto, il cliente deve sottoscrivere almeno una fornitura luce e una fornitura gas con un prodotto NOVA Now.",
+        "quote": "Sconto applicato ai clienti che sottoscrivono almeno una fornitura luce ed una gas con un prodotto NOVA Now"
+      }
+    ]
+  },
+  {
+    "id": "R31",
+    "conditions": [
+      {
+        "target": "Adesione",
+        "kind": "bonus",
+        "requirement": "Cliente finale domestico con consumo annuo fino a 2500 Smc e attivazione dell’addebito diretto in conto corrente (Sepa Core Direct Debit) come metodo di pagamento delle bollette.",
+        "quote": "L’offerta è riservata ai soli clienti finali domestici con consumo annuo fino a 2500 Smc; condizione necessaria per poter sottoscrivere l’offerta è anche l’attivazione dell’addebito diretto in conto corrente (Sepa Core Direct Debit) come metodo di pagamento delle bollette."
+      },
+      {
+        "target": "Sconto 1",
+        "kind": "bonus",
+        "requirement": "Presenza o attivazione dell’addebito in conto corrente (Direct Debit) come modalità di pagamento e sospensione dell’invio cartaceo del documento.",
+        "quote": "L'ECOSCONTO è subordinato alla presenza o all'attivazione dell'addebito in conto corrente (Direct Debit) come modalità di pagamento e alla sospensione dell'invio cartaceo del documento."
+      }
+    ]
+  },
+  {
+    "id": "R32",
+    "conditions": [
+      {
+        "target": "Sconto 1",
+        "kind": "bonus",
+        "requirement": "Per ottenere il bonus bisogna richiedere l’invio della fattura mediante posta elettronica.",
+        "quote": "Bonus di 1,00 € per invio fattura mediante posta elettronica"
+      },
+      {
+        "target": "Sconto 2",
+        "kind": "bonus",
+        "requirement": "Per ottenere il bonus bisogna pagare con SDD oppure con domiciliazione bancaria.",
+        "quote": "Bonus di 1,00 € per pagamento con SDD | Bonus di 1,00 € per pagamento con domiciliazione bancaria"
+      },
+      {
+        "target": "Adesione",
+        "kind": "bundle_access",
+        "requirement": "Per aderire alla promozione è necessario sottoscrivere la proposta di contratto con Semplice Gas e Luce Spa nel mercato libero, con acquisto della Logicard Casa.",
+        "quote": "Sottoscrivendo la proposta di contratto con Semplice Gas e Luce Spa nel mercato libero, Lei aderisce alla promozione Semplice Gas e Luce Logicard Casa: con soli 168,00 €/anno oltre IVA per ciascuna utenza attivata, pagabili in bolletta a 14,00 €/mese oltre IVA, acquisterà la Logicard Casa"
+      }
+    ]
+  },
+  {
+    "id": "R33",
+    "conditions": []
+  },
+  {
+    "id": "R34",
+    "conditions": []
+  },
+  {
+    "id": "R35",
+    "conditions": []
+  },
+  {
+    "id": "R36",
+    "conditions": [
+      {
+        "target": "Sconto 1",
+        "kind": "bonus",
+        "requirement": "Essere cliente WINDTRE con un’offerta attiva di telefonia e/o con un’assicurazione distribuita da Wind Tre S.p.A. come intermediario assicurativo.",
+        "quote": "Per i soli clienti WINDTRE con un’offerta attiva di telefonia e/o con un’assicurazione distribuita da Wind Tre S.p.A. quale intermediario assicurativo iscritto in sezione A-Agenti del RUI con n. A000732828 sottoposto a vigilanza di IVASS e titolare del marchio WINDTRE ASSICURAZIONI, hai diritto a uno sconto del 50% sul contributo fisso pari a 6,50€ al mese (pari a 78€ all'anno)."
+      },
+      {
+        "target": "Sconto 2",
+        "kind": "bonus",
+        "requirement": "Essere cliente WINDTRE con un’offerta attiva di telefonia e/o con un’assicurazione distribuita da Wind Tre S.p.A. come intermediario assicurativo.",
+        "quote": "Per i soli clienti WINDTRE con un’offerta attiva di telefonia e/o con un’assicurazione distribuita da Wind Tre S.p.A. quale intermediario assicurativo iscritto in sezione A-Agenti del RUI con n. A000732828 sottoposto a vigilanza di IVASS e titolare del marchio WINDTRE ASSICURAZIONI, hai diritto a uno sconto del 50% sul corrispettivo al consumo pari a 0,0139 €/kWh."
+      }
+    ]
+  }
+]

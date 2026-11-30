@@ -1,0 +1,350 @@
+[
+  {
+    "id": "R01",
+    "conditions": []
+  },
+  {
+    "id": "R02",
+    "conditions": []
+  },
+  {
+    "id": "R03",
+    "conditions": []
+  },
+  {
+    "id": "R04",
+    "conditions": []
+  },
+  {
+    "id": "R05",
+    "conditions": []
+  },
+  {
+    "id": "R06",
+    "conditions": []
+  },
+  {
+    "id": "R07",
+    "conditions": [
+      {
+        "target": "Sconto 1",
+        "kind": "bonus",
+        "requirement": "Pagare tramite RID.",
+        "quote": "SCONTO RID | MODALITA' DI PAGAMENTO RID"
+      },
+      {
+        "target": "Bonus cliente presentato",
+        "kind": "bonus",
+        "requirement": "Presentare un cliente o essere il cliente presentato. Il primo riceve 15 €, il secondo 10 €.",
+        "quote": "Bonus €15 al cliente ed €10 al cliente presentato"
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "conditions": [
+      {
+        "target": "Sconto 1",
+        "kind": "bonus",
+        "requirement": "Pagare tramite addebito diretto SDD.",
+        "quote": "SCONTO APPLICATO A FRONTE DI PAGAMENTO A MEZZO SDD | DOMICILIAZIONE BANCARIA"
+      },
+      {
+        "target": "Sconto 2",
+        "kind": "bonus",
+        "requirement": "Ricevere le fatture esclusivamente via email.",
+        "quote": "SCONTO APPLICATO A FRONTE DI INVIO FATTURE A MEZZO ESCLUSIVO MAIL"
+      },
+      {
+        "target": "SCONTO FIBRA",
+        "kind": "bundle_discount",
+        "requirement": "Mantenere attive sia una delle due offerte Tiscali Casa Fibra Power indicate sia la fornitura con Itg. Lo sconto decorre dal tredicesimo mese di attivazione della fibra.",
+        "quote": "Lo sconto e' pari a: 3€/mese per fornitura attiva (fino ad un massimo di 6€/mese per cliente) in caso di offerta Tiscali Casa Fibra Power; 2,5€/mese per fornitura attiva (fino ad un massimo di 5€/mese per cliente) in caso di offerta Tiscali Casa Fibra Power Home Safe. Gli sconti verranno applicati dal 13° mese di attivazione della Fibra e resteranno validi finche' il cliente ha l'offerta Fibra attiva e resta in fornitura con Itg"
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "conditions": [
+      {
+        "target": "Bonus pagamento SDD",
+        "kind": "bonus",
+        "requirement": "Scegliere l’addebito diretto SEPA per avere 1 € al mese.",
+        "quote": "Levigas riconoscerà un bonus di 1,00 €/mese per ciascuna delle seguenti opzioni scelte dal Cliente: i) pagamento delle fatture mediante SEPA Direct Debit (SDD) ii) ricezione delle fatture in formato elettronico"
+      },
+      {
+        "target": "Bonus fatture elettroniche",
+        "kind": "bonus",
+        "requirement": "Scegliere la fattura elettronica per avere 1 € al mese.",
+        "quote": "Levigas riconoscerà un bonus di 1,00 €/mese per ciascuna delle seguenti opzioni scelte dal Cliente: i) pagamento delle fatture mediante SEPA Direct Debit (SDD) ii) ricezione delle fatture in formato elettronico"
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "conditions": [
+      {
+        "target": "Adesione",
+        "kind": "bundle_access",
+        "requirement": "Sottoscrivere contemporaneamente alla fornitura luce un contratto di acquisto di pannelli fotovoltaici con Plenitude Energy Services.",
+        "quote": "riservata ai clienti che sottoscrivono contestualmente al contratto commodity anche un contratto per l'acquisto di pannelli fotovoltaici con Plenitude Energy Services."
+      }
+    ]
+  },
+  {
+    "id": "R11",
+    "conditions": []
+  },
+  {
+    "id": "R12",
+    "conditions": []
+  },
+  {
+    "id": "R13",
+    "conditions": [
+      {
+        "target": "Sconto 1",
+        "kind": "bonus",
+        "requirement": "Conservare il contratto con ARGOS per un anno e, a fine anno, avere un addebito diretto SEPA valido e tutte le bollette pagate.",
+        "quote": "erogato in bolletta qualora il Cliente non risolva il contratto con ARGOS prima dell’anno, dalla data di decorrenza del contratto. L'erogazione del Bonus “Flex 40” è comunque subordinata al fatto che, al termine dell'anno, il Cliente risulti associato ad una valida modalità di pagamento tramite addebito diretto SEPA e non risultino una o più bollette non pagate da parte del Cliente."
+      }
+    ]
+  },
+  {
+    "id": "R14",
+    "conditions": [
+      {
+        "target": "Sconto 1",
+        "kind": "bonus",
+        "requirement": "Ricevere la fattura elettronica.",
+        "quote": "Sconto fatturazione elettronica, valido per tutta la durata del servizio."
+      },
+      {
+        "target": "Sconto 2",
+        "kind": "bonus",
+        "requirement": "Attivare la domiciliazione diretta SDD.",
+        "quote": "Sconto domiciliazione diretta SDD, valido per tutta la durata del servizio."
+      }
+    ]
+  },
+  {
+    "id": "R15",
+    "conditions": []
+  },
+  {
+    "id": "R16",
+    "conditions": []
+  },
+  {
+    "id": "R17",
+    "conditions": []
+  },
+  {
+    "id": "R18",
+    "conditions": [
+      {
+        "target": "Sconto 1",
+        "kind": "bonus",
+        "requirement": "Dalla seconda bolletta utile, per ogni punto attivo servito da ARGOS, avere a fine mese un addebito diretto SEPA valido e tutte le bollette pagate.",
+        "quote": "a partire dalla seconda bolletta utile emessa e per ogni punto di riconsegna attivo servito da ARGOS, ad un Bonus del valore di 4,17 €/mese + IVA, ferma restando la facoltà di variazione unilaterale del contratto così come prevista dalle CGF. L'erogazione del “Bonus 4,17” è comunque subordinata al fatto che, al termine di ogni mese di fornitura attiva, il Cliente risulti associato ad una valida modalità di pagamento tramite addebito diretto SEPA e non risultino una o più bollette non pagate da parte del Cliente."
+      }
+    ]
+  },
+  {
+    "id": "R19",
+    "conditions": [
+      {
+        "target": "Adesione",
+        "kind": "bundle_access",
+        "requirement": "Avere la connettività Newtec attiva allo stesso indirizzo o attivarla contestualmente.",
+        "quote": "Offerta attivabile solo per clienti con contratto attivo di connettività con Newtec -o che attivano contestualmente anche la connettività- sullo stesso indirizzo"
+      },
+      {
+        "target": "Sconto 1",
+        "kind": "bundle_discount",
+        "requirement": "Mantenere attivo il contratto di connettività nel mese di fatturazione.",
+        "quote": "lo sconto cliente connettività si applica a condizione che nel mese di fatturazione il cliente abbia un contratto di connettività attivo"
+      },
+      {
+        "target": "Sconto 2",
+        "kind": "bonus",
+        "requirement": "Scegliere il canale di comunicazione previsto dallo sconto. Il testo non precisa quale.",
+        "quote": "sconto applicato ai clienti per scelta canale comunicativo"
+      },
+      {
+        "target": "Sconto 3",
+        "kind": "bonus",
+        "requirement": "Pagare mediante addebito bancario.",
+        "quote": "sconto applicato ai clienti che pagano tramite addebito bancario"
+      }
+    ]
+  },
+  {
+    "id": "R20",
+    "conditions": [
+      {
+        "target": "Bonus pagamento SDD",
+        "kind": "bonus",
+        "requirement": "Scegliere l’addebito diretto SEPA per avere 1 € al mese.",
+        "quote": "Levigas riconoscerà un bonus di 1,00 €/mese per ciascuna delle seguenti opzioni scelte dal Cliente: i) pagamento delle fatture mediante SEPA Direct Debit (SDD) ii) ricezione delle fatture in formato elettronico"
+      },
+      {
+        "target": "Bonus fatture elettroniche",
+        "kind": "bonus",
+        "requirement": "Scegliere la fattura elettronica per avere 1 € al mese.",
+        "quote": "Levigas riconoscerà un bonus di 1,00 €/mese per ciascuna delle seguenti opzioni scelte dal Cliente: i) pagamento delle fatture mediante SEPA Direct Debit (SDD) ii) ricezione delle fatture in formato elettronico"
+      }
+    ]
+  },
+  {
+    "id": "R21",
+    "conditions": [
+      {
+        "target": "Sconto 1",
+        "kind": "bonus",
+        "requirement": "Scegliere l’invio elettronico delle bollette in PDF.",
+        "quote": "Per i Clienti che scelgono la spedizioni delle bollette in formato elettronico (PDF) è previsto uno sconto mensile di 1€ per punto di prelievo."
+      }
+    ]
+  },
+  {
+    "id": "R22",
+    "conditions": []
+  },
+  {
+    "id": "R23",
+    "conditions": [
+      {
+        "target": "Sconto 1",
+        "kind": "bonus",
+        "requirement": "Avere o attivare l’addebito diretto in conto corrente e sospendere l’invio cartaceo della fattura.",
+        "quote": "L'ECOSCONTO è subordinato alla presenza o all'attivazione dell'addebito in conto corrente (Direct Debit) come modalità di pagamento e alla sospensione dell'invio cartaceo del documento."
+      }
+    ]
+  },
+  {
+    "id": "R24",
+    "conditions": [
+      {
+        "target": "Sconto 1",
+        "kind": "bonus",
+        "requirement": "Pagare con addebito in conto corrente SDD.",
+        "quote": "Sconto di 2,00 € al mese per pagamento addebito conto corrente SDD"
+      },
+      {
+        "target": "Sconto 2",
+        "kind": "bonus",
+        "requirement": "Ricevere la bolletta esclusivamente in formato digitale per email.",
+        "quote": "Sconto di 1,50 € al mese solo invio bolletta digitale tramite mail"
+      }
+    ]
+  },
+  {
+    "id": "R25",
+    "conditions": []
+  },
+  {
+    "id": "R26",
+    "conditions": [
+      {
+        "target": "Sconto 1",
+        "kind": "bonus",
+        "requirement": "Pagare automaticamente tramite SDD e ricevere la fattura esclusivamente via email.",
+        "quote": "Bonus di 24 €/anno in caso di pagamento automatico tramite SDD e congiuntamente fattura solo via email."
+      }
+    ]
+  },
+  {
+    "id": "R27",
+    "conditions": []
+  },
+  {
+    "id": "R28",
+    "conditions": []
+  },
+  {
+    "id": "R29",
+    "conditions": []
+  },
+  {
+    "id": "R30",
+    "conditions": [
+      {
+        "target": "Sconto 2",
+        "kind": "bundle_discount",
+        "requirement": "Sottoscrivere con un prodotto NOVA Now almeno una fornitura luce e una gas.",
+        "quote": "Sconto una tantum applicato ai clienti che sottoscrivono almeno una fornitura luce ed una gas con un prodotto NOVA Now"
+      }
+    ]
+  },
+  {
+    "id": "R31",
+    "conditions": [
+      {
+        "target": "Sconto 1",
+        "kind": "bonus",
+        "requirement": "Avere o attivare l’addebito diretto in conto corrente e sospendere l’invio cartaceo della fattura.",
+        "quote": "L'ECOSCONTO è subordinato alla presenza o all'attivazione dell'addebito in conto corrente (Direct Debit) come modalità di pagamento e alla sospensione dell'invio cartaceo del documento."
+      }
+    ]
+  },
+  {
+    "id": "R32",
+    "conditions": [
+      {
+        "target": "Sconto 1",
+        "kind": "bonus",
+        "requirement": "Ricevere la fattura per posta elettronica.",
+        "quote": "Bonus di 1,00 € per invio fattura mediante posta elettronica"
+      },
+      {
+        "target": "Sconto 2",
+        "kind": "bonus",
+        "requirement": "Pagare con addebito diretto SDD.",
+        "quote": "Bonus di 1,00 € per pagamento con SDD"
+      },
+      {
+        "target": "Adesione",
+        "kind": "bundle_access",
+        "requirement": "La sottoscrizione iniziale della fornitura comporta l’adesione e l’acquisto della Logicard Casa per ogni utenza attivata.",
+        "quote": "Sottoscrivendo la proposta di contratto con Semplice Gas e Luce Spa nel mercato libero, Lei aderisce alla promozione Semplice Gas e Luce Logicard Casa: con soli 168,00 €/anno oltre IVA per ciascuna utenza attivata, pagabili in bolletta a 14,00 €/mese oltre IVA, acquisterà la Logicard Casa"
+      }
+    ]
+  },
+  {
+    "id": "R33",
+    "conditions": [
+      {
+        "target": "Sconto 2",
+        "kind": "bonus",
+        "requirement": "Ricevere la fattura via email.",
+        "quote": "FATTURA MAIL | FATTURA VIA MAIL"
+      },
+      {
+        "target": "Sconto 3",
+        "kind": "bonus",
+        "requirement": "Presentare un amico.",
+        "quote": "PORTA UN AMICO | BONUS PORTA UN AMICO"
+      }
+    ]
+  },
+  {
+    "id": "R34",
+    "conditions": []
+  },
+  {
+    "id": "R35",
+    "conditions": []
+  },
+  {
+    "id": "R36",
+    "conditions": [
+      {
+        "target": "Sconto 1",
+        "kind": "bundle_discount",
+        "requirement": "Essere cliente WINDTRE con un’offerta di telefonia attiva, un’assicurazione distribuita da Wind Tre S.p.A., oppure entrambe.",
+        "quote": "Per i soli clienti WINDTRE con un’offerta attiva di telefonia e/o con un’assicurazione distribuita da Wind Tre S.p.A. quale intermediario assicurativo iscritto in sezione A-Agenti del RUI con n. A000732828 sottoposto a vigilanza di IVASS e titolare del marchio WINDTRE ASSICURAZIONI, hai diritto a uno sconto del 50% sul contributo fisso"
+      }
+    ]
+  }
+]
