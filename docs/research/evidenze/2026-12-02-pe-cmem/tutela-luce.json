@@ -1,0 +1,107 @@
+{
+  "data_interrogazione": "2026-12-02",
+  "selezione": "Roma (058091), residente, vulnerabile, 3 kW, potenza domestica, ricerca prezzo variabile per fasce, riga Maggior Tutela",
+  "modulo_pubblico": "https://www.ilportaleofferte.it/portaleOfferte/it/confronto-tariffe-prezzi-luce-gas.page",
+  "edizione_ARERA": "dicembre 2026",
+  "fonti": {
+    "parametri_domestici": {
+      "url": "https://www.ilportaleofferte.it/portaleOfferte/resources/opendata/csv/parametri/2026_12/PO_Parametri_E_20261202.csv",
+      "sha256": "801bb798d551656be3e7e9db45431d81fc0bb5df147dfb4f94b722e577e639d0",
+      "parametri": {
+        "pcv_c": 41.18,
+        "dispbt_d": 1.107,
+        "sigma1": 23.04,
+        "sigma2": 23.52,
+        "uc6s_d": 0.1988,
+        "sigma3": 0.0119,
+        "uc3": 0.00276,
+        "uc6p_d": 7e-05,
+        "arim_dr": 0.001638,
+        "asos_dr": 0.031515,
+        "iva_c": 0.1,
+        "acc_c_r_l": 0.0227
+      }
+    },
+    "PD_PPE": {
+      "url": "https://www.acquirenteunico.it/sites/default/files/documenti/Maggior%20tutela%20bassa%20tensione%20Vulnerabili-%20Novembre_Usi%20Domestici_IV%20trim.pdf#page=3",
+      "riga_kWh": 6000,
+      "PD_euro": 106.38,
+      "PPE_euro": -61.62,
+      "validita": "Usati esclusivamente PD e PPE dello stesso IV trimestre 2026."
+    },
+    "controllo_ARERA": {
+      "url": "https://www.arera.it/fileadmin/allegati/operatori/elettricita/stima_spesa_energia_elettrica.xlsx",
+      "foglio": "dicembre 2026",
+      "cella": "B8",
+      "euro_imposte_escluse": 857.97,
+      "profilo": [
+        891,
+        837,
+        972
+      ]
+    },
+    "algoritmo": "https://www.ilportaleofferte.it/portaleOfferte/resources/cms/documents/37b138dbbae36c95c7b1945e71e1f998.pdf#page=21"
+  },
+  "osservazioni": [
+    {
+      "id": "A",
+      "kWh": [
+        2400,
+        150,
+        150
+      ],
+      "euro_lordi_osservati": 981.66,
+      "pagina_html_sha256": "27832551606c033c8e71a609db49ac24c674a4105c623ac50ed51c46de4dba65"
+    },
+    {
+      "id": "B",
+      "kWh": [
+        150,
+        2400,
+        150
+      ],
+      "euro_lordi_osservati": 960.9,
+      "pagina_html_sha256": "0680bcff4565df41a1317cf9617d112ee71aa8a449beb4d8421a2687a9c921ca"
+    },
+    {
+      "id": "C",
+      "kWh": [
+        150,
+        150,
+        2400
+      ],
+      "euro_lordi_osservati": 960.9,
+      "pagina_html_sha256": "f5c0034cf2d91a72691725e7532c4880e0d77f27105d2cf7aa5d52c1e5d743d2"
+    },
+    {
+      "id": "S",
+      "kWh": [
+        891,
+        837,
+        972
+      ],
+      "euro_lordi_osservati": 967.74,
+      "pagina_html_sha256": "7819b97e58b3a1a5a87717c6abfd4eef6832f1d953f722082ddcf7cbd1abe55b"
+    },
+    {
+      "id": "H",
+      "kWh": [
+        1100,
+        300,
+        100
+      ],
+      "euro_lordi_osservati": 596.62,
+      "pagina_html_sha256": "de9aeb08870924bbf3773594c70db786d90ccece5b868a159bfb6c9e47b31eca"
+    }
+  ],
+  "calibrazione": [
+    "A",
+    "B"
+  ],
+  "controlli": [
+    "C",
+    "S",
+    "H"
+  ],
+  "unita": "€/kWh pre-imposte, PE previsionale inclusiva di perdite convenzionali e delle componenti oneri finanziari e funzionamento di AU. PPE e PD esclusi. Le componenti interne non sono individuate dalla prova."
+}

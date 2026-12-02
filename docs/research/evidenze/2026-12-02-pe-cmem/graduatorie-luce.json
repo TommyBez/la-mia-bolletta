@@ -1,0 +1,62 @@
+{
+  "B": {
+    "data_consultazione": "2026-12-02",
+    "fonte": "https://www.ilportaleofferte.it/portaleOfferte/it/confronta_offerte.page",
+    "sha256_html_integrale": "f6aac0f47b435827beaafc12c97defc0909a6e94e7b9a4b78484c262bd4a068a",
+    "comune": "Roma",
+    "potenza_kW": 3,
+    "residente": "SI",
+    "consumo_kWh_F1_F2_F3": [
+      150,
+      2400,
+      150
+    ],
+    "selezione_righe_nell_ordine_restituito": [
+      {
+        "nome": "DOLOMITI FLEX 24 LUCE",
+        "codice": "000139ESVFL01XXW78744WR000000000",
+        "spesa_lorda_annua_euro": "1.047,25"
+      },
+      {
+        "nome": "PIU' LEGGERA LUCE 24",
+        "codice": "000753ESVFL11XXP0128PB3849261124",
+        "spesa_lorda_annua_euro": "1.083,67"
+      },
+      {
+        "nome": "MASSIMA TUTELA CASA",
+        "codice": "027069ESVFL01XX0000000MTEC202612",
+        "spesa_lorda_annua_euro": "1.103,50"
+      }
+    ]
+  },
+  "C": {
+    "data_consultazione": "2026-12-02",
+    "fonte": "https://www.ilportaleofferte.it/portaleOfferte/it/confronta_offerte.page",
+    "sha256_html_integrale": "1dfbfdbb09647059847924707b0c13a3955e27ea0c7f2be201b2498f421bf0de",
+    "comune": "Roma",
+    "potenza_kW": 3,
+    "residente": "SI",
+    "consumo_kWh_F1_F2_F3": [
+      150,
+      150,
+      2400
+    ],
+    "selezione_righe_nell_ordine_restituito": [
+      {
+        "nome": "MASSIMA TUTELA CASA",
+        "codice": "027069ESVFL01XX0000000MTEC202612",
+        "spesa_lorda_annua_euro": "1.023,63"
+      },
+      {
+        "nome": "DOLOMITI FLEX 24 LUCE",
+        "codice": "000139ESVFL01XXW78744WR000000000",
+        "spesa_lorda_annua_euro": "1.047,25"
+      },
+      {
+        "nome": "PIU' LEGGERA LUCE 24",
+        "codice": "000753ESVFL11XXP0128PB3849261124",
+        "spesa_lorda_annua_euro": "1.083,67"
+      }
+    ]
+  }
+}
