@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "catalogo": "node --env-file-if-exists=.env.local --import tsx scripts/catalogo.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node --env-file-if-exists=.env.local node_modules/drizzle-kit/bin.cjs migrate",
+    "test": "node --import tsx --test 'tests/*.test.ts' 'lib/importer/*.test.ts'",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
@@ -10,18 +14,29 @@
     "format": "biome format --write"
   },
   "dependencies": {
+    "@vercel/functions": "^3.12.0",
+    "csv-parse": "^7.0.3",
+    "decimal.js": "^10.6.0",
+    "drizzle-orm": "^0.45.4",
     "next": "16.4.6",
+    "pg": "^8.23.1",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "saxes": "^6.0.0",
+    "workflow": "^5.8.2",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.2",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
+    "drizzle-kit": "^0.31.11",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   },
   "packageManager": "pnpm@11.25.0"

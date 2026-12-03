@@ -2,29 +2,45 @@
 
 ## Importare i cataloghi luce e gas
 
-Dalla radice del progetto, con Python 3.10 o successivo, questi comandi importano due edizioni del mercato libero domestico e mostrano cosa è cambiato.
+L’importatore TypeScript fa parte dell’app Next.js. Un Vercel Cron invoca `GET /api/cron/import-catalog` alle 22:00 UTC. La route verifica il bearer token e avvia un Vercel Workflow identificato dalla data dell’edizione. Il workflow attende le **01:30 in Europe/Rome** e controlla i due cataloghi separatamente. Alle **08:00** riprova le sole forniture incomplete. Se manca ancora un’edizione, invia al gestore un’unica email con la causa e la data disponibile. [Configurazione del cron](vercel.json) · [Workflow](workflows/import-catalog.ts)
+
+### Configurazione
+
+Usare Node 24 e pnpm. Impostare le variabili nell’ambiente Vercel di destinazione e, per lo sviluppo, in `.env.local`.
+
+| Variabile | Uso |
+| --- | --- |
+| `DATABASE_URL` | Connessione PostgreSQL con pooling al branch Neon dell’ambiente. |
+| `DATABASE_URL_UNPOOLED` | Connessione diretta allo stesso branch per le migrazioni Drizzle. |
+| `CRON_SECRET` | Segreto del progetto che Vercel invia nella richiesta cron. |
+| `RESEND_API_KEY`, `IMPORT_ALERT_FROM`, `IMPORT_ALERT_TO` | Invio dell’email dopo il secondo tentativo fallito, con mittente verificato su Resend e destinatario operativo. |
+
+Applicare la migrazione sul branch Neon scelto prima di attivare il cron con il deploy di produzione. Le variabili della connessione e dell’email sono server-side. [Schema Drizzle](lib/db/schema.ts) · [Configurazione Cron su Vercel](https://vercel.com/docs/cron-jobs)
 
 ```sh
-python3 -m importer import --date 2026-12-02
-python3 -m importer import --date 2026-12-03
-python3 -m importer status
-python3 -m importer diff --date 2026-12-03 --fuel E
-python3 -m importer exclusions --fuel G
+pnpm install --frozen-lockfile
+pnpm db:migrate
 ```
 
-Il database SQLite persistente si trova in `data/catalogo.sqlite3`. Ogni comando accetta `--db PERCORSO`. L’import scarica l’XML delle offerte e il CSV dei parametri del giorno indicato. Con `--source-dir DIRECTORY` legge gli stessi file da disco con i nomi originali. L’opzione `--fuel E` o `--fuel G` limita l’importazione alla fornitura scelta. [Fonte dei cataloghi e archivio](https://www.ilportaleofferte.it/portaleOfferte/it/open-data.page)
+### Ricariche e consultazione
 
-Luce e gas vengono aggiornati separatamente. Se uno dei file manca o risulta illeggibile, il comando registra il motivo, restituisce un codice di uscita diverso da zero e mantiene l’ultima edizione completa della fornitura interessata. Una ricarica identica produce `unchanged` nel registro dei tentativi. I file originali sono conservati compressi con impronta SHA-256 e URL della fonte.
-
-`diff` confronta l’ultima versione importata del giorno richiesto con l’edizione disponibile della data precedente più vicina. Mostra P.IVA e codice di ogni offerta entrata, uscita o modificata. Un recupero storico conserva l’edizione corrente. I parametri sono legati all’edizione, quindi un loro aggiornamento può riutilizzare le stesse revisioni delle offerte.
-
-`status` mostra le offerte presenti nel catalogo interno. `excluded` indica un’esclusione per anomalia. L’elenco `exclusions` riporta il motivo e la prima edizione in cui ha determinato l’esclusione. Il vincolo segue la coppia venditore e codice per la stessa fornitura anche dopo un ritiro e una ricomparsa. `pending` indica che l’offerta attende il controllo delle note prima di poter entrare nella classifica cliente. Questa versione si esegue a richiesta.
-
-Le prove della CLI usano un database temporaneo.
+Gli strumenti interni usano lo stesso lettore e la stessa transazione Drizzle del workflow. Per ricaricare un giorno storico, usare `pnpm catalogo import`. Con `--source-dir DIRECTORY` si usano XML e CSV con i nomi originali già scaricati. Con `--fuel E` o `--fuel G` si limita l’importazione alla fornitura scelta. [Fonte dei cataloghi e archivio](https://www.ilportaleofferte.it/portaleOfferte/it/open-data.page)
 
 ```sh
-python3 -m unittest discover -s tests -v
+pnpm catalogo import --date 2026-12-02
+pnpm catalogo import --date 2026-12-03
+pnpm catalogo status
+pnpm catalogo diff --date 2026-12-03 --fuel E
+pnpm catalogo exclusions --fuel G
 ```
+
+Ogni edizione conserva i file compressi con URL e SHA-256, i parametri e le presenze delle offerte. Le sezioni ripetute della revisione mantengono il riferimento al padre. Zod valida identità, perimetro, campi commerciali e parametri. Un file illeggibile lascia corrente l’ultima edizione completa della fornitura. Un prezzo ambiguo o illeggibile con identità valida produce un’esclusione per la singola offerta. Un reimport identico aggiorna il registro dei tentativi.
+
+`diff` confronta l’edizione richiesta con la data precedente più vicina e restituisce P.IVA e codice di ogni offerta entrata, uscita o modificata. Un recupero storico conserva l’edizione corrente. In `status`, `excluded` indica un’esclusione persistente per anomalia. `pending` indica che l’offerta attende il controllo delle note prima dell’ammissione in classifica.
+
+### Test
+
+`pnpm test` esegue le prove sul lettore e sulla programmazione in ora italiana. Per includere la prova d’integrazione Drizzle, impostare `CATALOG_TEST_ADMIN_URL` su un server PostgreSQL di test. La suite crea un database dedicato, applica la migrazione ed elimina quel database al termine.
 
 ## Getting Started
 

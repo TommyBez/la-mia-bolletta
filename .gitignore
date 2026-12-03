@@ -40,6 +40,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Local catalog and Python bytecode
+# Local import archives and Workflow development state
 /data/
+/.workflow-data/
 __pycache__/
+/.swc
