@@ -1,0 +1,402 @@
+{
+  "data": "2026-12-03",
+  "metodo": "POST del modulo pubblico per offerte a prezzo variabile, senza selezionare un venditore o un codice; profilo letto da currentFilterJSON della risposta. Le righe di confronto sono le schede identificate dal campo codice_offerta della lista prima del dettaglio. Località confrontate a parità di tutti gli altri dati di ricerca. Riscontro indipendente per due codici mediante il controllo del codice offerta dello stesso modulo.",
+  "url_risultati": "https://www.ilportaleofferte.it/portaleOfferte/it/confronta_offerte.page",
+  "url_controllo_codice": "https://www.ilportaleofferte.it/portaleOfferte/api/rs/it/portal/offertaConfrontoService.json",
+  "graduatorie": [
+    {
+      "fornitura": "E",
+      "comune": "Bologna",
+      "codice_comune": "037006",
+      "regione": "08",
+      "tipo_cliente": "DOMESTICO",
+      "tipo_offerta": "VARIABILE",
+      "cliente_vulnerabile": "NO",
+      "codici_offerta_distinti_letti": 1177,
+      "sha256_html": "17985ee4028d8f42fd501c05112a102d3b1135e0d6c096bb171b044c4d96e753",
+      "profilo": {
+        "potenza_kW": 3,
+        "residente": true,
+        "annuo_kWh": 2700,
+        "consumi_f1_f2_f3": [
+          891,
+          837,
+          972
+        ]
+      },
+      "esiti": {
+        "000039ESVOL01XXREAE1002261261029": true,
+        "024349ESVFL01XXDINAMC25200241101": true
+      }
+    },
+    {
+      "fornitura": "E",
+      "comune": "Pesaro",
+      "codice_comune": "041044",
+      "regione": "11",
+      "tipo_cliente": "DOMESTICO",
+      "tipo_offerta": "VARIABILE",
+      "cliente_vulnerabile": "NO",
+      "codici_offerta_distinti_letti": 1183,
+      "sha256_html": "d910267dbc896913d8183a6587f5eaf8733c6973c26db2b8cedc3c8e1aec1025",
+      "profilo": {
+        "potenza_kW": 3,
+        "residente": true,
+        "annuo_kWh": 2700,
+        "consumi_f1_f2_f3": [
+          891,
+          837,
+          972
+        ]
+      },
+      "esiti": {
+        "000039ESVOL01XXREAE1002261261029": true,
+        "024349ESVFL01XXDINAMC25200241101": false
+      }
+    },
+    {
+      "fornitura": "E",
+      "comune": "Pescara",
+      "codice_comune": "068028",
+      "regione": "13",
+      "tipo_cliente": "DOMESTICO",
+      "tipo_offerta": "VARIABILE",
+      "cliente_vulnerabile": "NO",
+      "codici_offerta_distinti_letti": 1179,
+      "sha256_html": "10d2882ae8a2e2385d3293ccc2dd47ff5317e3e3a224092106d046b19e9e9401",
+      "profilo": {
+        "potenza_kW": 3,
+        "residente": true,
+        "annuo_kWh": 2700,
+        "consumi_f1_f2_f3": [
+          891,
+          837,
+          972
+        ]
+      },
+      "esiti": {
+        "000039ESVOL01XXREAE1002261261029": false,
+        "024349ESVFL01XXDINAMC25200241101": false
+      }
+    },
+    {
+      "fornitura": "E",
+      "comune": "Potenza Picena",
+      "codice_comune": "043043",
+      "regione": "11",
+      "tipo_cliente": "DOMESTICO",
+      "tipo_offerta": "VARIABILE",
+      "cliente_vulnerabile": "NO",
+      "codici_offerta_distinti_letti": 1181,
+      "sha256_html": "0be2505ed476bc3026d4161f4e0320114521cc8118e82188b61a8abd4f1b1a66",
+      "profilo": {
+        "potenza_kW": 3,
+        "residente": true,
+        "annuo_kWh": 2700,
+        "consumi_f1_f2_f3": [
+          891,
+          837,
+          972
+        ]
+      },
+      "esiti": {
+        "000039ESVOL01XXREAE1002261261029": true,
+        "024349ESVFL01XXDINAMC25200241101": false
+      }
+    },
+    {
+      "fornitura": "E",
+      "comune": "Recanati",
+      "codice_comune": "043044",
+      "regione": "11",
+      "tipo_cliente": "DOMESTICO",
+      "tipo_offerta": "VARIABILE",
+      "cliente_vulnerabile": "NO",
+      "codici_offerta_distinti_letti": 1177,
+      "sha256_html": "5fb29104012f9f356e8a2c228df9b6818fc6c828877d847aef1ba0ec2a3fd570",
+      "profilo": {
+        "potenza_kW": 3,
+        "residente": true,
+        "annuo_kWh": 2700,
+        "consumi_f1_f2_f3": [
+          891,
+          837,
+          972
+        ]
+      },
+      "esiti": {
+        "000039ESVOL01XXREAE1002261261029": false,
+        "024349ESVFL01XXDINAMC25200241101": false
+      }
+    },
+    {
+      "fornitura": "E",
+      "comune": "Roma",
+      "codice_comune": "058091",
+      "regione": "12",
+      "tipo_cliente": "DOMESTICO",
+      "tipo_offerta": "VARIABILE",
+      "cliente_vulnerabile": "NO",
+      "codici_offerta_distinti_letti": 1180,
+      "sha256_html": "80b7b47f4e581549972a07d36dfa24013098194bd1d9e8c816352f96936b2bc7",
+      "profilo": {
+        "potenza_kW": 3,
+        "residente": true,
+        "annuo_kWh": 2700,
+        "consumi_f1_f2_f3": [
+          891,
+          837,
+          972
+        ]
+      },
+      "esiti": {
+        "000039ESVOL01XXREAE1002261261029": false,
+        "024349ESVFL01XXDINAMC25200241101": true
+      }
+    },
+    {
+      "fornitura": "G",
+      "comune": "Bologna",
+      "codice_comune": "037006",
+      "regione": "08",
+      "tipo_cliente": "DOMESTICO",
+      "tipo_offerta": "VARIABILE",
+      "cliente_vulnerabile": "NO",
+      "codici_offerta_distinti_letti": 1332,
+      "sha256_html": "0733478471e6a130343133964dcaee4d843fa51db6be441897c8db6644147e77",
+      "profilo": {
+        "classe_contatore": "TIPO_1",
+        "annuo_Smc": 1000,
+        "riscaldamento": true
+      },
+      "esiti": {
+        "000039GSVML01XXGIUG10B2261261029": true,
+        "003855GSVML01XX000000ENCPSVA6050": false,
+        "000670GSVML57XXXXXGMPREZZONETTO0": false,
+        "000652GSVML06XXVVICLEARGMV061126": true
+      }
+    },
+    {
+      "fornitura": "G",
+      "comune": "Pesaro",
+      "codice_comune": "041044",
+      "regione": "11",
+      "tipo_cliente": "DOMESTICO",
+      "tipo_offerta": "VARIABILE",
+      "cliente_vulnerabile": "NO",
+      "codici_offerta_distinti_letti": 1335,
+      "sha256_html": "a3a281a77aba1160a6157cd142b2fd1b7b6295a097feb268c6bbfed4f196fa05",
+      "profilo": {
+        "classe_contatore": "TIPO_1",
+        "annuo_Smc": 1000,
+        "riscaldamento": true
+      },
+      "esiti": {
+        "000039GSVML01XXGIUG10B2261261029": true,
+        "003855GSVML01XX000000ENCPSVA6050": true,
+        "000670GSVML57XXXXXGMPREZZONETTO0": false,
+        "000652GSVML06XXVVICLEARGMV061126": true
+      }
+    },
+    {
+      "fornitura": "G",
+      "comune": "Pescara",
+      "codice_comune": "068028",
+      "regione": "13",
+      "tipo_cliente": "DOMESTICO",
+      "tipo_offerta": "VARIABILE",
+      "cliente_vulnerabile": "NO",
+      "codici_offerta_distinti_letti": 1329,
+      "sha256_html": "da9c7848f65e6472cc39867eab34bcba1557582fcb7391111ef4b944fbf7f265",
+      "profilo": {
+        "classe_contatore": "TIPO_1",
+        "annuo_Smc": 1000,
+        "riscaldamento": true
+      },
+      "esiti": {
+        "000039GSVML01XXGIUG10B2261261029": false,
+        "003855GSVML01XX000000ENCPSVA6050": true,
+        "000670GSVML57XXXXXGMPREZZONETTO0": true,
+        "000652GSVML06XXVVICLEARGMV061126": false
+      }
+    },
+    {
+      "fornitura": "G",
+      "comune": "Potenza Picena",
+      "codice_comune": "043043",
+      "regione": "11",
+      "tipo_cliente": "DOMESTICO",
+      "tipo_offerta": "VARIABILE",
+      "cliente_vulnerabile": "NO",
+      "codici_offerta_distinti_letti": 1334,
+      "sha256_html": "babd306877e3650f39e291afcf2b110e62acb260321e61503f1c8dfaa472929a",
+      "profilo": {
+        "classe_contatore": "TIPO_1",
+        "annuo_Smc": 1000,
+        "riscaldamento": true
+      },
+      "esiti": {
+        "000039GSVML01XXGIUG10B2261261029": true,
+        "003855GSVML01XX000000ENCPSVA6050": true,
+        "000670GSVML57XXXXXGMPREZZONETTO0": true,
+        "000652GSVML06XXVVICLEARGMV061126": true
+      }
+    },
+    {
+      "fornitura": "G",
+      "comune": "Recanati",
+      "codice_comune": "043044",
+      "regione": "11",
+      "tipo_cliente": "DOMESTICO",
+      "tipo_offerta": "VARIABILE",
+      "cliente_vulnerabile": "NO",
+      "codici_offerta_distinti_letti": 1332,
+      "sha256_html": "0945afe70503d9deefb009ca0e6c735f15b47e77326a910e05635729104129e9",
+      "profilo": {
+        "classe_contatore": "TIPO_1",
+        "annuo_Smc": 1000,
+        "riscaldamento": true
+      },
+      "esiti": {
+        "000039GSVML01XXGIUG10B2261261029": false,
+        "003855GSVML01XX000000ENCPSVA6050": true,
+        "000670GSVML57XXXXXGMPREZZONETTO0": true,
+        "000652GSVML06XXVVICLEARGMV061126": true
+      }
+    },
+    {
+      "fornitura": "G",
+      "comune": "Roma",
+      "codice_comune": "058091",
+      "regione": "12",
+      "tipo_cliente": "DOMESTICO",
+      "tipo_offerta": "VARIABILE",
+      "cliente_vulnerabile": "NO",
+      "codici_offerta_distinti_letti": 1322,
+      "sha256_html": "b92e6249917860de8514a20eda9f177f8065a3f7bda554283d95b9d37f5fa0e6",
+      "profilo": {
+        "classe_contatore": "TIPO_1",
+        "annuo_Smc": 1000,
+        "riscaldamento": true
+      },
+      "esiti": {
+        "000039GSVML01XXGIUG10B2261261029": false,
+        "003855GSVML01XX000000ENCPSVA6050": false,
+        "000670GSVML57XXXXXGMPREZZONETTO0": false,
+        "000652GSVML06XXVVICLEARGMV061126": true
+      }
+    }
+  ],
+  "controlli_codice": [
+    {
+      "richiesta": {
+        "codiceComune": "037006",
+        "commodityType": "ELETTRICO",
+        "tipoCliente": "DOMESTICO",
+        "codiceOfferta": "000039ESVOL01XXREAE1002261261029"
+      },
+      "comune": "Bologna",
+      "codice_errore": 0,
+      "result_code": 200,
+      "sha256_risposta": "71cbc3bc966a30dc18c78d69d32bd469143cb5c9ae355c7feb7cf99f15bbd616"
+    },
+    {
+      "richiesta": {
+        "codiceComune": "041044",
+        "commodityType": "ELETTRICO",
+        "tipoCliente": "DOMESTICO",
+        "codiceOfferta": "000039ESVOL01XXREAE1002261261029"
+      },
+      "comune": "Pesaro",
+      "codice_errore": 0,
+      "result_code": 200,
+      "sha256_risposta": "71cbc3bc966a30dc18c78d69d32bd469143cb5c9ae355c7feb7cf99f15bbd616"
+    },
+    {
+      "richiesta": {
+        "codiceComune": "043043",
+        "commodityType": "ELETTRICO",
+        "tipoCliente": "DOMESTICO",
+        "codiceOfferta": "000039ESVOL01XXREAE1002261261029"
+      },
+      "comune": "Potenza Picena",
+      "codice_errore": 0,
+      "result_code": 200,
+      "sha256_risposta": "71cbc3bc966a30dc18c78d69d32bd469143cb5c9ae355c7feb7cf99f15bbd616"
+    },
+    {
+      "richiesta": {
+        "codiceComune": "043044",
+        "commodityType": "ELETTRICO",
+        "tipoCliente": "DOMESTICO",
+        "codiceOfferta": "000039ESVOL01XXREAE1002261261029"
+      },
+      "comune": "Recanati",
+      "codice_errore": 2,
+      "result_code": 200,
+      "sha256_risposta": "1afd575d49793494d9f3182cf8e0e2b0f7f1abb5cf9b29f3fdc63ed55618d692"
+    },
+    {
+      "richiesta": {
+        "codiceComune": "037006",
+        "commodityType": "GAS",
+        "tipoCliente": "DOMESTICO",
+        "codiceOfferta": "000039GSVML01XXGIUG10B2261261029"
+      },
+      "comune": "Bologna",
+      "codice_errore": 0,
+      "result_code": 200,
+      "sha256_risposta": "6d16645a070f13791c527c670ab5fa4af4778ab825f0d2d6f20e4638fccb0d42"
+    },
+    {
+      "richiesta": {
+        "codiceComune": "041044",
+        "commodityType": "GAS",
+        "tipoCliente": "DOMESTICO",
+        "codiceOfferta": "000039GSVML01XXGIUG10B2261261029"
+      },
+      "comune": "Pesaro",
+      "codice_errore": 0,
+      "result_code": 200,
+      "sha256_risposta": "6d16645a070f13791c527c670ab5fa4af4778ab825f0d2d6f20e4638fccb0d42"
+    },
+    {
+      "richiesta": {
+        "codiceComune": "043043",
+        "commodityType": "GAS",
+        "tipoCliente": "DOMESTICO",
+        "codiceOfferta": "000039GSVML01XXGIUG10B2261261029"
+      },
+      "comune": "Potenza Picena",
+      "codice_errore": 0,
+      "result_code": 200,
+      "sha256_risposta": "6d16645a070f13791c527c670ab5fa4af4778ab825f0d2d6f20e4638fccb0d42"
+    },
+    {
+      "richiesta": {
+        "codiceComune": "043044",
+        "commodityType": "GAS",
+        "tipoCliente": "DOMESTICO",
+        "codiceOfferta": "000039GSVML01XXGIUG10B2261261029"
+      },
+      "comune": "Recanati",
+      "codice_errore": 2,
+      "result_code": 200,
+      "sha256_risposta": "5167d733b8589c6056dc3883c33769661e743e7841673e1e3ef2f958cfc7f579"
+    }
+  ],
+  "verifica_estesa": {
+    "E": {
+      "perimetro": "Codici presenti in almeno una delle sei graduatorie e presenti nel corrispondente XML mercato libero domestico con nodo ZoneOfferta (compresi i nodi vuoti); verificata per tutti e sei i comuni la previsione basata sulle sole dichiarazioni territoriali. Nodo vuoto trattato come nessuna restrizione. Non comprende codici assenti da tutte le ricerche.",
+      "codici_con_zone": 52,
+      "confronti": 312,
+      "divergenze": []
+    },
+    "G": {
+      "perimetro": "Codici presenti in almeno una delle sei graduatorie e presenti nel corrispondente XML mercato libero domestico con nodo ZoneOfferta (compresi i nodi vuoti); verificata per tutti e sei i comuni la previsione basata sulle sole dichiarazioni territoriali. Nodo vuoto trattato come nessuna restrizione. Non comprende codici assenti da tutte le ricerche.",
+      "codici_con_zone": 102,
+      "confronti": 612,
+      "divergenze": []
+    }
+  }
+}

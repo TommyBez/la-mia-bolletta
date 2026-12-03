@@ -1,0 +1,279 @@
+{
+  "data": "2026-12-03",
+  "url": "https://www.ilportaleofferte.it/portaleOfferte/api/rs/it/portal/geoService.json",
+  "parametro": "cap-comune",
+  "risposte": {
+    "24010": {
+      "size": 31,
+      "item": [
+        {
+          "@xsi.type": "comuneLight",
+          "codIstat": "016248",
+          "denominazione": "24010 - Algua",
+          "esclusoOffertaEE": 0,
+          "esclusoOffertaGas": 0
+        },
+        {
+          "@xsi.type": "comuneLight",
+          "codIstat": "016014",
+          "denominazione": "24010 - Averara",
+          "esclusoOffertaEE": 0,
+          "esclusoOffertaGas": 0
+        },
+        {
+          "@xsi.type": "comuneLight",
+          "codIstat": "016027",
+          "denominazione": "24010 - Blello",
+          "esclusoOffertaEE": 0,
+          "esclusoOffertaGas": 0
+        },
+        {
+          "@xsi.type": "comuneLight",
+          "codIstat": "016035",
+          "denominazione": "24010 - Bracca",
+          "esclusoOffertaEE": 0,
+          "esclusoOffertaGas": 0
+        },
+        {
+          "@xsi.type": "comuneLight",
+          "codIstat": "016036",
+          "denominazione": "24010 - Branzi",
+          "esclusoOffertaEE": 0,
+          "esclusoOffertaGas": 0
+        },
+        {
+          "@xsi.type": "comuneLight",
+          "codIstat": "016048",
+          "denominazione": "24010 - Camerata Cornello",
+          "esclusoOffertaEE": 0,
+          "esclusoOffertaGas": 0
+        },
+        {
+          "@xsi.type": "comuneLight",
+          "codIstat": "016056",
+          "denominazione": "24010 - Carona",
+          "esclusoOffertaEE": 0,
+          "esclusoOffertaGas": 0
+        },
+        {
+          "@xsi.type": "comuneLight",
+          "codIstat": "016061",
+          "denominazione": "24010 - Cassiglio",
+          "esclusoOffertaEE": 0,
+          "esclusoOffertaGas": 0
+        },
+        {
+          "@xsi.type": "comuneLight",
+          "codIstat": "016247",
+          "denominazione": "24010 - Costa Serina",
+          "esclusoOffertaEE": 0,
+          "esclusoOffertaGas": 0
+        },
+        {
+          "@xsi.type": "comuneLight",
+          "codIstat": "016090",
+          "denominazione": "24010 - Cusio",
+          "esclusoOffertaEE": 0,
+          "esclusoOffertaGas": 0
+        },
+        {
+          "@xsi.type": "comuneLight",
+          "codIstat": "016092",
+          "denominazione": "24010 - Dossena",
+          "esclusoOffertaEE": 0,
+          "esclusoOffertaGas": 0
+        },
+        {
+          "@xsi.type": "comuneLight",
+          "codIstat": "016103",
+          "denominazione": "24010 - Foppolo",
+          "esclusoOffertaEE": 0,
+          "esclusoOffertaGas": 0
+        },
+        {
+          "@xsi.type": "comuneLight",
+          "codIstat": "016121",
+          "denominazione": "24010 - Isola di Fondra",
+          "esclusoOffertaEE": 0,
+          "esclusoOffertaGas": 0
+        },
+        {
+          "@xsi.type": "comuneLight",
+          "codIstat": "016125",
+          "denominazione": "24010 - Lenna",
+          "esclusoOffertaEE": 0,
+          "esclusoOffertaGas": 0
+        },
+        {
+          "@xsi.type": "comuneLight",
+          "codIstat": "016134",
+          "denominazione": "24010 - Mezzoldo",
+          "esclusoOffertaEE": 0,
+          "esclusoOffertaGas": 0
+        },
+        {
+          "@xsi.type": "comuneLight",
+          "codIstat": "016136",
+          "denominazione": "24010 - Moio de' Calvi",
+          "esclusoOffertaEE": 0,
+          "esclusoOffertaGas": 0
+        },
+        {
+          "@xsi.type": "comuneLight",
+          "codIstat": "016145",
+          "denominazione": "24010 - Olmo al Brembo",
+          "esclusoOffertaEE": 0,
+          "esclusoOffertaGas": 0
+        },
+        {
+          "@xsi.type": "comuneLight",
+          "codIstat": "016151",
+          "denominazione": "24010 - Ornica",
+          "esclusoOffertaEE": 0,
+          "esclusoOffertaGas": 0
+        },
+        {
+          "@xsi.type": "comuneLight",
+          "codIstat": "016165",
+          "denominazione": "24010 - Piazzatorre",
+          "esclusoOffertaEE": 0,
+          "esclusoOffertaGas": 0
+        },
+        {
+          "@xsi.type": "comuneLight",
+          "codIstat": "016166",
+          "denominazione": "24010 - Piazzolo",
+          "esclusoOffertaEE": 0,
+          "esclusoOffertaGas": 0
+        },
+        {
+          "@xsi.type": "comuneLight",
+          "codIstat": "016169",
+          "denominazione": "24010 - Ponteranica",
+          "esclusoOffertaEE": 0,
+          "esclusoOffertaGas": 0
+        },
+        {
+          "@xsi.type": "comuneLight",
+          "codIstat": "016184",
+          "denominazione": "24010 - Roncobello",
+          "esclusoOffertaEE": 0,
+          "esclusoOffertaGas": 0
+        },
+        {
+          "@xsi.type": "comuneLight",
+          "codIstat": "016191",
+          "denominazione": "24010 - Santa Brigida",
+          "esclusoOffertaEE": 0,
+          "esclusoOffertaGas": 0
+        },
+        {
+          "@xsi.type": "comuneLight",
+          "codIstat": "016196",
+          "denominazione": "24010 - Sedrina",
+          "esclusoOffertaEE": 0,
+          "esclusoOffertaGas": 0
+        },
+        {
+          "@xsi.type": "comuneLight",
+          "codIstat": "016202",
+          "denominazione": "24010 - Sorisole",
+          "esclusoOffertaEE": 0,
+          "esclusoOffertaGas": 0
+        },
+        {
+          "@xsi.type": "comuneLight",
+          "codIstat": "016210",
+          "denominazione": "24010 - Taleggio",
+          "esclusoOffertaEE": 0,
+          "esclusoOffertaGas": 0
+        },
+        {
+          "@xsi.type": "comuneLight",
+          "codIstat": "016221",
+          "denominazione": "24010 - Ubiale Clanezzo",
+          "esclusoOffertaEE": 0,
+          "esclusoOffertaGas": 0
+        },
+        {
+          "@xsi.type": "comuneLight",
+          "codIstat": "016226",
+          "denominazione": "24010 - Valleve",
+          "esclusoOffertaEE": 0,
+          "esclusoOffertaGas": 0
+        },
+        {
+          "@xsi.type": "comuneLight",
+          "codIstat": "016227",
+          "denominazione": "24010 - Valnegra",
+          "esclusoOffertaEE": 0,
+          "esclusoOffertaGas": 0
+        },
+        {
+          "@xsi.type": "comuneLight",
+          "codIstat": "016229",
+          "denominazione": "24010 - Valtorta",
+          "esclusoOffertaEE": 0,
+          "esclusoOffertaGas": 0
+        },
+        {
+          "@xsi.type": "comuneLight",
+          "codIstat": "016230",
+          "denominazione": "24010 - Vedeseta",
+          "esclusoOffertaEE": 0,
+          "esclusoOffertaGas": 0
+        }
+      ]
+    },
+    "Pescara": {
+      "size": 1,
+      "item": {
+        "@xsi.type": "comuneLight",
+        "codIstat": "068028",
+        "denominazione": "Pescara",
+        "esclusoOffertaEE": 0,
+        "esclusoOffertaGas": 0
+      }
+    },
+    "Cagliari": {
+      "size": 1,
+      "item": {
+        "@xsi.type": "comuneLight",
+        "codIstat": "092009",
+        "denominazione": "Cagliari",
+        "esclusoOffertaEE": 0,
+        "esclusoOffertaGas": 1
+      }
+    },
+    "Sassari": {
+      "size": 1,
+      "item": {
+        "@xsi.type": "comuneLight",
+        "codIstat": "090064",
+        "denominazione": "Sassari",
+        "esclusoOffertaEE": 0,
+        "esclusoOffertaGas": 1
+      }
+    },
+    "Olbia": {
+      "size": 1,
+      "item": {
+        "@xsi.type": "comuneLight",
+        "codIstat": "090047",
+        "denominazione": "Olbia",
+        "esclusoOffertaEE": 0,
+        "esclusoOffertaGas": 1
+      }
+    },
+    "Lampedusa": {
+      "size": 1,
+      "item": {
+        "@xsi.type": "comuneLight",
+        "codIstat": "084020",
+        "denominazione": "Lampedusa e Linosa",
+        "esclusoOffertaEE": 1,
+        "esclusoOffertaGas": 1
+      }
+    }
+  }
+}
