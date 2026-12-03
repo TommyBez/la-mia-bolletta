@@ -1,0 +1,25 @@
+regione_istat,regione,condizione,fino_120,oltre_120_fino_480,oltre_480_fino_1560,oltre_1560,fonte
+01,Piemonte,base domestica; nuovi allacciamenti vedi report,0.022,0.0258,0.0258,0.0258,https://www.regione.piemonte.it/web/temi/tributi/addizionali-regionali/addizionale-regionale-allaccisa-sul-gas-naturale
+02,Valle d’Aosta,fuori campo; statuto speciale,0,0,0,0,https://www.arera.it/fileadmin/allegati/relaz_ann/26/RA26_Volume_1.pdf#page=335
+03,Lombardia,disapplicata dal 2002,0,0,0,0,https://www.regione.lombardia.it/bollo-auto-e-tributi-regionali/tributi-regionali-disapplicati-o-sospesi
+04,Trentino-Alto Adige,fuori campo; statuto speciale,0,0,0,0,https://www.arera.it/fileadmin/allegati/relaz_ann/26/RA26_Volume_1.pdf#page=335
+05,Veneto,tutta,0.007747,0.023241,0.025823,0.030987,https://www.regione.veneto.it/web/tributi-regionali/quanto-pagare2
+06,Friuli-Venezia Giulia,fuori campo; statuto speciale,0,0,0,0,https://www.arera.it/fileadmin/allegati/relaz_ann/26/RA26_Volume_1.pdf#page=335
+07,Liguria,zone C e D,0.022,0.0258,0.0258,0.0258,https://www.regione.liguria.it/homepage-pagamenti-online-imposte/cosa-cerchi/addizionale-regionale-accisa-sul-gas-naturale-ex-arisgam/pagamenti-gas-naturale.html
+07,Liguria,zona E,0.0155,0.0155,0.0155,0.0155,https://www.regione.liguria.it/homepage-pagamenti-online-imposte/cosa-cerchi/addizionale-regionale-accisa-sul-gas-naturale-ex-arisgam/pagamenti-gas-naturale.html
+07,Liguria,zona F,0.0103,0.0103,0.0103,0.0103,https://www.regione.liguria.it/homepage-pagamenti-online-imposte/cosa-cerchi/addizionale-regionale-accisa-sul-gas-naturale-ex-arisgam/pagamenti-gas-naturale.html
+08,Emilia-Romagna,tutta,0.022,0.0309874,0.0309874,0.0309874,https://finanze.regione.emilia-romagna.it/tributi-regionali/imposte/arisgam/quanto-come-e-quando-si-paga
+09,Toscana,tutta,0.022,0.030987,0.030987,0.030987,https://raccoltanormativa.consiglio.regione.toscana.it/class/download_doc.php?file_path=legge%2F2012%2Flegge_2012_77_s22%2Flegge_2012_77_s22_v38.pdf#page=9
+10,Umbria,tutta,0.005165,0.005165,0.005165,0.005165,https://www.regione.umbria.it/infrastrutture-e-trasporti/assegnazione/-/asset_publisher/CTibiUlxSYS7/content/addizionale-regionale-all-accisa-sul-gas-natura-1?inheritRedirect=false
+11,Marche,tutta,0.0155,0.0181,0.0207,0.0258,https://www.regione.marche.it/Regione-Utile/Finanze-e-Tributi/Addizionale-regionale-accisa-gas-naturale
+12,Lazio,altri territori,0.022,0.03099,0.03099,0.03099,https://www.regione.lazio.it/tributi-regionali/altri-tributi/addizionale-regionale-gas-naturale
+12,Lazio,ex Cassa del Mezzogiorno,0.019,0.03099,0.03099,0.03099,https://www.regione.lazio.it/tributi-regionali/altri-tributi/addizionale-regionale-gas-naturale
+13,Abruzzo,zone diverse da E/F,0.019,0.023241,0.025823,0.025823,https://www.regione.abruzzo.it/argomenti/bilanci-tributi-e-tasse/tributi-e-tasse-regionali/altri-tributi/addizionale-regionale-all-accisa-sul-gas-naturale
+13,Abruzzo,zone E/F,0.01033,0.01033,0.01033,0.01033,https://www.regione.abruzzo.it/argomenti/bilanci-tributi-e-tasse/tributi-e-tasse-regionali/altri-tributi/addizionale-regionale-all-accisa-sul-gas-naturale
+14,Molise,tutta,0.019,0.030987,0.030987,0.030987,https://www.gazzettaufficiale.it/eli/gu/2009/09/26/37/s3/pdf#page=43
+15,Campania,tutta,0.019,0.031,0.031,0.031,https://entrate.regione.campania.it/it/arisgan
+16,Puglia,tutta,0.019,0.03098,0.03098,0.03098,https://intranet.asl.lecce.it/index.php/documenti/note-regionali-normativa-di-riferimento/141-l-r-40-del-31-dicembre-2007/file#page=18
+17,Basilicata,tutta,0.019,0.0258228,0.0258228,0.0258228,https://www.regione.basilicata.it/wp-content/uploads/giunta/docs/DOCUMENT_FILE_1126621.pdf#page=2
+18,Calabria,tutta,0.019,0.02582,0.02582,0.03099,https://www.consiglioregionale.calabria.it/amministrazione_trasparente/documenti/Performance/2024/SAG/2025_07_17-LR-2016_44.pdf#page=1
+19,Sicilia,statuto speciale; addizionale fuori campo,0,0,0,0,https://www.arera.it/fileadmin/allegati/relaz_ann/26/RA26_Volume_1.pdf#page=335
+20,Sardegna,statuto speciale; addizionale fuori campo,0,0,0,0,https://www.arera.it/fileadmin/allegati/relaz_ann/26/RA26_Volume_1.pdf#page=335
