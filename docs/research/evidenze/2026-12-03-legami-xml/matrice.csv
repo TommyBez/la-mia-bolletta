@@ -1,0 +1,95 @@
+percorso_xml,tabella,colonna,tabella_padre_fk,uso_del_blocco,occorrenze_E,offerte_E,massimo_per_padre_E,occorrenze_G,offerte_G,massimo_per_padre_G
+offerta,offerta,,,Identifica la scheda nella fotografia della fornitura,1823,1823,1,1538,1538,1
+offerta/CaratteristicheOfferta,limiti_adesione,(riga),offerta,Verifica le soglie di ammissione per consumo e potenza,356,356,1,475,475,1
+offerta/CaratteristicheOfferta/CONSUMO_MAX,limiti_adesione,CONSUMO_MAX,offerta,Verifica le soglie di ammissione per consumo e potenza,121,121,1,100,100,1
+offerta/CaratteristicheOfferta/CONSUMO_MIN,limiti_adesione,CONSUMO_MIN,offerta,Verifica le soglie di ammissione per consumo e potenza,86,86,1,78,78,1
+offerta/CaratteristicheOfferta/POTENZA_MAX,limiti_adesione,POTENZA_MAX,offerta,Verifica le soglie di ammissione per consumo e potenza,167,167,1,272,272,1
+offerta/CaratteristicheOfferta/POTENZA_MIN,limiti_adesione,POTENZA_MIN,offerta,Verifica le soglie di ammissione per consumo e potenza,110,110,1,94,94,1
+offerta/ComponenteImpresa,componente,(riga),offerta,Identifica la voce economica e la sua tipologia,3661,1823,5,3077,1538,5
+offerta/ComponenteImpresa/DESCRIZIONE,componente,DESCRIZIONE,offerta,Identifica la voce economica e la sua tipologia,3661,1823,1,3077,1538,1
+offerta/ComponenteImpresa/IntervalloPrezzi,prezzo_componente,(riga),componente,Applica prezzo e unità a fascia e scaglione della componente,5891,1823,9,3115,1538,5
+offerta/ComponenteImpresa/IntervalloPrezzi/CONSUMO_A,prezzo_componente,CONSUMO_A,componente,Applica prezzo e unità a fascia e scaglione della componente,21,11,1,16,10,1
+offerta/ComponenteImpresa/IntervalloPrezzi/CONSUMO_DA,prezzo_componente,CONSUMO_DA,componente,Applica prezzo e unità a fascia e scaglione della componente,39,11,1,25,10,1
+offerta/ComponenteImpresa/IntervalloPrezzi/FASCIA_COMPONENTE,prezzo_componente,FASCIA_COMPONENTE,componente,Applica prezzo e unità a fascia e scaglione della componente,4066,1823,1,244,240,1
+offerta/ComponenteImpresa/IntervalloPrezzi/PREZZO,prezzo_componente,PREZZO,componente,Applica prezzo e unità a fascia e scaglione della componente,5891,1823,1,3115,1538,1
+offerta/ComponenteImpresa/IntervalloPrezzi/PeriodoValidita,periodo_prezzo,(riga),prezzo_componente,Seleziona il periodo del singolo intervallo di prezzo,28,16,1,9,9,1
+offerta/ComponenteImpresa/IntervalloPrezzi/PeriodoValidita/DURATA,periodo_prezzo,DURATA,prezzo_componente,Seleziona il periodo del singolo intervallo di prezzo,6,4,1,2,2,1
+offerta/ComponenteImpresa/IntervalloPrezzi/PeriodoValidita/VALIDO_FINO,periodo_prezzo,VALIDO_FINO,prezzo_componente,Seleziona il periodo del singolo intervallo di prezzo,22,12,1,7,7,1
+offerta/ComponenteImpresa/IntervalloPrezzi/UNITA_MISURA,prezzo_componente,UNITA_MISURA,componente,Applica prezzo e unità a fascia e scaglione della componente,5891,1823,1,3115,1538,1
+offerta/ComponenteImpresa/MACROAREA,componente,MACROAREA,offerta,Identifica la voce economica e la sua tipologia,3661,1823,1,3077,1538,1
+offerta/ComponenteImpresa/NOME,componente,NOME,offerta,Identifica la voce economica e la sua tipologia,3661,1823,1,3077,1538,1
+offerta/ComponenteImpresa/TIPOLOGIA,componente,TIPOLOGIA,offerta,Identifica la voce economica e la sua tipologia,3661,1823,1,3077,1538,1
+offerta/ComponentiRegolate,regolate,(riga),offerta,Seleziona le componenti regolate richiamate,259,259,1,550,550,1
+offerta/ComponentiRegolate/CODICE,codice_regolato,valore,regolate,Seleziona le componenti regolate richiamate,59,33,2,749,353,7
+offerta/CondizioniContrattuali,clausola,(riga),offerta,"Confronta tipologia, indicatore limitante e testo della stessa clausola",2790,1823,18,2380,1538,16
+offerta/CondizioniContrattuali/ALTRO,clausola,ALTRO,offerta,"Confronta tipologia, indicatore limitante e testo della stessa clausola",743,475,1,719,415,1
+offerta/CondizioniContrattuali/DESCRIZIONE,clausola,DESCRIZIONE,offerta,"Confronta tipologia, indicatore limitante e testo della stessa clausola",2790,1823,1,2380,1538,1
+offerta/CondizioniContrattuali/LIMITANTE,clausola,LIMITANTE,offerta,"Confronta tipologia, indicatore limitante e testo della stessa clausola",2790,1823,1,2380,1538,1
+offerta/CondizioniContrattuali/TIPOLOGIA_CONDIZIONE,clausola,TIPOLOGIA_CONDIZIONE,offerta,"Confronta tipologia, indicatore limitante e testo della stessa clausola",2790,1823,1,2380,1538,1
+offerta/DettaglioOfferta,dettaglio,(riga),offerta,"Classifica prezzo, cliente, operazione e vendibilità singola; conserva i vincoli nel testo",1823,1823,1,1538,1538,1
+offerta/DettaglioOfferta/Contatti,contatti,(riga),dettaglio,Indica come raggiungere il venditore,1823,1823,1,1538,1538,1
+offerta/DettaglioOfferta/Contatti/TELEFONO,contatti,TELEFONO,dettaglio,Indica come raggiungere il venditore,1823,1823,1,1538,1538,1
+offerta/DettaglioOfferta/Contatti/URL_OFFERTA,contatti,URL_OFFERTA,dettaglio,Indica come raggiungere il venditore,1809,1809,1,1529,1529,1
+offerta/DettaglioOfferta/Contatti/URL_SITO_VENDITORE,contatti,URL_SITO_VENDITORE,dettaglio,Indica come raggiungere il venditore,1823,1823,1,1537,1537,1
+offerta/DettaglioOfferta/DESCRIZIONE,dettaglio,DESCRIZIONE,offerta,"Classifica prezzo, cliente, operazione e vendibilità singola; conserva i vincoli nel testo",1823,1823,1,1538,1538,1
+offerta/DettaglioOfferta/DOMESTICO_RESIDENTE,dettaglio,DOMESTICO_RESIDENTE,offerta,"Classifica prezzo, cliente, operazione e vendibilità singola; conserva i vincoli nel testo",1038,1038,1,447,447,1
+offerta/DettaglioOfferta/DURATA,dettaglio,DURATA,offerta,"Classifica prezzo, cliente, operazione e vendibilità singola; conserva i vincoli nel testo",1823,1823,1,1538,1538,1
+offerta/DettaglioOfferta/GARANZIE,dettaglio,GARANZIE,offerta,"Classifica prezzo, cliente, operazione e vendibilità singola; conserva i vincoli nel testo",1823,1823,1,1538,1538,1
+offerta/DettaglioOfferta/ModalitaAttivazione,attivazione,(riga),dettaglio,Associa il canale di adesione e la sua descrizione,1823,1823,1,1538,1538,1
+offerta/DettaglioOfferta/ModalitaAttivazione/DESCRIZIONE,attivazione,DESCRIZIONE,dettaglio,Associa il canale di adesione e la sua descrizione,369,369,1,355,355,1
+offerta/DettaglioOfferta/ModalitaAttivazione/MODALITA,canale,valore,attivazione,Associa il canale di adesione e la sua descrizione,3221,1823,6,2797,1538,5
+offerta/DettaglioOfferta/NOME_OFFERTA,dettaglio,NOME_OFFERTA,offerta,"Classifica prezzo, cliente, operazione e vendibilità singola; conserva i vincoli nel testo",1823,1823,1,1538,1538,1
+offerta/DettaglioOfferta/OFFERTA_SINGOLA,dettaglio,OFFERTA_SINGOLA,offerta,"Classifica prezzo, cliente, operazione e vendibilità singola; conserva i vincoli nel testo",1823,1823,1,1538,1538,1
+offerta/DettaglioOfferta/TIPOLOGIA_ATT_CONTR,operazione,valore,dettaglio,"Classifica prezzo, cliente, operazione e vendibilità singola; conserva i vincoli nel testo",2736,1823,5,2429,1538,5
+offerta/DettaglioOfferta/TIPO_CLIENTE,dettaglio,TIPO_CLIENTE,offerta,"Classifica prezzo, cliente, operazione e vendibilità singola; conserva i vincoli nel testo",1823,1823,1,1538,1538,1
+offerta/DettaglioOfferta/TIPO_MERCATO,dettaglio,TIPO_MERCATO,offerta,"Classifica prezzo, cliente, operazione e vendibilità singola; conserva i vincoli nel testo",1823,1823,1,1538,1538,1
+offerta/DettaglioOfferta/TIPO_OFFERTA,dettaglio,TIPO_OFFERTA,offerta,"Classifica prezzo, cliente, operazione e vendibilità singola; conserva i vincoli nel testo",1823,1823,1,1538,1538,1
+offerta/Dispacciamento,dispacciamento,(riga),offerta,Associa il valore e la descrizione al singolo codice di dispacciamento,1843,1823,4,1,1,1
+offerta/Dispacciamento/DESCRIZIONE,dispacciamento,DESCRIZIONE,offerta,Associa il valore e la descrizione al singolo codice di dispacciamento,738,729,1,1,1,1
+offerta/Dispacciamento/NOME,dispacciamento,NOME,offerta,Associa il valore e la descrizione al singolo codice di dispacciamento,1843,1823,1,1,1,1
+offerta/Dispacciamento/TIPO_DISPACCIAMENTO,dispacciamento,TIPO_DISPACCIAMENTO,offerta,Associa il valore e la descrizione al singolo codice di dispacciamento,1843,1823,1,1,1,1
+offerta/Dispacciamento/VALORE_DISP,dispacciamento,VALORE_DISP,offerta,Associa il valore e la descrizione al singolo codice di dispacciamento,137,136,1,0,0,0
+offerta/IdentificativiOfferta,identita,(riga),offerta,Identifica venditore e offerta,1823,1823,1,1538,1538,1
+offerta/IdentificativiOfferta/COD_OFFERTA,identita,COD_OFFERTA,offerta,Identifica venditore e offerta,1823,1823,1,1538,1538,1
+offerta/IdentificativiOfferta/PIVA_UTENTE,identita,PIVA_UTENTE,offerta,Identifica venditore e offerta,1823,1823,1,1538,1538,1
+offerta/MetodoPagamento,pagamento,(riga),offerta,Verifica quali pagamenti il venditore accetta,5396,1823,5,4552,1538,5
+offerta/MetodoPagamento/DESCRIZIONE,pagamento,DESCRIZIONE,offerta,Verifica quali pagamenti il venditore accetta,882,866,1,754,726,1
+offerta/MetodoPagamento/MODALITA_PAGAMENTO,pagamento,MODALITA_PAGAMENTO,offerta,Verifica quali pagamenti il venditore accetta,5396,1823,1,4552,1538,1
+offerta/OffertaDual,abbinamento,(riga),offerta,Conserva i riferimenti alle offerte abbinabili,24,24,1,24,24,1
+offerta/OffertaDual/OFFERTE_CONGIUNTE_EE,riferimento_luce,valore,abbinamento,Conserva i riferimenti alle offerte abbinabili,0,0,0,8,6,3
+offerta/OffertaDual/OFFERTE_CONGIUNTE_GAS,riferimento_gas,valore,abbinamento,Conserva i riferimenti alle offerte abbinabili,2,2,1,0,0,0
+offerta/ProdottiServiziAggiuntivi,prodotto,(riga),offerta,Associa nome e dettagli del singolo prodotto alla revisione,296,197,3,191,145,2
+offerta/ProdottiServiziAggiuntivi/DETTAGLIO,prodotto,DETTAGLIO,offerta,Associa nome e dettagli del singolo prodotto alla revisione,296,197,1,191,145,1
+offerta/ProdottiServiziAggiuntivi/DETTAGLI_MACROAREA,prodotto,DETTAGLI_MACROAREA,offerta,Associa nome e dettagli del singolo prodotto alla revisione,195,130,1,155,116,1
+offerta/ProdottiServiziAggiuntivi/MACROAREA,prodotto,MACROAREA,offerta,Associa nome e dettagli del singolo prodotto alla revisione,211,145,1,173,127,1
+offerta/ProdottiServiziAggiuntivi/NOME,prodotto,NOME,offerta,Associa nome e dettagli del singolo prodotto alla revisione,296,197,1,191,145,1
+offerta/RiferimentiPrezzoEnergia,indice,(riga),offerta,"Associa indice, coefficiente e descrizione alla formula",1371,1371,1,1218,1218,1
+offerta/RiferimentiPrezzoEnergia/ALTRO,indice,ALTRO,offerta,"Associa indice, coefficiente e descrizione alla formula",19,19,1,4,4,1
+offerta/RiferimentiPrezzoEnergia/COEFFICIENTE,indice,COEFFICIENTE,offerta,"Associa indice, coefficiente e descrizione alla formula",41,41,1,40,40,1
+offerta/RiferimentiPrezzoEnergia/IDX_PREZZO_ENERGIA,indice,IDX_PREZZO_ENERGIA,offerta,"Associa indice, coefficiente e descrizione alla formula",1371,1371,1,1218,1218,1
+offerta/Sconto,sconto,(riga),offerta,"Identifica il beneficio, la sua portata, la validità e il trattamento IVA",1019,606,6,924,568,6
+offerta/Sconto/CODICE_COMPONENTE_FASCIA,sconto,CODICE_COMPONENTE_FASCIA,offerta,"Identifica il beneficio, la sua portata, la validità e il trattamento IVA",15,7,1,6,6,1
+offerta/Sconto/Condizione,condizione_sconto,(riga),sconto,Stabilisce a chi spetta questo sconto,1019,606,1,924,568,1
+offerta/Sconto/Condizione/CONDIZIONE_APPLICAZIONE,condizione_sconto,CONDIZIONE_APPLICAZIONE,sconto,Stabilisce a chi spetta questo sconto,1019,606,1,924,568,1
+offerta/Sconto/Condizione/DESCRIZIONE_CONDIZIONE,condizione_sconto,DESCRIZIONE_CONDIZIONE,sconto,Stabilisce a chi spetta questo sconto,433,320,1,406,297,1
+offerta/Sconto/DESCRIZIONE,sconto,DESCRIZIONE,offerta,"Identifica il beneficio, la sua portata, la validità e il trattamento IVA",1019,606,1,924,568,1
+offerta/Sconto/IVA_SCONTO,sconto,IVA_SCONTO,offerta,"Identifica il beneficio, la sua portata, la validità e il trattamento IVA",1019,606,1,924,568,1
+offerta/Sconto/NOME,sconto,NOME,offerta,"Identifica il beneficio, la sua portata, la validità e il trattamento IVA",1019,606,1,924,568,1
+offerta/Sconto/PeriodoValidita,periodo_sconto,(riga),sconto,Limita la durata dello specifico beneficio,20,12,1,19,17,1
+offerta/Sconto/PeriodoValidita/DURATA,periodo_sconto,DURATA,sconto,Limita la durata dello specifico beneficio,20,12,1,19,17,1
+offerta/Sconto/PrezziSconto,prezzo_sconto,(riga),sconto,Calcola il beneficio con unità e scaglione dello stesso sconto,1026,606,4,924,568,1
+offerta/Sconto/PrezziSconto/PREZZO,prezzo_sconto,PREZZO,sconto,Calcola il beneficio con unità e scaglione dello stesso sconto,1026,606,1,924,568,1
+offerta/Sconto/PrezziSconto/TIPOLOGIA,prezzo_sconto,TIPOLOGIA,sconto,Calcola il beneficio con unità e scaglione dello stesso sconto,1026,606,1,924,568,1
+offerta/Sconto/PrezziSconto/UNITA_MISURA,prezzo_sconto,UNITA_MISURA,sconto,Calcola il beneficio con unità e scaglione dello stesso sconto,1026,606,1,924,568,1
+offerta/Sconto/PrezziSconto/VALIDO_DA,prezzo_sconto,VALIDO_DA,sconto,Calcola il beneficio con unità e scaglione dello stesso sconto,49,35,1,34,24,1
+offerta/Sconto/PrezziSconto/VALIDO_FINO,prezzo_sconto,VALIDO_FINO,sconto,Calcola il beneficio con unità e scaglione dello stesso sconto,49,35,1,34,24,1
+offerta/Sconto/VALIDITA,sconto,VALIDITA,offerta,"Identifica il beneficio, la sua portata, la validità e il trattamento IVA",1019,606,1,924,568,1
+offerta/TipoPrezzo,fasce,(riga),offerta,Individua la distribuzione dei kWh tra fasce,1823,1823,1,148,148,1
+offerta/TipoPrezzo/TIPOLOGIA_FASCE,fasce,TIPOLOGIA_FASCE,offerta,Individua la distribuzione dei kWh tra fasce,1823,1823,1,148,148,1
+offerta/ValiditaOfferta,adesione,(riga),offerta,Verifica se il cliente può aderire alla data della ricerca,1823,1823,1,1538,1538,1
+offerta/ValiditaOfferta/DATA_FINE,adesione,DATA_FINE,offerta,Verifica se il cliente può aderire alla data della ricerca,1823,1823,1,1538,1538,1
+offerta/ValiditaOfferta/DATA_INIZIO,adesione,DATA_INIZIO,offerta,Verifica se il cliente può aderire alla data della ricerca,1823,1823,1,1538,1538,1
+offerta/ZoneOfferta,copertura,(riga),offerta,Verifica la copertura territoriale dichiarata,183,183,1,241,241,1
+offerta/ZoneOfferta/COMUNE,comune,valore,copertura,Verifica la copertura territoriale dichiarata,5522,30,659,13671,41,1353
+offerta/ZoneOfferta/PROVINCIA,provincia,valore,copertura,Verifica la copertura territoriale dichiarata,503,62,24,791,58,71
+offerta/ZoneOfferta/REGIONE,regione,valore,copertura,Verifica la copertura territoriale dichiarata,1126,121,19,1720,179,19
