@@ -20,11 +20,13 @@ export async function catalogStatus() {
     total_records: number;
     domestic_records: number;
     offers: number;
+    admitted: number;
     excluded: number;
     pending: number;
   }>(sql`
     select e.fuel, e.day, e.id as edition_id, e.total_records, e.domestic_records,
-           count(*)::int as offers, (count(*) filter (where c.state='excluded'))::int as excluded,
+           count(*)::int as offers, (count(*) filter (where c.state='admitted'))::int as admitted,
+           (count(*) filter (where c.state='excluded'))::int as excluded,
            (count(*) filter (where c.state='pending'))::int as pending
     from current_editions e join current_offers c on c.edition_id=e.id
     group by e.fuel, e.day, e.id, e.total_records, e.domestic_records order by e.fuel`);
@@ -81,8 +83,10 @@ export async function catalogExclusions(fuel: Fuel) {
     reason: string;
     observed_day: string;
     revision_id: number;
+    evidence: string | null;
+    path: string | null;
   }>(sql`
-    select c.fuel,c.vat,c.code,c.day,f.reason,e.day as observed_day,x.revision_id
+    select c.fuel,c.vat,c.code,c.day,f.reason,f.evidence,f.path,e.day as observed_day,x.revision_id
     from current_offers c join exclusion x on x.offer_id=c.offer_id
     join edition e on e.id=x.edition_id join finding f on f.offer_id=x.offer_id and f.revision_id=x.revision_id
       and f.reason_hash=x.reason_hash and f.edition_id=x.edition_id

@@ -1,4 +1,5 @@
 import { sleep } from "workflow";
+import { start } from "workflow/api";
 import { type Fuel, fuels } from "@/lib/importer/fuel";
 import type { CatalogSchedule } from "@/lib/importer/schedule";
 import type { Slot } from "@/lib/importer/slot";
@@ -8,6 +9,7 @@ import {
   lastCatalogDates,
   notifyIncomplete,
 } from "./import-steps";
+import { reviewCatalogNotes } from "./review-notes";
 
 async function failedChecks(day: string, pending: readonly Fuel[], slot: Slot) {
   const results = await Promise.all(
@@ -24,6 +26,20 @@ async function failedChecks(day: string, pending: readonly Fuel[], slot: Slot) {
         };
       }
     }),
+  );
+  await Promise.all(
+    results
+      .filter((result) => result.error === null)
+      .map(async ({ fuel }) => {
+        try {
+          await start(reviewCatalogNotes, [{ fuel }]);
+        } catch {
+          // The next daily import will pick up reviews that are still pending.
+          console.error(
+            `Avvio del controllo note fallito per ${fuel} del ${day}`,
+          );
+        }
+      }),
   );
   return results.filter((result) => result.error !== null);
 }

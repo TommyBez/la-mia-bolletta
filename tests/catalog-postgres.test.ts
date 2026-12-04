@@ -4,6 +4,11 @@ import test from "node:test";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { Client } from "pg";
+import {
+  loadPendingRevision,
+  pendingRevisionIds,
+  saveAdmission,
+} from "../lib/admission/repository";
 import { closeDb } from "../lib/db/client";
 import { importCatalog } from "../lib/importer/catalog";
 import {
@@ -80,6 +85,12 @@ test(
           (await catalogExclusions("E")).map((r) => r.code),
           ["A"],
         );
+        const [oldB] = await pendingRevisionIds("E", 10, 0);
+        assert.ok(
+          (await loadPendingRevision(oldB))?.some(
+            (section) => section.fields.NOME_OFFERTA === "B",
+          ),
+        );
         await importCatalog(
           day2,
           "E",
@@ -91,6 +102,60 @@ test(
         assert.deepEqual(changes.removed, [identity("A")]);
         assert.deepEqual(changes.changed, [identity("B")]);
         assert.equal(changes.previous_day, day1);
+        const audit = {
+          version: "notes-v1",
+          screen: null,
+          extraction: null,
+        } as const;
+        const excluded = {
+          status: "excluded",
+          reason: "Prezzo da verificare",
+          path: "ComponenteImpresa[1]/IntervalloPrezzi[1]/PREZZO",
+          evidence: "0.18",
+          audit,
+        } as const;
+        assert.equal(await saveAdmission(oldB, excluded), false);
+        assert.equal(await loadPendingRevision(oldB), null);
+        const pending = await connection.query(
+          "select code,revision_id from current_offers where state='pending' order by revision_id",
+        );
+        assert.deepEqual(
+          await pendingRevisionIds("E", 10, 0),
+          pending.rows.map((r) => r.revision_id),
+        );
+        const b = pending.rows.find((r) => r.code === "B").revision_id;
+        const c = pending.rows.find((r) => r.code === "C").revision_id;
+        assert.deepEqual(
+          await pendingRevisionIds("E", 1, pending.rows[0].revision_id),
+          [pending.rows[1].revision_id],
+        );
+        const saved = await Promise.all([
+          saveAdmission(c, { status: "admitted", audit }),
+          saveAdmission(c, { status: "admitted", audit }),
+        ]);
+        assert.deepEqual(saved.sort(), [false, true]);
+        assert.equal(await saveAdmission(b, excluded), true);
+        assert.equal(
+          await saveAdmission(b, { status: "admitted", audit }),
+          false,
+        );
+        const reason = await connection.query(
+          "select reason,path,evidence from finding where revision_id=$1",
+          [b],
+        );
+        assert.deepEqual(reason.rows, [
+          {
+            reason: excluded.reason,
+            path: excluded.path,
+            evidence: excluded.evidence,
+          },
+        ]);
+        const check = await connection.query(
+          "select outcome,audit from revision_note_check where revision_id=$1",
+          [c],
+        );
+        assert.deepEqual(check.rows, [{ outcome: "admitted", audit }]);
+        assert.deepEqual(await pendingRevisionIds("E", 10, 0), []);
         const latest = files([{ code: "A" }, { code: "C" }]);
         await assert.rejects(
           importCatalog(day3, "E", {
@@ -151,6 +216,22 @@ test(
         join section parent on parent.revision_id=child.revision_id and parent.key=child.parent_key
         where child.path='ComponenteImpresa/IntervalloPrezzi' and parent.path='ComponenteImpresa'`);
         assert.ok(joined.rows.some((r) => r.price === "0.210000"));
+        await importCatalog(
+          "2026-12-04",
+          "E",
+          files([{ code: "B" }, { code: "C" }]),
+        );
+        assert.deepEqual(
+          (
+            await connection.query(
+              "select code,state from current_offers order by code",
+            )
+          ).rows,
+          [
+            { code: "B", state: "excluded" },
+            { code: "C", state: "admitted" },
+          ],
+        );
       } finally {
         await closeDb();
         await connection.end();

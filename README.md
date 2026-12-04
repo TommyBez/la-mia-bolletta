@@ -38,7 +38,13 @@ pnpm catalogo exclusions --fuel G
 
 Ogni edizione conserva i file compressi con URL e SHA-256, i parametri e le presenze delle offerte. Le sezioni ripetute della revisione mantengono il riferimento al padre. Zod valida identità, perimetro, campi commerciali e parametri. Un file illeggibile lascia corrente l’ultima edizione completa della fornitura. Un prezzo ambiguo o illeggibile con identità valida produce un’esclusione per la singola offerta. Un reimport identico aggiorna il registro dei tentativi.
 
-`diff` confronta l’edizione richiesta con la data precedente più vicina e restituisce P.IVA e codice di ogni offerta entrata, uscita o modificata. Un recupero storico conserva l’edizione corrente. In `status`, `excluded` indica un’esclusione persistente per anomalia. `pending` indica che l’offerta attende il controllo delle note prima dell’ammissione in classifica.
+`diff` confronta l’edizione richiesta con la data precedente più vicina e restituisce P.IVA e codice di ogni offerta entrata, uscita o modificata. Un recupero storico conserva l’edizione corrente.
+
+### Controllo delle note
+
+Dopo l’acquisizione di ogni catalogo il workflow esamina le revisioni correnti ancora in attesa. Jev analizza le note tramite il Vercel AI SDK e AI Gateway. I passaggi segnalati vengono confrontati con i campi XML tramite GPT-5.4 mini. Su Vercel le chiamate si autenticano con l’OIDC del progetto.
+
+In `catalogo status`, `pending` indica una revisione in attesa, `admitted` una revisione che ha superato i controlli dell’importatore e `excluded` un’offerta esclusa. Il comando `catalogo exclusions` restituisce anche la citazione e il percorso XML per le esclusioni basate sulle note. Un errore del modello lascia la revisione in attesa dei tentativi automatici. L’import successivo riprende le revisioni ancora pendenti e riutilizza le verifiche già concluse.
 
 ### Test
 

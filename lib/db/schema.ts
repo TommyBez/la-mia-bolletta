@@ -98,6 +98,15 @@ export const revisions = pgTable(
   ],
 );
 
+export const noteChecks = pgTable("revision_note_check", {
+  revisionId: integer("revision_id")
+    .primaryKey()
+    .references(() => revisions.id),
+  checkedAt: timestampNow("checked_at"),
+  outcome: text("outcome").$type<"admitted" | "excluded">().notNull(),
+  audit: jsonb("audit").$type<Record<string, unknown>>().notNull(),
+});
+
 export const sections = pgTable(
   "section",
   {
@@ -147,6 +156,8 @@ export const findings = pgTable(
     revisionId: integer("revision_id").notNull(),
     reasonHash: text("reason_hash").notNull(),
     reason: text("reason").notNull(),
+    evidence: text("evidence"),
+    path: text("path"),
   },
   (t) => [
     primaryKey({
@@ -228,7 +239,9 @@ export const currentOffers = pgView("current_offers", {
   state: text("state").notNull(),
 }).as(sql`select e.fuel, e.day, e.id as edition_id, o.id as offer_id, o.vat, o.code,
          case when count(*)=1 then min(p.revision_id) end as revision_id,
-         case when exists(select 1 from exclusion x where x.offer_id=o.id)
-              then 'excluded' else 'pending' end as state
+         case when exists(select 1 from exclusion x where x.offer_id=o.id) then 'excluded'
+              when count(*)=1 and count(c.revision_id)=1 then 'admitted'
+              else 'pending' end as state
          from current_editions e join presence p on p.edition_id=e.id
+         left join revision_note_check c on c.revision_id=p.revision_id
          join offer o on o.id=p.offer_id group by e.fuel, e.day, e.id, o.id`);
