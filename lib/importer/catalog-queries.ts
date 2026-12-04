@@ -87,7 +87,7 @@ export async function catalogExclusions(fuel: Fuel) {
     path: string | null;
   }>(sql`
     select c.fuel,c.vat,c.code,c.day,f.reason,f.evidence,f.path,e.day as observed_day,x.revision_id
-    from current_offers c join exclusion x on x.offer_id=c.offer_id
+    from current_offers c join review_cases x on x.offer_id=c.offer_id and x.status <> 'readmitted'
     join edition e on e.id=x.edition_id join finding f on f.offer_id=x.offer_id and f.revision_id=x.revision_id
       and f.reason_hash=x.reason_hash and f.edition_id=x.edition_id
     where c.fuel=${fuel} order by c.vat,c.code,f.reason`);

@@ -1,5 +1,6 @@
 import { sql } from "drizzle-orm";
 import {
+  check,
   customType,
   date,
   foreignKey,
@@ -178,13 +179,18 @@ export const findings = pgTable(
 export const exclusions = pgTable(
   "exclusion",
   {
+    id: serial("id").primaryKey(),
     offerId: integer("offer_id").notNull(),
     reasonHash: text("reason_hash").notNull(),
     editionId: integer("edition_id").notNull(),
     revisionId: integer("revision_id").notNull(),
   },
   (t) => [
-    primaryKey({ columns: [t.offerId, t.reasonHash] }),
+    unique("exclusion_revision_reason").on(
+      t.offerId,
+      t.revisionId,
+      t.reasonHash,
+    ),
     foreignKey({
       name: "exclusion_finding_fk",
       columns: [t.editionId, t.offerId, t.revisionId, t.reasonHash],
@@ -197,6 +203,43 @@ export const exclusions = pgTable(
     }),
   ],
 );
+
+export const reviewAction = pgEnum("review_action", [
+  "confirmed",
+  "readmitted",
+]);
+export const reviewDecisions = pgTable(
+  "review_decision",
+  {
+    id: serial("id").primaryKey(),
+    exclusionId: integer("exclusion_id")
+      .notNull()
+      .references(() => exclusions.id),
+    action: reviewAction("action").notNull(),
+    reason: text("reason").notNull(),
+    reviewer: text("reviewer").notNull(),
+    decidedAt: timestampNow("decided_at"),
+  },
+  (t) => [
+    index("review_decision_by_case").on(t.exclusionId, t.id.desc()),
+    check("review_reason_required", sql`btrim(${t.reason}) <> ''`),
+    check("review_reviewer_required", sql`btrim(${t.reviewer}) <> ''`),
+  ],
+);
+
+export const reviewCases = pgView("review_cases", {
+  id: integer("id").notNull(),
+  offerId: integer("offer_id").notNull(),
+  revisionId: integer("revision_id").notNull(),
+  editionId: integer("edition_id").notNull(),
+  reasonHash: text("reason_hash").notNull(),
+  status: text("status").$type<"open" | "confirmed" | "readmitted">().notNull(),
+  lastDecisionId: integer("last_decision_id"),
+}).as(sql`select x.id, x.offer_id, x.revision_id, x.edition_id, x.reason_hash,
+          coalesce(d.action::text, 'open') as status, d.id as last_decision_id
+          from exclusion x left join lateral (
+            select id, action from review_decision where exclusion_id=x.id order by id desc limit 1
+          ) d on true`);
 
 export const attempts = pgTable("import_attempt", {
   id: serial("id").primaryKey(),
@@ -239,7 +282,7 @@ export const currentOffers = pgView("current_offers", {
   state: text("state").notNull(),
 }).as(sql`select e.fuel, e.day, e.id as edition_id, o.id as offer_id, o.vat, o.code,
          case when count(*)=1 then min(p.revision_id) end as revision_id,
-         case when exists(select 1 from exclusion x where x.offer_id=o.id) then 'excluded'
+         case when exists(select 1 from review_cases x where x.offer_id=o.id and x.status <> 'readmitted') then 'excluded'
               when count(*)=1 and count(c.revision_id)=1 then 'admitted'
               else 'pending' end as state
          from current_editions e join presence p on p.edition_id=e.id

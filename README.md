@@ -14,6 +14,8 @@ Usare Node 24 e pnpm. Impostare le variabili nell’ambiente Vercel di destinazi
 | `DATABASE_URL_UNPOOLED` | Connessione diretta allo stesso branch per le migrazioni Drizzle. |
 | `CRON_SECRET` | Segreto del progetto che Vercel invia nella richiesta cron. |
 | `RESEND_API_KEY`, `IMPORT_ALERT_FROM`, `IMPORT_ALERT_TO` | Richieste solo in Production per inviare gli avvisi tramite Resend. |
+| `REVIEW_ACCESS_TOKEN` | Chiave casuale di almeno 32 caratteri per accedere all’area di revisione. Impostarla negli ambienti in cui si vuole abilitare l’accesso. |
+| `REVIEW_OPERATOR` | Nome registrato per le decisioni prese con la chiave dell’ambiente. Il valore predefinito è «Gestore del catalogo». |
 
 In CI, `pnpm build` applica le migrazioni Drizzle al database dell’ambiente prima di compilare Next.js. Vale anche per Preview, Production e gli ambienti personalizzati di Vercel. Due build sullo stesso database attendono il proprio turno per le migrazioni. Se una migrazione fallisce, la build si ferma. [Schema Drizzle](lib/db/schema.ts)
 
@@ -47,6 +49,12 @@ Dopo l’acquisizione di ogni catalogo il workflow esamina le revisioni correnti
 In `catalogo status`, `pending` indica una revisione in attesa, `admitted` una revisione che ha superato i controlli dell’importatore e `excluded` un’offerta esclusa. Il comando `catalogo exclusions` restituisce anche la citazione e il percorso XML per le esclusioni basate sulle note. Un errore del modello lascia la revisione in attesa dei tentativi automatici. L’import successivo riprende le revisioni ancora pendenti e riutilizza le verifiche già concluse.
 
 Per verificare le note di una singola revisione corrente, il workflow `reviewCatalogNotes` accetta `{"revisionId":123,"dryRun":true}`. In questa modalità restituisce esito e prove e conserva la decisione già registrata.
+
+### Revisione delle esclusioni
+
+Aprire `/interno/revisioni` e accedere con la chiave dell’ambiente. Cercare l’offerta per nome o codice. La scheda mostra la causa dell’esclusione, i campi XML dell’edizione esaminata e le decisioni precedenti.
+
+Il gestore può confermare l’esclusione o riammettere l’offerta per quel motivo. In entrambi i casi registra una motivazione. Il reimport della stessa revisione conserva la decisione. L’offerta torna ammessa quando tutti i motivi di esclusione sono stati risolti e i controlli previsti sono conclusi.
 
 ### Test
 
