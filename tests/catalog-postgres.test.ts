@@ -103,7 +103,7 @@ test(
         assert.deepEqual(changes.changed, [identity("B")]);
         assert.equal(changes.previous_day, day1);
         const audit = {
-          version: "notes-v2",
+          version: "notes-v3",
           screen: null,
           extraction: null,
         } as const;

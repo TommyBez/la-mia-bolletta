@@ -43,6 +43,7 @@ test("l’obbligo di acquisto nelle note esclude l’offerta con una citazione v
     }),
   ];
   const clause: ExtractedClause = {
+    discountRequirement: null,
     purchaseProof: { product: "pannelli fotovoltaici", requirement: quote },
     kind: "purchase_for_supply",
     source: "DettaglioOfferta[1]/DESCRIZIONE",
@@ -75,6 +76,10 @@ test("la condizione riguarda il singolo sconto anche se un altro sconto ha codic
     section("Sconto[2]/Condizione[1]", { CONDIZIONE_APPLICAZIONE: "03" }),
   ];
   const clause: ExtractedClause = {
+    discountRequirement: {
+      kind: "direct_debit",
+      evidence: "domiciliazione bancaria",
+    },
     purchaseProof: null,
     kind: "discount_condition",
     source: "Sconto[2]/DESCRIZIONE",
@@ -117,6 +122,7 @@ test("il requisito di provenienza Illumia non prova l'acquisto di un secondo pro
     comparison: "consistent",
     explanation:
       "La nota indica un requisito di provenienza da altro fornitore per aderire all'offerta; il blocco strutturato riporta la stessa limitazione con LIMITANTE=02.",
+    discountRequirement: null,
     purchaseProof: null,
   };
   const notes = offerNotes(revision);
@@ -149,6 +155,7 @@ test("l’esclusione provata mantiene il passaggio originale e scarta le citazio
     source: "DettaglioOfferta[1]/DESCRIZIONE",
     comparison: "consistent",
     explanation: "È richiesta una polizza.",
+    discountRequirement: null,
     purchaseProof: { product: "polizza casa", requirement: extracted },
   };
   const invalid = {
@@ -189,6 +196,7 @@ test("un servizio facoltativo e il semplice acquisto della stessa offerta non pr
       source: "DettaglioOfferta[1]/DESCRIZIONE",
       target: "DettaglioOfferta[1]",
       quote,
+      discountRequirement: null,
       purchaseProof: { product, requirement: quote },
       comparison: "consistent",
       explanation: "L'estrattore sostiene che l'adesione comporti un acquisto.",
@@ -198,4 +206,44 @@ test("un servizio facoltativo e il semplice acquisto della stessa offerta non pr
       /prova dell'obbligo/,
     );
   }
+});
+
+test("viviplan: lo sconto automatico per sei mesi è compatibile con 00; la domiciliazione è incompatibile con 01", () => {
+  const calendar =
+    "Sconto percentuale su corrispettivo annuo, 10% per i primi 6 mesi, riconsciuto in ciascuna bolletta.";
+  const direct =
+    "Sconto per domiciliazione diretta con pagamento automatico SDD, valido su ciascuna fornitura per tutta la durata del servizio.";
+  const revision = [
+    section("Sconto[1]", { DESCRIZIONE: calendar }),
+    section("Sconto[1]/Condizione[1]", { CONDIZIONE_APPLICAZIONE: "00" }),
+    section("Sconto[4]", { DESCRIZIONE: direct }),
+    section("Sconto[4]/Condizione[1]", { CONDIZIONE_APPLICAZIONE: "01" }),
+  ];
+  const temporal: ExtractedClause = {
+    kind: "discount_condition",
+    source: "Sconto[1]/DESCRIZIONE",
+    quote: calendar,
+    target: "Sconto[1]",
+    object: "Sconto 10% su corr. annuo",
+    comparison: "consistent",
+    explanation: "Sconto valido nei primi sei mesi.",
+    purchaseProof: null,
+    discountRequirement: null,
+  };
+  const debit: ExtractedClause = {
+    ...temporal,
+    source: "Sconto[4]/DESCRIZIONE",
+    quote: direct,
+    target: "Sconto[4]",
+    object: "Sconto SDD",
+    discountRequirement: {
+      kind: "direct_debit",
+      evidence: "domiciliazione diretta con pagamento automatico SDD",
+    },
+  };
+  const notes = offerNotes(revision);
+  assert.equal(verifyClauses(revision, notes, [temporal]).exclusion, undefined);
+  const { exclusion } = verifyClauses(revision, notes, [temporal, debit]);
+  assert.equal(exclusion?.path, "Sconto[4]/DESCRIZIONE");
+  assert.match(exclusion?.reason ?? "", /domiciliazione.*codice 01/);
 });

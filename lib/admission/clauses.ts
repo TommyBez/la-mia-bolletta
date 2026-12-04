@@ -50,6 +50,23 @@ const clauseSchema = z.object({
   object: z
     .string()
     .describe("Nome del prodotto, sconto, addebito o requisito"),
+  discountRequirement: z
+    .object({
+      kind: z.enum([
+        "direct_debit",
+        "electronic_billing",
+        "other_customer_requirement",
+      ]),
+      evidence: z
+        .string()
+        .describe(
+          "Parole testuali che identificano l'azione o lo status del cliente necessario per il beneficio, es. pagamento automatico SDD. Non importo, calendario o scaglione dello sconto.",
+        ),
+    })
+    .nullable()
+    .describe(
+      "Null se manca un requisito concreto del cliente, anche se il beneficio matura in mesi precisi o viene ripartito in fattura.",
+    ),
   purchaseProof: z
     .object({
       product: z
@@ -159,6 +176,7 @@ function verifyClause(
 
   let reason: string | undefined;
   let purchaseProof: ExtractedClause["purchaseProof"] = null;
+  let discountRequirement: ExtractedClause["discountRequirement"] = null;
   if (clause.kind === "purchase_for_supply") {
     purchaseProof = purchaseEvidence(sections, quote, clause.purchaseProof);
     if (!purchaseProof)
@@ -168,21 +186,51 @@ function verifyClause(
     reason = `L'adesione alla fornitura richiede un altro prodotto o servizio: ${purchaseProof.product}.`;
   } else if (
     clause.kind === "discount_condition" &&
-    sections.some(
-      (section) =>
-        section.path === "Sconto/Condizione" &&
-        section.parentKey === clause.target &&
-        section.fields.CONDIZIONE_APPLICAZIONE === "00",
+    clause.discountRequirement
+  ) {
+    const { kind } = clause.discountRequirement;
+    const evidence = sourceSpan(quote, clause.discountRequirement.evidence);
+    if (
+      !evidence ||
+      (kind === "direct_debit" &&
+        !/domiciliazion|addebito diretto|\b(?:sdd|rid)\b/iu.test(evidence))
     )
-  )
-    reason = `Lo sconto "${clause.object}" risulta incondizionato nel campo XML ma la nota pone un requisito.`;
-  else if (clause.comparison !== "consistent") reason = clause.explanation;
+      throw new Error(
+        `Requisito dello sconto privo di riscontro (${clause.source}).`,
+      );
+    discountRequirement = { kind, evidence };
+    const codes = sections
+      .filter(
+        (section) =>
+          section.path === "Sconto/Condizione" &&
+          section.parentKey === clause.target,
+      )
+      .map((section) => section.fields.CONDIZIONE_APPLICAZIONE);
+    if (codes.includes("00"))
+      reason = `Lo sconto "${clause.object}" risulta incondizionato nel campo XML ma la nota richiede: ${evidence}.`;
+    else if (
+      kind === "direct_debit" &&
+      codes.length &&
+      codes.every((code) => code === "01")
+    )
+      reason = `Lo sconto "${clause.object}" richiede la domiciliazione, ma il codice 01 indica la sola fatturazione elettronica.`;
+  } else if (
+    clause.kind === "discount_condition" &&
+    clause.comparison !== "consistent"
+  ) {
+    throw new Error(
+      `Manca il requisito del cliente per motivare il conflitto sullo sconto (${clause.source}).`,
+    );
+  }
+  if (!reason && clause.comparison !== "consistent")
+    reason = clause.explanation;
   return {
     clause: {
       ...clause,
       object: purchaseProof?.product ?? clause.object,
       quote,
       purchaseProof,
+      discountRequirement,
     },
     reason,
   };
