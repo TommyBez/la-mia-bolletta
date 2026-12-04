@@ -43,6 +43,7 @@ test("l’obbligo di acquisto nelle note esclude l’offerta con una citazione v
     }),
   ];
   const clause: ExtractedClause = {
+    purchaseProof: { product: "pannelli fotovoltaici", requirement: quote },
     kind: "purchase_for_supply",
     source: "DettaglioOfferta[1]/DESCRIZIONE",
     quote,
@@ -52,13 +53,16 @@ test("l’obbligo di acquisto nelle note esclude l’offerta con una citazione v
     explanation: "Sottoscrizione contestuale.",
   };
   const notes = offerNotes(revision);
-  assert.equal(verifyClauses(revision, notes, [clause])?.evidence, quote);
+  assert.equal(
+    verifyClauses(revision, notes, [clause]).exclusion?.evidence,
+    quote,
+  );
   assert.throws(
     () =>
       verifyClauses(revision, notes, [
         { ...clause, quote: "Installazione obbligatoria di pannelli solari." },
       ]),
-    /citazione/,
+    /citazione/i,
   );
 });
 
@@ -71,6 +75,7 @@ test("la condizione riguarda il singolo sconto anche se un altro sconto ha codic
     section("Sconto[2]/Condizione[1]", { CONDIZIONE_APPLICAZIONE: "03" }),
   ];
   const clause: ExtractedClause = {
+    purchaseProof: null,
     kind: "discount_condition",
     source: "Sconto[2]/DESCRIZIONE",
     quote,
@@ -80,14 +85,117 @@ test("la condizione riguarda il singolo sconto anche se un altro sconto ha codic
     explanation: "I requisiti corrispondono al codice 03.",
   };
   const notes = offerNotes(revision);
-  assert.equal(verifyClauses(revision, notes, [clause]), undefined);
+  assert.equal(verifyClauses(revision, notes, [clause]).exclusion, undefined);
   assert.throws(
     () => verifyClauses(revision, notes, [{ ...clause, target: "Sconto[1]" }]),
     /altro sconto/,
   );
   revision[3].fields.CONDIZIONE_APPLICAZIONE = "00";
   assert.match(
-    verifyClauses(revision, notes, [clause])?.reason ?? "",
+    verifyClauses(revision, notes, [clause]).exclusion?.reason ?? "",
     /incondizionato/,
   );
+});
+
+test("il requisito di provenienza Illumia non prova l'acquisto di un secondo prodotto", () => {
+  const quote = "Offerta riservata ai clienti provenienti da altro fornitore";
+  const revision = [
+    section("DettaglioOfferta[1]", { NOME_OFFERTA: "Energia Lunga Gas" }),
+    section("CondizioniContrattuali[1]", { DESCRIZIONE: quote }),
+    section("ProdottiServiziAggiuntivi[1]", {
+      NOME: "MANUTENZIONE CALDAIA",
+      DETTAGLIO:
+        "Con il presente Servizio opzionale Illumia ti offre la Manutenzione della Caldaia",
+    }),
+  ];
+  const bad: ExtractedClause = {
+    kind: "purchase_for_supply",
+    quote,
+    object: "Energia Lunga Gas",
+    source: "CondizioniContrattuali[1]/DESCRIZIONE",
+    target: "DettaglioOfferta[1]",
+    comparison: "consistent",
+    explanation:
+      "La nota indica un requisito di provenienza da altro fornitore per aderire all'offerta; il blocco strutturato riporta la stessa limitazione con LIMITANTE=02.",
+    purchaseProof: null,
+  };
+  const notes = offerNotes(revision);
+  for (const purchaseProof of [
+    null,
+    { product: "Energia Lunga Gas", requirement: quote },
+    { product: "altro fornitore", requirement: quote },
+    { product: "Manutenzione della Caldaia", requirement: quote },
+  ]) {
+    assert.throws(
+      () => verifyClauses(revision, notes, [{ ...bad, purchaseProof }]),
+      /prova dell'obbligo/,
+    );
+  }
+  assert.equal(
+    verifyClauses(revision, notes, [{ ...bad, kind: "eligibility" }]).exclusion,
+    undefined,
+  );
+});
+
+test("l’esclusione provata mantiene il passaggio originale e scarta le citazioni non verificabili", () => {
+  const quote = "Per aderire è richiesto l’acquisto  della polizza casa.";
+  const revision = [section("DettaglioOfferta[1]", { DESCRIZIONE: quote })];
+  const extracted = "Per aderire è richiesto l'acquisto della polizza casa.";
+  const proved: ExtractedClause = {
+    kind: "purchase_for_supply",
+    quote: extracted,
+    object: "polizza casa",
+    target: "DettaglioOfferta[1]",
+    source: "DettaglioOfferta[1]/DESCRIZIONE",
+    comparison: "consistent",
+    explanation: "È richiesta una polizza.",
+    purchaseProof: { product: "polizza casa", requirement: extracted },
+  };
+  const invalid = {
+    ...proved,
+    quote: "Un secondo servizio disattivabile in ogni momento.",
+  };
+  const { exclusion, verified } = verifyClauses(
+    revision,
+    offerNotes(revision),
+    [invalid, proved],
+  );
+  assert.equal(verified.length, 1);
+  assert.equal(verified[0].quote, quote);
+  assert.equal(verified[0].purchaseProof?.requirement, quote);
+  assert.equal(exclusion?.evidence, quote);
+});
+
+test("un servizio facoltativo e il semplice acquisto della stessa offerta non provano il vincolo", () => {
+  for (const [quote, product] of [
+    [
+      "Per aderire a Energia Lunga Gas è possibile scegliere un servizio opzionale di manutenzione.",
+      "manutenzione",
+    ],
+    [
+      "Per aderire occorre sottoscrivere Energia Lunga Gas.",
+      "Energia Lunga Gas",
+    ],
+  ]) {
+    const revision = [
+      section("DettaglioOfferta[1]", {
+        NOME_OFFERTA: "Energia Lunga Gas",
+        DESCRIZIONE: quote,
+      }),
+    ];
+    const clause: ExtractedClause = {
+      kind: "purchase_for_supply",
+      object: product,
+      source: "DettaglioOfferta[1]/DESCRIZIONE",
+      target: "DettaglioOfferta[1]",
+      quote,
+      purchaseProof: { product, requirement: quote },
+      comparison: "consistent",
+      explanation: "L'estrattore sostiene che l'adesione comporti un acquisto.",
+    };
+    assert.throws(
+      () => verifyClauses(revision, offerNotes(revision), [clause]),
+      /prova dell'obbligo/,
+    );
+  }
 });

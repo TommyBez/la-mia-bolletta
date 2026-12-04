@@ -46,6 +46,8 @@ Dopo l’acquisizione di ogni catalogo il workflow esamina le revisioni correnti
 
 In `catalogo status`, `pending` indica una revisione in attesa, `admitted` una revisione che ha superato i controlli dell’importatore e `excluded` un’offerta esclusa. Il comando `catalogo exclusions` restituisce anche la citazione e il percorso XML per le esclusioni basate sulle note. Un errore del modello lascia la revisione in attesa dei tentativi automatici. L’import successivo riprende le revisioni ancora pendenti e riutilizza le verifiche già concluse.
 
+Per verificare le note di una singola revisione corrente, il workflow `reviewCatalogNotes` accetta `{"revisionId":123,"dryRun":true}`. In questa modalità restituisce esito e prove e conserva la decisione già registrata.
+
 ### Test
 
 `pnpm test` esegue le prove sul lettore e sulla programmazione in ora italiana. Per includere la prova d’integrazione Drizzle, impostare `CATALOG_TEST_ADMIN_URL` su un server PostgreSQL di test. La suite crea un database dedicato, applica la migrazione ed elimina quel database al termine.

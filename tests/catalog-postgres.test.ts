@@ -5,7 +5,7 @@ import { drizzle } from "drizzle-orm/node-postgres";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { Client } from "pg";
 import {
-  loadPendingRevision,
+  loadCurrentRevision,
   pendingRevisionIds,
   saveAdmission,
 } from "../lib/admission/repository";
@@ -87,7 +87,7 @@ test(
         );
         const [oldB] = await pendingRevisionIds("E", 10, 0);
         assert.ok(
-          (await loadPendingRevision(oldB))?.some(
+          (await loadCurrentRevision(oldB))?.some(
             (section) => section.fields.NOME_OFFERTA === "B",
           ),
         );
@@ -103,7 +103,7 @@ test(
         assert.deepEqual(changes.changed, [identity("B")]);
         assert.equal(changes.previous_day, day1);
         const audit = {
-          version: "notes-v1",
+          version: "notes-v2",
           screen: null,
           extraction: null,
         } as const;
@@ -115,7 +115,7 @@ test(
           audit,
         } as const;
         assert.equal(await saveAdmission(oldB, excluded), false);
-        assert.equal(await loadPendingRevision(oldB), null);
+        assert.equal(await loadCurrentRevision(oldB), null);
         const pending = await connection.query(
           "select code,revision_id from current_offers where state='pending' order by revision_id",
         );
@@ -135,6 +135,8 @@ test(
         ]);
         assert.deepEqual(saved.sort(), [false, true]);
         assert.equal(await saveAdmission(b, excluded), true);
+        assert.equal(await loadCurrentRevision(b), null);
+        assert.ok((await loadCurrentRevision(b, true))?.length);
         assert.equal(
           await saveAdmission(b, { status: "admitted", audit }),
           false,

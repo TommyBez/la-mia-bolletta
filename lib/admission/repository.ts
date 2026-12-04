@@ -27,8 +27,9 @@ export async function pendingRevisionIds(
   return rows.map(({ revision_id }) => revision_id);
 }
 
-export async function loadPendingRevision(
+export async function loadCurrentRevision(
   id: number,
+  includeReviewed = false,
 ): Promise<AdmissionSection[] | null> {
   const rows = await getDb()
     .select({
@@ -47,7 +48,12 @@ export async function loadPendingRevision(
         eq(currentOffers.revisionId, revisions.id),
       ),
     )
-    .where(and(eq(revisions.id, id), eq(currentOffers.state, "pending")))
+    .where(
+      and(
+        eq(revisions.id, id),
+        includeReviewed ? undefined : eq(currentOffers.state, "pending"),
+      ),
+    )
     .orderBy(sections.key);
   return rows.length ? rows : null;
 }

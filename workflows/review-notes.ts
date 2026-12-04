@@ -1,13 +1,15 @@
 import { start } from "workflow/api";
 import { analyzeNotes } from "@/lib/admission/analyze";
 import {
-  loadPendingRevision,
+  loadCurrentRevision,
   pendingRevisionIds,
   saveAdmission,
 } from "@/lib/admission/repository";
 import type { Fuel } from "@/lib/importer/fuel";
 
-type ReviewTarget = { fuel: Fuel; afterId?: number } | { revisionId: number };
+type ReviewTarget =
+  | { fuel: Fuel; afterId?: number }
+  | { revisionId: number; dryRun?: boolean };
 const pageSize = 32;
 const concurrency = 4;
 
@@ -16,17 +18,19 @@ async function listPending(fuel: Fuel, afterId: number) {
   return pendingRevisionIds(fuel, pageSize, afterId);
 }
 
-async function reviewRevision(id: number) {
+async function reviewRevision(id: number, dryRun = false) {
   "use step";
-  const sections = await loadPendingRevision(id);
+  const sections = await loadCurrentRevision(id, dryRun);
   if (!sections) return "skipped";
   const result = await analyzeNotes(sections);
+  if (dryRun) return result;
   return (await saveAdmission(id, result)) ? result.status : "skipped";
 }
 
 export async function reviewCatalogNotes(target: ReviewTarget) {
   "use workflow";
-  if ("revisionId" in target) return reviewRevision(target.revisionId);
+  if ("revisionId" in target)
+    return reviewRevision(target.revisionId, target.dryRun);
   const ids = await listPending(target.fuel, target.afterId ?? 0);
   let deferred = 0;
   for (let i = 0; i < ids.length; i += concurrency) {

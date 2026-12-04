@@ -25,46 +25,168 @@ export function offerNotes(sections: Section[]) {
   return notes;
 }
 
-export const extractionSchema = z.object({
-  clauses: z.array(
-    z.object({
-      kind: z.enum([
-        "purchase_for_supply",
-        "discount_condition",
-        "charge",
-        "eligibility",
-        "optional",
-      ]),
-      source: z
+const clauseSchema = z.object({
+  kind: z.enum([
+    "purchase_for_supply",
+    "discount_condition",
+    "charge",
+    "economic_term",
+    "eligibility",
+    "optional",
+  ]),
+  sourceId: z
+    .number()
+    .int()
+    .describe("ID del campo notes contenente la citazione"),
+  quote: z
+    .string()
+    .describe("Passaggio continuo e letterale copiato dal campo notes"),
+  targetId: z
+    .number()
+    .int()
+    .describe(
+      "ID della sezione XML a cui si applica; per lo sconto il nodo Sconto[n]",
+    ),
+  object: z
+    .string()
+    .describe("Nome del prodotto, sconto, addebito o requisito"),
+  purchaseProof: z
+    .object({
+      product: z
         .string()
         .describe(
-          "Percorso esatto del campo testuale che contiene la citazione",
+          "Nome testuale del distinto bene/servizio, copiato dal passaggio",
         ),
-      quote: z
+      requirement: z
         .string()
         .describe(
-          "Un solo passaggio letterale continuo, sufficiente a documentare la clausola",
+          "Passaggio letterale che include il bene e rende il suo acquisto o possesso condizione per aderire",
         ),
-      target: z
-        .string()
-        .describe(
-          "Chiave esatta della sezione XML a cui si applica, per uno sconto usare Sconto[n]",
-        ),
-      object: z
-        .string()
-        .describe("Nome del prodotto, sconto, addebito o requisito"),
-      comparison: z.enum(["consistent", "conflict", "material_doubt"]),
-      explanation: z
-        .string()
-        .describe(
-          "Spiegazione concisa in italiano del confronto con i campi XML del medesimo oggetto",
-        ),
-    }),
-  ),
+    })
+    .nullable()
+    .describe(
+      "Obbligatorio per purchase_for_supply; null per tutti gli altri tipi",
+    ),
+  comparison: z.enum(["consistent", "conflict", "material_doubt"]),
+  explanation: z
+    .string()
+    .describe(
+      "Spiegazione concisa in italiano del confronto con i campi XML del medesimo oggetto",
+    ),
 });
-export type ExtractedClause = z.infer<
-  typeof extractionSchema
->["clauses"][number];
+export const extractionSchema = z.object({ clauses: z.array(clauseSchema) });
+export type ExtractedClause = Omit<
+  z.infer<typeof clauseSchema>,
+  "sourceId" | "targetId"
+> & { source: string; target: string };
+
+// Consente differenze tipografiche, restituendo sempre il testo originale del venditore.
+function sourceSpan(text: string, quote: string) {
+  if (!quote.trim()) return null;
+  if (text.includes(quote)) return quote;
+  const pieces = quote.trim().split(/(\s+|['’‘]|[-‐‑–—])/u);
+  const pattern = pieces
+    .map((piece) => {
+      if (/^\s+$/u.test(piece)) return "\\s+";
+      if (/^['’‘]$/u.test(piece)) return "['’‘]";
+      if (/^[-‐‑–—]$/u.test(piece)) return "[-‐‑–—]";
+      return piece.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    })
+    .join("");
+  return text.match(new RegExp(pattern, "u"))?.[0] ?? null;
+}
+
+function purchaseEvidence(
+  sections: Section[],
+  quote: string,
+  proof: ExtractedClause["purchaseProof"],
+) {
+  const obligation = proof && sourceSpan(quote, proof.requirement);
+  const product = obligation && sourceSpan(obligation, proof.product);
+  const offerName = sections.find((s) => s.path === "DettaglioOfferta")?.fields
+    .NOME_OFFERTA;
+  if (
+    !product ||
+    !obligation ||
+    (typeof offerName === "string" &&
+      product.trim().toLowerCase() === offerName.trim().toLowerCase())
+  )
+    return null;
+  // Le due prove devono nominare anche l'atto di acquisto/possesso e il legame con l'adesione.
+  const transaction =
+    /\b(?:acquist|acquis|sottoscri|sottoscriz|abbon|attiv|aderi|adesion|possess|possied|titol[ao]r|deten|detien|abbina|congiunt|dotat|install|nolegg|nolegi|stipul)\p{L}*/iu;
+  const required =
+    /\b(?:riservat|esclusiv|obblig|necessar|richie|richiesto|contestual|congiunt|abbin|unitamente|subordinat|condizion|requisit|debb|deve|devono|solo|soltanto|già|previa|previo)\p{L}*|\bper (?:chi|coloro|i clienti che|aderire)\b/iu;
+  const optional =
+    /\b(?:opzional|facoltativ)\p{L}*|\bsu (?:esplicita )?richiesta\b|\bnon (?:è |e['’] )?(?:obbligatori|necessari)\p{L}*/iu;
+  if (
+    !transaction.test(obligation) ||
+    !required.test(obligation) ||
+    optional.test(obligation)
+  )
+    return null;
+  return { product, requirement: obligation };
+}
+
+function verifyClause(
+  sections: Section[],
+  notes: Record<string, string>,
+  sectionKeys: Set<string>,
+  clause: ExtractedClause,
+) {
+  const source = Object.hasOwn(notes, clause.source) && notes[clause.source];
+  const quote = source && sourceSpan(source, clause.quote);
+  if (!quote)
+    throw new Error(`Citazione assente dal campo indicato (${clause.source}).`);
+  if (
+    !clause.object.trim() ||
+    !clause.explanation.trim() ||
+    !sectionKeys.has(clause.target)
+  )
+    throw new Error(
+      `Oggetto o nodo destinatario della clausola non verificabile (${clause.target}).`,
+    );
+
+  const discount = clause.source.match(/^(Sconto\[\d+\])\//)?.[1];
+  if (
+    clause.kind === "discount_condition" &&
+    discount &&
+    clause.target !== discount
+  )
+    throw new Error(
+      "La citazione della condizione appartiene a un altro sconto.",
+    );
+
+  let reason: string | undefined;
+  let purchaseProof: ExtractedClause["purchaseProof"] = null;
+  if (clause.kind === "purchase_for_supply") {
+    purchaseProof = purchaseEvidence(sections, quote, clause.purchaseProof);
+    if (!purchaseProof)
+      throw new Error(
+        `Manca la prova dell'obbligo di acquistare un secondo prodotto (${clause.source}).`,
+      );
+    reason = `L'adesione alla fornitura richiede un altro prodotto o servizio: ${purchaseProof.product}.`;
+  } else if (
+    clause.kind === "discount_condition" &&
+    sections.some(
+      (section) =>
+        section.path === "Sconto/Condizione" &&
+        section.parentKey === clause.target &&
+        section.fields.CONDIZIONE_APPLICAZIONE === "00",
+    )
+  )
+    reason = `Lo sconto "${clause.object}" risulta incondizionato nel campo XML ma la nota pone un requisito.`;
+  else if (clause.comparison !== "consistent") reason = clause.explanation;
+  return {
+    clause: {
+      ...clause,
+      object: purchaseProof?.product ?? clause.object,
+      quote,
+      purchaseProof,
+    },
+    reason,
+  };
+}
 
 export function verifyClauses(
   sections: Section[],
@@ -72,47 +194,24 @@ export function verifyClauses(
   clauses: ExtractedClause[],
 ) {
   let exclusion: { reason: string; evidence: string; path: string } | undefined;
+  let firstError: unknown;
   const sectionKeys = new Set(sections.map((s) => s.key));
-  for (const clause of clauses) {
-    if (
-      !clause.quote.trim() ||
-      !clause.object.trim() ||
-      !clause.explanation.trim() ||
-      !Object.hasOwn(notes, clause.source) ||
-      !notes[clause.source].includes(clause.quote) ||
-      !sectionKeys.has(clause.target)
-    )
-      throw new Error(
-        "Clausola priva di una citazione o di un riferimento XML verificabile.",
+  const verified: ExtractedClause[] = [];
+  for (const candidate of clauses) {
+    try {
+      const { clause, reason } = verifyClause(
+        sections,
+        notes,
+        sectionKeys,
+        candidate,
       );
-
-    const discount = clause.source.match(/^(Sconto\[\d+\])\//)?.[1];
-    if (
-      clause.kind === "discount_condition" &&
-      discount &&
-      clause.target !== discount
-    )
-      throw new Error(
-        "La citazione della condizione appartiene a un altro sconto.",
-      );
-
-    let reason: string | undefined;
-    if (clause.kind === "purchase_for_supply")
-      reason = `L'adesione alla fornitura richiede un altro prodotto o servizio: ${clause.object}.`;
-    else if (
-      clause.kind === "discount_condition" &&
-      sections.some(
-        (section) =>
-          section.path === "Sconto/Condizione" &&
-          section.parentKey === clause.target &&
-          section.fields.CONDIZIONE_APPLICAZIONE === "00",
-      )
-    )
-      reason = `Lo sconto "${clause.object}" risulta incondizionato nel campo XML ma la nota pone un requisito.`;
-    else if (clause.comparison !== "consistent") reason = clause.explanation;
-
-    if (reason && !exclusion)
-      exclusion = { reason, evidence: clause.quote, path: clause.source };
+      verified.push(clause);
+      if (reason && !exclusion)
+        exclusion = { reason, evidence: clause.quote, path: clause.source };
+    } catch (error) {
+      firstError ??= error;
+    }
   }
-  return exclusion;
+  if (firstError && !exclusion) throw firstError;
+  return { exclusion, verified };
 }
