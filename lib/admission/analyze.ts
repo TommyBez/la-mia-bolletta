@@ -17,7 +17,8 @@ import { conflictingEconomicDuration } from "./economic-duration";
 export type { AdmissionSection };
 
 const jev = "typesafe-ai/jev-1.14.0";
-const extractor = "openai/gpt-5.4-mini";
+const extractor = "openai/gpt-6-luna";
+const auditVersion = "notes-v4";
 type ScreeningModel = typeof jev | "liquid/d1.3-ultra";
 const questions = {
   discount: {
@@ -102,7 +103,7 @@ Riserva purchase_for_supply ai casi in cui il testo rende obbligatorio per aderi
 Usa conflict se i campi rendono il prezzo più vantaggioso o l'offerta più accessibile della nota, e material_doubt se resta un dubbio concreto che cambierebbe costo/adesione. Usa consistent per condizioni spiegate e correttamente attribuibili, anche quando il dettaglio di un prodotto è in testo libero. Distingui prezzo autonomo e sconto condizionato. Restituisci una lista vuota se non c'è alcuna clausola pertinente.`;
 
 type Audit = {
-  version: "notes-v3";
+  version: typeof auditVersion;
   screen: Awaited<ReturnType<typeof screen>>;
   extraction: { model: string; clauses: ExtractedClause[] } | null;
 };
@@ -119,12 +120,12 @@ export async function analyzeNotes(
     return {
       status: "excluded",
       ...duration,
-      audit: { version: "notes-v3", screen: null, extraction: null },
+      audit: { version: auditVersion, screen: null, extraction: null },
     };
   const notes = offerNotes(sections);
   const screening = await screen(notes, jev);
   const audit: Audit = {
-    version: "notes-v3",
+    version: auditVersion,
     screen: screening,
     extraction: null,
   };

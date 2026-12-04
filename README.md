@@ -42,7 +42,7 @@ Ogni edizione conserva i file compressi con URL e SHA-256, i parametri e le pres
 
 ### Controllo delle note
 
-Dopo l’acquisizione di ogni catalogo il workflow esamina le revisioni correnti ancora in attesa. Jev analizza le note tramite il Vercel AI SDK e AI Gateway. I passaggi segnalati vengono confrontati con i campi XML tramite GPT-5.4 mini. Su Vercel le chiamate si autenticano con l’OIDC del progetto.
+Dopo l’acquisizione di ogni catalogo il workflow esamina le revisioni correnti ancora in attesa. Jev analizza le note tramite il Vercel AI SDK e AI Gateway. I passaggi segnalati vengono confrontati con i campi XML tramite `openai/gpt-6-luna`. Su Vercel le chiamate si autenticano con l’OIDC del progetto.
 
 In `catalogo status`, `pending` indica una revisione in attesa, `admitted` una revisione che ha superato i controlli dell’importatore e `excluded` un’offerta esclusa. Il comando `catalogo exclusions` restituisce anche la citazione e il percorso XML per le esclusioni basate sulle note. Un errore del modello lascia la revisione in attesa dei tentativi automatici. L’import successivo riprende le revisioni ancora pendenti e riutilizza le verifiche già concluse.
 
