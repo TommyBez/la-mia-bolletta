@@ -8,7 +8,7 @@
     "db:migrate": "node --env-file-if-exists=.env.local node_modules/drizzle-kit/bin.cjs migrate",
     "test": "node --import tsx --test 'tests/*.test.ts' 'lib/importer/*.test.ts'",
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/migrate-ci.mjs && next build",
     "start": "next start",
     "lint": "biome check",
     "format": "biome format --write"

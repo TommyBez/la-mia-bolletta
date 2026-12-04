@@ -15,7 +15,9 @@ Usare Node 24 e pnpm. Impostare le variabili nell’ambiente Vercel di destinazi
 | `CRON_SECRET` | Segreto del progetto che Vercel invia nella richiesta cron. |
 | `RESEND_API_KEY`, `IMPORT_ALERT_FROM`, `IMPORT_ALERT_TO` | Invio dell’email dopo il secondo tentativo fallito, con mittente verificato su Resend e destinatario operativo. |
 
-Applicare la migrazione sul branch Neon scelto prima di attivare il cron con il deploy di produzione. Le variabili della connessione e dell’email sono server-side. [Schema Drizzle](lib/db/schema.ts) · [Configurazione Cron su Vercel](https://vercel.com/docs/cron-jobs)
+In CI, `pnpm build` applica le migrazioni Drizzle al database dell’ambiente prima di compilare Next.js. Vale anche per Preview, Production e gli ambienti personalizzati di Vercel. Due build sullo stesso database attendono il proprio turno per le migrazioni. Se una migrazione fallisce, la build si ferma. [Schema Drizzle](lib/db/schema.ts)
+
+In locale le migrazioni si eseguono esplicitamente.
 
 ```sh
 pnpm install --frozen-lockfile
