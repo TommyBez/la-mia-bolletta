@@ -1,5 +1,12 @@
 {
   "skills": {
+    "ui-sdk": {
+      "commit": "297061b8a9c64d8fb01641999196f936fcbf3da8",
+      "computedHash": "1528778f4a86bf0550a44ccb18d69b2ecbbaef0f6ca528e5a23bbd77f2a7c87e",
+      "skillPath": "packages/core/skills/ui-sdk/SKILL.md",
+      "source": "vercel-labs/ui",
+      "sourceType": "github"
+    },
     "untangle-codebase": {
       "commit": "d5b68dace378219890d821adb3685538e2c69b04",
       "computedHash": "73791c30d4da2e001bc095732771966338b764e2e7b57bb30a81439cff85aef4",
