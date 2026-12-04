@@ -5,13 +5,14 @@ import { drizzle } from "drizzle-orm/node-postgres";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { Client } from "pg";
 import { closeDb } from "../lib/db/client";
+import { importCatalog } from "../lib/importer/catalog";
 import {
   catalogDiff,
   catalogExclusions,
   catalogStatus,
-  claimSlot,
-  importCatalog,
-} from "../lib/importer/catalog";
+} from "../lib/importer/catalog-queries";
+import { claimSlot } from "../lib/importer/import-slots";
+import { runCatalogImport } from "../lib/importer/run-import";
 
 const adminUrl = process.env.CATALOG_TEST_ADMIN_URL;
 type TestOffer = { code: string; price?: string; conflicting?: boolean };
@@ -48,8 +49,7 @@ test(
   { skip: !adminUrl },
   async () => {
     if (!adminUrl) throw new Error("CATALOG_TEST_ADMIN_URL assente");
-    // Ogni esecuzione crea un database dedicato, anche quando si usa lo stesso
-    // server per eseguire più suite in parallelo.
+    const previousUrl = process.env.DATABASE_URL;
     const name = `catalogo_test_${randomUUID().replaceAll("-", "")}`;
     const admin = new Client({ connectionString: adminUrl });
     await admin.connect();
@@ -85,11 +85,12 @@ test(
           "E",
           files([{ code: "B", price: "0.18" }, { code: "C" }]),
         );
-        assert.deepEqual((await catalogDiff(day2, "E")).counts, {
-          added: 1,
-          removed: 1,
-          changed: 1,
-        });
+        const changes = await catalogDiff(day2, "E");
+        const identity = (code: string) => ({ vat: "01234567890", code });
+        assert.deepEqual(changes.added, [identity("C")]);
+        assert.deepEqual(changes.removed, [identity("A")]);
+        assert.deepEqual(changes.changed, [identity("B")]);
+        assert.equal(changes.previous_day, day1);
         const latest = files([{ code: "A" }, { code: "C" }]);
         await assert.rejects(
           importCatalog(day3, "E", {
@@ -109,9 +110,18 @@ test(
           (await catalogExclusions("E")).map((r) => r.code),
           ["A"],
         );
-        assert.equal(await claimSlot(day3, "E", "retry"), false);
-        assert.equal(await claimSlot(day3, "G", "retry"), true);
-        assert.equal(await claimSlot(day3, "G", "retry"), false);
+        assert.equal(await claimSlot(day3, "E", "retry"), "complete");
+        assert.deepEqual(
+          (
+            await Promise.all([
+              claimSlot(day3, "G", "retry"),
+              claimSlot(day3, "G", "retry"),
+            ])
+          ).sort(),
+          ["claimed", "incomplete"],
+        );
+        assert.equal(await claimSlot(day3, "E", "primary"), "claimed");
+        assert.equal(await claimSlot(day3, "E", "primary"), "complete");
         const corrected = files([
           { code: "A" },
           { code: "D" },
@@ -123,6 +133,19 @@ test(
           ["A", "D"],
         );
         assert.equal((await catalogStatus())[0].offers, 2);
+        const failed = await runCatalogImport(
+          "2026-12-04",
+          "E",
+          `/missing/${name}`,
+        );
+        assert.equal(failed.outcome, "failed");
+        assert.equal((await catalogStatus())[0].day, day3);
+        const failures = await connection.query(
+          "select detail from import_attempt where day=$1 and outcome='failed'",
+          ["2026-12-04"],
+        );
+        assert.equal(failures.rowCount, 1);
+        assert.equal(failures.rows[0].detail, failed.error);
         const joined =
           await connection.query(`select child.fields->>'PREZZO' price from section child
         join section parent on parent.revision_id=child.revision_id and parent.key=child.parent_key
@@ -133,6 +156,8 @@ test(
         await connection.end();
       }
     } finally {
+      if (previousUrl === undefined) delete process.env.DATABASE_URL;
+      else process.env.DATABASE_URL = previousUrl;
       try {
         if (created) await admin.query(`drop database "${name}"`);
       } finally {

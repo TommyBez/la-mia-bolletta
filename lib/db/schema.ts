@@ -16,8 +16,11 @@ import {
   unique,
 } from "drizzle-orm/pg-core";
 
-export const fuelType = pgEnum("catalog_fuel", ["E", "G"]);
-export const slotType = pgEnum("catalog_slot", ["primary", "retry"]);
+import { fuels } from "../importer/fuel";
+import { catalogSlots } from "../importer/slot";
+
+export const fuelType = pgEnum("catalog_fuel", fuels);
+export const slotType = pgEnum("catalog_slot", catalogSlots);
 const bytea = customType<{ data: Buffer; driverData: Buffer }>({
   dataType: () => "bytea",
 });

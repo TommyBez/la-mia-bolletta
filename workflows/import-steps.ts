@@ -1,17 +1,12 @@
-import { z } from "zod";
-import {
-  catalogStatus,
-  claimSlot,
-  hasEdition,
-  importCatalog,
-  recordFailure,
-} from "@/lib/importer/catalog";
+import { catalogDates } from "@/lib/importer/catalog-queries";
 import { importErrorDetail } from "@/lib/importer/error";
-import type { Fuel } from "@/lib/importer/parse";
-import { loadSources } from "@/lib/importer/sources";
+import type { Fuel } from "@/lib/importer/fuel";
+import { claimSlot } from "@/lib/importer/import-slots";
+import { runCatalogImport } from "@/lib/importer/run-import";
+import type { Slot } from "@/lib/importer/slot";
+import { type CatalogFailure, sendIncompleteAlert } from "./catalog-alert";
 
-export type Slot = "primary" | "retry";
-export type CheckResult = { fuel: Fuel; error: string | null };
+export type CheckResult = { fuel: Fuel; error: null } | CatalogFailure;
 
 export async function checkCatalog(
   day: string,
@@ -20,74 +15,34 @@ export async function checkCatalog(
 ): Promise<CheckResult> {
   "use step";
   try {
-    if (!(await claimSlot(day, fuel, slot))) {
-      const complete = await hasEdition(day, fuel);
-      return {
-        fuel,
-        error: complete ? null : "Tentativo già avviato, edizione incompleta",
-      };
+    const claim = await claimSlot(day, fuel, slot);
+    if (claim === "incomplete") {
+      return { fuel, error: "Tentativo già avviato, edizione incompleta" };
     }
-  } catch (error) {
-    throw new Error(importErrorDetail(error));
-  }
-  try {
-    const sources = await loadSources(day, fuel);
-    await importCatalog(day, fuel, sources);
+    if (claim === "claimed") {
+      const result = await runCatalogImport(day, fuel);
+      if (result.outcome === "failed") return { fuel, error: result.error };
+    }
     return { fuel, error: null };
   } catch (error) {
-    const detail = importErrorDetail(error);
-    try {
-      await recordFailure(day, fuel, detail);
-    } catch (logError) {
-      throw new Error(importErrorDetail(logError));
-    }
-    return { fuel, error: detail };
-  }
-}
-
-export async function lastCatalogDates(): Promise<
-  Partial<Record<Fuel, string>>
-> {
-  "use step";
-  try {
-    const rows = await catalogStatus();
-    return Object.fromEntries(rows.map((row) => [row.fuel, row.day]));
-  } catch (error) {
     throw new Error(importErrorDetail(error));
   }
 }
 
-const mailConfig = z.object({
-  RESEND_API_KEY: z.string().min(1),
-  IMPORT_ALERT_FROM: z.string().min(1),
-  IMPORT_ALERT_TO: z.email(),
-});
+export async function lastCatalogDates() {
+  "use step";
+  try {
+    return await catalogDates();
+  } catch (error) {
+    throw new Error(importErrorDetail(error));
+  }
+}
 
 export async function notifyIncomplete(
   day: string,
-  failures: CheckResult[],
+  failures: CatalogFailure[],
   dates: Partial<Record<Fuel, string>>,
 ) {
   "use step";
-  const config = mailConfig.parse(process.env);
-  const lines = failures.map(({ fuel, error }) => {
-    const name = fuel === "E" ? "Luce" : "Gas";
-    return `${name} — ${error}. Ultima edizione disponibile: ${dates[fuel] ?? "dato non disponibile"}.`;
-  });
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${config.RESEND_API_KEY}`,
-      "Content-Type": "application/json",
-      "Idempotency-Key": `catalogo-incompleto/${day}`,
-    },
-    body: JSON.stringify({
-      from: config.IMPORT_ALERT_FROM,
-      to: [config.IMPORT_ALERT_TO],
-      subject: `Catalogo incompleto per il ${day}`,
-      text: lines.join("\n\n"),
-    }),
-  });
-  if (!response.ok)
-    throw new Error(`Invio email al gestore fallito (HTTP ${response.status})`);
+  await sendIncompleteAlert(day, failures, dates);
 }

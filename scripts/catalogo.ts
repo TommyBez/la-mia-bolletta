@@ -5,24 +5,23 @@ import {
   catalogDiff,
   catalogExclusions,
   catalogStatus,
-  importCatalog,
-  recordFailure,
-} from "../lib/importer/catalog";
+} from "../lib/importer/catalog-queries";
 import { importErrorDetail } from "../lib/importer/error";
-import { loadSources } from "../lib/importer/sources";
+import { fuels } from "../lib/importer/fuel";
+import { fuelSchema } from "../lib/importer/fuel-schema";
+import { runCatalogImport } from "../lib/importer/run-import";
 
 const day = z.iso.date();
-const fuel = z.enum(["E", "G"]);
 const command = z.discriminatedUnion("action", [
   z.strictObject({
     action: z.literal("import"),
     date: day,
-    fuel: fuel.optional(),
+    fuel: fuelSchema.optional(),
     "source-dir": z.string().min(1).optional(),
   }),
   z.strictObject({ action: z.literal("status") }),
-  z.strictObject({ action: z.literal("diff"), date: day, fuel }),
-  z.strictObject({ action: z.literal("exclusions"), fuel }),
+  z.strictObject({ action: z.literal("diff"), date: day, fuel: fuelSchema }),
+  z.strictObject({ action: z.literal("exclusions"), fuel: fuelSchema }),
 ]);
 
 async function main() {
@@ -40,21 +39,14 @@ async function main() {
   if (input.action === "exclusions") return catalogExclusions(input.fuel);
   if (input.action === "diff") return catalogDiff(input.date, input.fuel);
   const results = [];
-  for (const market of input.fuel ? [input.fuel] : fuel.options) {
-    try {
-      const files = await loadSources(input.date, market, input["source-dir"]);
-      results.push(await importCatalog(input.date, market, files));
-    } catch (error) {
-      const detail = importErrorDetail(error);
-      await recordFailure(input.date, market, detail);
-      results.push({
-        fuel: market,
-        day: input.date,
-        outcome: "failed",
-        error: detail,
-      });
-      process.exitCode = 1;
-    }
+  for (const fuel of input.fuel ? [input.fuel] : fuels) {
+    const result = await runCatalogImport(
+      input.date,
+      fuel,
+      input["source-dir"],
+    );
+    results.push(result);
+    if (result.outcome === "failed") process.exitCode = 1;
   }
   return results;
 }

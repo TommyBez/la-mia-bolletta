@@ -1,17 +1,17 @@
 import { sleep } from "workflow";
-import type { Fuel } from "@/lib/importer/parse";
+import { type Fuel, fuels } from "@/lib/importer/fuel";
 import type { CatalogSchedule } from "@/lib/importer/schedule";
+import type { Slot } from "@/lib/importer/slot";
 import {
   type CheckResult,
   checkCatalog,
   lastCatalogDates,
   notifyIncomplete,
-  type Slot,
 } from "./import-steps";
 
-async function checkFuels(day: string, fuels: Fuel[], slot: Slot) {
-  return Promise.all(
-    fuels.map(async (fuel): Promise<CheckResult> => {
+async function failedChecks(day: string, pending: readonly Fuel[], slot: Slot) {
+  const results = await Promise.all(
+    pending.map(async (fuel): Promise<CheckResult> => {
       try {
         return await checkCatalog(day, fuel, slot);
       } catch {
@@ -25,23 +25,21 @@ async function checkFuels(day: string, fuels: Fuel[], slot: Slot) {
       }
     }),
   );
+  return results.filter((result) => result.error !== null);
 }
 
 export async function importDailyCatalog(schedule: CatalogSchedule) {
   "use workflow";
   const { day, primaryAt, retryAt } = schedule;
-  let pending: Fuel[] = ["E", "G"];
+  let pending: readonly Fuel[] = fuels;
   if (Date.now() < primaryAt) await sleep(new Date(primaryAt));
   if (Date.now() < retryAt) {
-    const results = await checkFuels(day, pending, "primary");
-    pending = results
-      .filter((result) => result.error !== null)
-      .map((result) => result.fuel);
+    const failures = await failedChecks(day, pending, "primary");
+    if (!failures.length) return { day };
+    pending = failures.map((result) => result.fuel);
   }
-  if (!pending.length) return { day };
   if (Date.now() < retryAt) await sleep(new Date(retryAt));
-  const results = await checkFuels(day, pending, "retry");
-  const failures = results.filter((result) => result.error !== null);
+  const failures = await failedChecks(day, pending, "retry");
   if (failures.length) {
     const dates = await lastCatalogDates().catch(() => ({}));
     await notifyIncomplete(day, failures, dates);

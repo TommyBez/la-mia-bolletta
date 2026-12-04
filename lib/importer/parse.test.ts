@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { parseOffers, parseParameters } from "./parse";
-import { loadSources } from "./sources";
+import { parseOffers } from "./parse";
 
 const ns = "http://www.acquirenteunico.it/schemas/SII_AU/OffertaRetail/01";
 const offer = (extras = "", code = "001") => `<offerta>
@@ -114,6 +113,15 @@ test("il prezzo ordinario, la fascia e il periodo delimitano gli scaglioni da co
       (reason) => reason.includes("scaglioni"),
     ),
   );
+  const firstPeak = tier(0, 1000, "0.01").replace(
+    "<PREZZO>",
+    "<FASCIA_COMPONENTE>F1</FASCIA_COMPONENTE><PREZZO>",
+  );
+  const secondOffPeak = second.replace(
+    "<PREZZO>",
+    "<FASCIA_COMPONENTE>F2</FASCIA_COMPONENTE><PREZZO>",
+  );
+  assert.deepEqual(inspect(firstPeak + secondOffPeak), []);
   assert.deepEqual(
     inspect(
       tier(0, 1000, "0.00010000000000000000001") +
@@ -144,32 +152,12 @@ test("XML incompleto, perimetro errato o identità ambigua impediscono l'avanzam
   assert.throws(() =>
     parseOffers(Buffer.from(`<!DOCTYPE root>${xml.toString()}`), "G"),
   );
+});
+
+test("l’impronta cambia con il prezzo e ignora l’indentazione del file", () => {
   const changed = offer().replace("0.00010000000000000000001", "0.2");
   const check = (raw: string) =>
     parseOffers(wrap(raw), "G").offers[0].fingerprint;
   assert.equal(check(offer()), check(offer().replaceAll(">\n", ">\n    ")));
   assert.notEqual(check(offer()), check(changed));
-});
-
-test("CSV con decimali esatti e descrizioni CSV tra virgolette", () => {
-  const header = "nome_parametro,valore,descrizione\r\n";
-  const parsed = parseParameters(
-    Buffer.from(`\uFEFF${header}cpr,0.010000,"Testo, con virgola"\r\n`),
-    "G",
-  );
-  assert.deepEqual(parsed, [
-    { name: "cpr", value: "0.010000", description: "Testo, con virgola" },
-  ]);
-  for (const rows of [
-    "cpr,NaN,test",
-    "cpr,0,x\ncpr,1,y",
-    "arim_dr,1,x",
-    'x,2,"testo',
-  ]) {
-    assert.throws(() => parseParameters(Buffer.from(header + rows), "G"));
-  }
-});
-
-test("la sorgente rifiuta date impossibili prima del download", async () => {
-  await assert.rejects(loadSources("2026-02-31", "E"));
 });

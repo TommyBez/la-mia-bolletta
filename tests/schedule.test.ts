@@ -1,19 +1,28 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { scheduleForTick } from "../lib/importer/schedule";
+import vercel from "../vercel.json";
 
-test("the 22 UTC tick and a late delivery after midnight target the same edition", () => {
+test("the configured daily tick opens the next edition and a late delivery keeps it", () => {
+  const cron = vercel.crons.find(
+    (job) => job.path === "/api/cron/import-catalog",
+  );
+  assert.ok(cron);
+  const [minute, hour, ...frequency] = cron.schedule.split(" ");
+  assert.deepEqual(frequency, ["*", "*", "*"]);
+  const tick = Date.UTC(2026, 11, 2, Number(hour), Number(minute));
+  assert.equal(scheduleForTick(new Date(tick - 1)).day, "2026-12-02");
   const expected = {
     day: "2026-12-03",
     primaryAt: Date.parse("2026-12-03T00:30:00Z"),
     retryAt: Date.parse("2026-12-03T07:00:00Z"),
   };
-  for (const tick of [
-    "2026-12-02T22:00:00Z",
-    "2026-12-02T22:59:59Z",
-    "2026-12-03T02:25:00Z",
+  for (const delivery of [
+    tick,
+    tick + 59 * 60_000,
+    Date.parse("2026-12-03T02:25:00Z"),
   ]) {
-    assert.deepEqual(scheduleForTick(new Date(tick)), expected);
+    assert.deepEqual(scheduleForTick(new Date(delivery)), expected);
   }
 });
 

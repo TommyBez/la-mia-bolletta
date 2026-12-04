@@ -1,15 +1,20 @@
 import { open } from "node:fs/promises";
 import { join } from "node:path";
 import { z } from "zod";
-import { type Fuel, fuelSchema } from "./parse";
+import type { Fuel } from "./fuel";
+import { fuelSchema } from "./fuel-schema";
 
 const baseUrl =
   "https://www.ilportaleofferte.it/portaleOfferte/resources/opendata/csv";
-export type Source = { url: string; data: Buffer };
+type Source = { url: string; data: Buffer };
 
-async function readSource(url: string, sourceDir?: string): Promise<Source> {
-  // Both sources and their normalized records share a serverless step's memory.
-  const maxBytes = url.endsWith(".xml") ? 128 * 1024 * 1024 : 2 * 1024 * 1024;
+export type CatalogSources = { xml: Source; csv: Source };
+
+async function readSource(
+  url: string,
+  maxBytes: number,
+  sourceDir?: string,
+): Promise<Source> {
   const checkSize = (length: number) => {
     if (length > maxBytes)
       throw new Error(
@@ -51,18 +56,25 @@ async function readSource(url: string, sourceDir?: string): Promise<Source> {
   }
 }
 
-export async function loadSources(day: string, fuel: Fuel, sourceDir?: string) {
+export async function loadSources(
+  day: string,
+  fuel: Fuel,
+  sourceDir?: string,
+): Promise<CatalogSources> {
   z.iso.date().parse(day);
   fuelSchema.parse(fuel);
   const folder = day.slice(0, 7).replace("-", "_");
   const stamp = day.replaceAll("-", "");
+  // Both sources and their normalized records share a serverless step's memory.
   const [xml, csv] = await Promise.all([
     readSource(
       `${baseUrl}/offerteML/${folder}/PO_Offerte_${fuel}_MLIBERO_${stamp}.xml`,
+      128 * 1024 * 1024,
       sourceDir,
     ),
     readSource(
       `${baseUrl}/parametri/${folder}/PO_Parametri_${fuel}_${stamp}.csv`,
+      2 * 1024 * 1024,
       sourceDir,
     ),
   ]);
