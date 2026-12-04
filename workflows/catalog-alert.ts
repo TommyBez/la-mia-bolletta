@@ -14,6 +14,8 @@ export async function sendIncompleteAlert(
   failures: CatalogFailure[],
   dates: Partial<Record<Fuel, string>>,
 ) {
+  if (process.env.VERCEL_TARGET_ENV !== "production") return;
+
   const config = mailConfig.parse(process.env);
   const lines = failures.map(({ fuel, error }) => {
     const name = fuel === "E" ? "Luce" : "Gas";

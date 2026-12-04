@@ -44,7 +44,7 @@ export async function importDailyCatalog(schedule: CatalogSchedule) {
     const dates = await lastCatalogDates().catch(() => ({}));
     await notifyIncomplete(day, failures, dates);
     throw new Error(
-      `Edizione incompleta del ${day} per ${failures.map((r) => r.fuel).join(", ")}`,
+      `Edizione incompleta del ${day}: ${failures.map((r) => `${r.fuel}: ${r.error}`).join("; ")}`,
     );
   }
   return { day };

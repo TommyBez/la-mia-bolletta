@@ -2,7 +2,7 @@
 
 ## Importare i cataloghi luce e gas
 
-L’importatore TypeScript fa parte dell’app Next.js. Un Vercel Cron invoca `GET /api/cron/import-catalog` alle 22:00 UTC. La route verifica il bearer token e avvia un Vercel Workflow identificato dalla data dell’edizione. Il workflow attende le **01:30 in Europe/Rome** e controlla i due cataloghi separatamente. Alle **08:00** riprova le sole forniture incomplete. Se manca ancora un’edizione, invia al gestore un’unica email con la causa e la data disponibile. [Configurazione del cron](vercel.json) · [Workflow](workflows/import-catalog.ts)
+L’importatore TypeScript fa parte dell’app Next.js. Un Vercel Cron invoca `GET /api/cron/import-catalog` alle 22:00 UTC. La route verifica il bearer token e avvia un Vercel Workflow identificato dalla data dell’edizione. Il workflow attende le **01:30 in Europe/Rome** e controlla i due cataloghi separatamente. Alle **08:00** riprova le sole forniture incomplete. Se manca ancora un’edizione, il workflow fallisce. In Production invia al gestore un’unica email con la causa e la data disponibile. [Configurazione del cron](vercel.json) · [Workflow](workflows/import-catalog.ts)
 
 ### Configurazione
 
@@ -13,7 +13,7 @@ Usare Node 24 e pnpm. Impostare le variabili nell’ambiente Vercel di destinazi
 | `DATABASE_URL` | Connessione PostgreSQL con pooling al branch Neon dell’ambiente. |
 | `DATABASE_URL_UNPOOLED` | Connessione diretta allo stesso branch per le migrazioni Drizzle. |
 | `CRON_SECRET` | Segreto del progetto che Vercel invia nella richiesta cron. |
-| `RESEND_API_KEY`, `IMPORT_ALERT_FROM`, `IMPORT_ALERT_TO` | Invio dell’email dopo il secondo tentativo fallito, con mittente verificato su Resend e destinatario operativo. |
+| `RESEND_API_KEY`, `IMPORT_ALERT_FROM`, `IMPORT_ALERT_TO` | Richieste solo in Production per inviare gli avvisi tramite Resend. |
 
 In CI, `pnpm build` applica le migrazioni Drizzle al database dell’ambiente prima di compilare Next.js. Vale anche per Preview, Production e gli ambienti personalizzati di Vercel. Due build sullo stesso database attendono il proprio turno per le migrazioni. Se una migrazione fallisce, la build si ferma. [Schema Drizzle](lib/db/schema.ts)
 
