@@ -6,15 +6,15 @@ import { fuelSchema } from "./fuel-schema";
 
 const baseUrl =
   "https://www.ilportaleofferte.it/portaleOfferte/resources/opendata/csv";
-type Source = { url: string; data: Buffer };
+export type CatalogSource = { url: string; data: Buffer };
 
-export type CatalogSources = { xml: Source; csv: Source };
+export type CatalogSources = { xml: CatalogSource; csv: CatalogSource };
 
 async function readSource(
   url: string,
   maxBytes: number,
   sourceDir?: string,
-): Promise<Source> {
+): Promise<CatalogSource> {
   const checkSize = (length: number) => {
     if (length > maxBytes)
       throw new Error(

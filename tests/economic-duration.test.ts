@@ -1,11 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import {
-  type AdmissionSection,
-  type ExtractedClause,
-  offerNotes,
-  verifyClauses,
-} from "../lib/admission/clauses";
+import type { ExtractedClause } from "../lib/admission/clause-schema";
+import { offerEvidence, verifyClauses } from "../lib/admission/clauses";
+import type { Section } from "../lib/importer/sections";
 
 const source = "CondizioniContrattuali[2]/DESCRIZIONE";
 const target = "DettaglioOfferta[1]";
@@ -28,7 +25,7 @@ function durationClause(text: string, months: number): ExtractedClause {
 }
 
 function check(duration: string, text: string, clause: ExtractedClause) {
-  const sections: AdmissionSection[] = [
+  const sections: Section[] = [
     {
       key: target,
       path: "DettaglioOfferta",
@@ -44,7 +41,7 @@ function check(duration: string, text: string, clause: ExtractedClause) {
       parentKey: null,
     },
   ];
-  return verifyClauses(sections, offerNotes(sections), [clause]);
+  return verifyClauses(offerEvidence(sections), [clause]);
 }
 
 test("Super Casa Smart: la nota di 12 mesi è coerente con la variante da 12 e contraddice quella da 24", () => {
@@ -87,23 +84,28 @@ test("la durata indeterminata ha valore -1 e deve essere riferita allo stesso de
   );
 });
 
-test("i periodi attribuiti a sconto, servizio o rinnovo non entrano nel confronto con DURATA", () => {
-  for (const text of [
-    "Lo sconto vale per i primi 12 mesi.",
-    "La manutenzione facoltativa dura un anno.",
-    "Al rinnovo, le condizioni economiche si applicheranno per dodici mesi.",
-  ]) {
-    const clause: ExtractedClause = {
-      kind: "economic_term",
-      object: "Periodo",
-      quote: text,
-      target,
-      source,
-      comparison: "consistent",
-      explanation: "Il periodo riguarda una clausola distinta.",
-      purchaseProof: null,
-      discountRequirement: null,
-    };
-    assert.equal(check("24", text, clause).exclusion, undefined);
-  }
+test("il periodo di uno sconto classificato come economic_term conserva il giudizio estratto", () => {
+  const text = "Lo sconto vale per i primi 12 mesi.";
+  const clause: ExtractedClause = {
+    kind: "economic_term",
+    object: "Periodo",
+    quote: text,
+    target,
+    source,
+    comparison: "consistent",
+    explanation: "Il periodo riguarda una clausola distinta.",
+    purchaseProof: null,
+    discountRequirement: null,
+  };
+  assert.equal(check("24", text, clause).exclusion, undefined);
+  const conflict = {
+    ...clause,
+    comparison: "conflict" as const,
+    explanation:
+      "La durata dello sconto supera il periodo dichiarato nel suo nodo.",
+  };
+  assert.equal(
+    check("24", text, conflict).exclusion?.reason,
+    conflict.explanation,
+  );
 });

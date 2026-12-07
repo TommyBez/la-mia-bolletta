@@ -1,6 +1,8 @@
+import type { TestContext } from "node:test";
 import { JSDOM } from "jsdom";
+import type { ReactNode } from "react";
 
-export function installTestDom() {
+function installTestDom() {
   const dom = new JSDOM("<!doctype html><html lang='it'><body></body></html>", {
     pretendToBeVisual: true,
     url: "http://localhost/",
@@ -48,5 +50,38 @@ export function installTestDom() {
       if (descriptor) Object.defineProperty(globalThis, key, descriptor);
       else Reflect.deleteProperty(globalThis, key);
     }
+  };
+}
+
+export function setupFormTest(t: TestContext) {
+  const cleanup = installTestDom();
+  const { act }: typeof import("react") = require("react");
+  const {
+    createRoot,
+  }: typeof import("react-dom/client") = require("react-dom/client");
+  const {
+    createAgent,
+  }: typeof import("@ui-sdk/react/agent") = require("@ui-sdk/react/agent");
+  const agent = createAgent({ allow: () => true });
+  const root = createRoot(
+    document.body.appendChild(document.createElement("div")),
+  );
+  t.after(async () => {
+    try {
+      await act(async () => root.unmount());
+    } finally {
+      cleanup();
+    }
+  });
+  return {
+    agent,
+    render: (form: ReactNode) => act(async () => root.render(form)),
+    async interact(steps: Parameters<typeof agent.act>[0]["steps"]) {
+      let action!: ReturnType<typeof agent.act>;
+      await act(async () => {
+        action = agent.act({ steps });
+      });
+      return action;
+    },
   };
 }

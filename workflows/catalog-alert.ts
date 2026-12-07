@@ -1,7 +1,6 @@
 import { z } from "zod";
-import type { Fuel } from "@/lib/importer/fuel";
-
-export type CatalogFailure = { fuel: Fuel; error: string };
+import type { CatalogFailure } from "@/lib/importer/error";
+import { type Fuel, fuelLabels } from "@/lib/importer/fuel";
 
 const mailConfig = z.object({
   RESEND_API_KEY: z.string().min(1),
@@ -17,10 +16,10 @@ export async function sendIncompleteAlert(
   if (process.env.VERCEL_TARGET_ENV !== "production") return;
 
   const config = mailConfig.parse(process.env);
-  const lines = failures.map(({ fuel, error }) => {
-    const name = fuel === "E" ? "Luce" : "Gas";
-    return `${name} — ${error}. Ultima edizione disponibile: ${dates[fuel] ?? "dato non disponibile"}.`;
-  });
+  const lines = failures.map(
+    ({ fuel, error }) =>
+      `${fuelLabels[fuel]} — ${error}. Ultima edizione disponibile: ${dates[fuel] ?? "dato non disponibile"}.`,
+  );
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {

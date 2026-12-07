@@ -18,55 +18,83 @@
 <div class="scene"><svg id="plot" class="canvas" viewBox="0 0 660 265" role="group" aria-label="Stati e transizioni del processo"></svg></div>
 <details class="mobilemap"><summary>Leggi le frecce come elenco</summary><ul id="edges"></ul></details>
 <p class="plot-note" id="guide"></p>
-<div class="state"><div class="statehead"><h2 id="heading"></h2><button id="return" hidden>Torna allo stato corrente</button></div><p id="description"></p></div>
+<div class="state"><div class="statehead"><h2 id="heading"></h2><button type="button" id="return" hidden>Torna allo stato corrente</button></div><p id="description"></p></div>
 <div class="panel"><p id="prompt"></p><div class="buttons" id="actions"></div><p id="result" role="status" aria-live="polite"></p></div>
-<div class="utilities"><label for="scenario">Partenza</label><select id="scenario"></select><button id="undo">Indietro</button><button id="restart">Ricomincia</button></div>
+<div class="utilities"><label for="scenario">Partenza</label><select id="scenario"></select><button type="button" id="undo">Indietro</button><button type="button" id="restart">Ricomincia</button></div>
 <details><summary>Passaggi simulati e riferimenti</summary><ol id="log"></ol><p class="sources" id="sources"></p></details>
 <noscript>Per esplorare gli stati attiva JavaScript. Un’offerta corrente può essere in attesa, ammessa o esclusa. Solo le ammesse possono alimentare la ricerca cliente prevista.</noscript>
 </main>
 <script>
 'use strict';
-// Stati disegnati, eventi e dati della simulazione sono indipendenti dalla UI.
-const N=(name,hint,x,y,description)=>({name,hint,x,y,description});
-const E=(from,to,path,label,x,y)=>({from,to,path,label,x,y});
+const N=(name,hint,wide,compact,description)=>({name,hint,wide,compact,description});
+const arrow=([path,label,x,y])=>({path,label,x,y});
+const E=(from,to,wide,compact)=>({from,to,wide:arrow(wide),compact:arrow(compact)});
 const A=(from,to,label,effect,when=()=>true,update=()=>({}))=>({from,to,label,effect,when,update});
 const S=(name,id,data={})=>({name,id,data});
 const models={
  offer:{title:'Offerta',intro:'Una singola offerta nell’edizione corrente. Solo le offerte ammesse potranno concorrere nella classifica del cliente.',guide:'Una nuova offerta parte in attesa. Un problema nei campi XML può escluderla già durante l’importazione. Se il codice scompare dall’edizione corrente, l’offerta esce dal catalogo e resta nello storico.',
- nodes:{p:N('In attesa','controllo da concludere',143,70,'Il controllo delle note è ancora da completare. Jev cerca possibili vincoli. Se segnala un caso, GPT-6 Luna interpreta il testo e l’importatore verifica le citazioni nell’XML.'),a:N('Ammessa','candidabile al confronto',515,70,'La revisione corrente è univoca, ha un controllo registrato e tutti gli eventuali motivi di esclusione sono stati risolti. La ricerca cliente applicherà poi i filtri del profilo.'),x:N('Esclusa','fuori dal confronto',335,218,'Almeno un motivo di esclusione è aperto o confermato. Il gestore può esaminarlo nella pagina interna. La decisione riguarda un motivo alla volta.')},
- edges:[E('p','a','M231 57 H423','Controllo superato',328,46),E('a','p','M427 84 H234','Nuova revisione da verificare',329,106),E('p','x','M163 98 L305 185','Anomalia verificata',233,148),E('x','p','M244 219 Q63 216 110 101','Controllo ancora da fare',122,207),E('x','a','M355 190 L484 101','Ultimo blocco risolto',432,149),E('a','x','M555 101 Q600 220 430 220','Caso bloccante',539,204)],
+ nodes:{
+  p:N('In attesa','controllo da concludere',[143,70],[81,49],'Il controllo delle note è ancora da completare. Jev cerca possibili vincoli. Se segnala un caso, GPT-6 Luna interpreta il testo e l’importatore verifica le citazioni nell’XML.'),
+  a:N('Ammessa','candidabile al confronto',[515,70],[299,49],'La revisione corrente è univoca, ha un controllo registrato e tutti gli eventuali motivi di esclusione sono stati risolti. La ricerca cliente applicherà poi i filtri del profilo.'),
+  x:N('Esclusa','fuori dal confronto',[335,218],[190,196],'Almeno un motivo di esclusione è aperto o confermato. Il gestore può esaminarlo nella pagina interna. La decisione riguarda un motivo alla volta.')
+ },
+ edges:[
+  E('p','a',['M231 57 H423','Controllo superato',328,46],["M150 40 H227","Validata",190,32]),
+  E('a','p',['M427 84 H234','Nuova revisione da verificare',329,106],["M230 59 H153","Nuova revisione",190,77]),
+  E('p','x',['M163 98 L305 185','Anomalia verificata',233,148],["M99 77 L170 166","Anomalia",112,123]),
+  E('x','p',['M244 219 Q63 216 110 101','Controllo ancora da fare',122,207],["M120 198 Q17 194 43 79","Da verificare",65,181]),
+  E('x','a',['M355 190 L484 101','Ultimo blocco risolto',432,149],["M212 167 L279 80","Blocco risolto",257,122]),
+  E('a','x',['M555 101 Q600 220 430 220','Caso bloccante',539,204],["M339 78 Q371 190 262 197","Caso bloccante",319,181])
+ ],
  scenarios:[S('Nuova offerta','p'),S('Trend Casa con pannelli obbligatori','x',{blocks:1,checked:true}),S('Due anomalie XML, note da leggere','x',{blocks:2,checked:false})],
  actions:[A('p','a','Controlli superati','Il workflow registra l’ammissione. Può bastare il primo controllo di Jev oppure servire la lettura delle clausole.'),A('p','x','Vincolo provato nelle note','Il workflow salva il motivo, la citazione e il campo XML. Si apre un caso.',undefined,()=>({blocks:1,checked:true})),A('p','p','Errore AI o citazione non verificabile','In assenza di un altro motivo provato, la revisione resta in attesa. I successivi controlli automatici possono riprenderla.'),A('a','p','Arriva una revisione nuova','La nuova revisione univoca deve superare il controllo delle note.'),A('a','x','Nuova revisione con anomalia XML','Il controllo strutturale apre un caso prima della lettura delle note.',undefined,()=>({blocks:1,checked:false})),A('a','a','Reimporta la stessa revisione','Il controllo registrato viene riutilizzato.'),A('x','x','Il gestore conferma il motivo','Il motivo continua a bloccare questa offerta.',d=>!d.confirmed,()=>({confirmed:true})),A('x','x','Riammetti per un motivo','Resta un altro motivo bloccante.',d=>d.blocks>1,d=>({blocks:d.blocks-1,confirmed:false})),A('x','a','Riammetti per l’ultimo motivo','Il controllo note è già registrato. L’offerta torna ammessa.',d=>d.blocks===1&&d.checked),A('x','p','Riammetti per l’ultimo motivo','Il blocco è risolto. La revisione deve ancora completare il controllo note.',d=>d.blocks===1&&!d.checked)],
  facts:(id,d)=>id==='x'?`Motivi bloccanti nell’esempio: ${d.blocks}. Controllo note ${d.checked?'registrato':'da completare'}.`:'',sources:['lib/db/schema.ts','lib/admission/analyze.ts','lib/admission/clauses.ts','lib/admission/repository.ts']},
  catalog:{title:'Catalogo',intro:'Una giornata di importazione per una fornitura. Lo stesso ciclo gira in parallelo per luce e gas.',guide:'Il cron delle 22:00 UTC avvia il workflow per l’edizione successiva. Le finestre 01:30 e 08:00 seguono l’ora italiana. Il padre avvia il controllo delle offerte e può terminare mentre i figli lavorano.',
- nodes:{w:N('In programma','workflow avviato',105,67,'Il workflow attende la finestra utile. Se arriva dopo le 08:00 passa direttamente al tentativo di recupero.'),b:N('Acquisizione','XML offerte e CSV parametri',328,67,'L’importatore acquisisce e valida i file della singola fornitura. Se trova la stessa edizione già acquisita può riusarla.'),d:N('Acquisito','controllo offerte avviabile',551,67,'L’edizione completa è archiviata. La più recente è il catalogo corrente. Anche un esito invariato permette di avviare i controlli sulle revisioni pendenti.'),r:N('In recupero','attesa delle 08:00',186,209,'Il primo tentativo non ha completato l’acquisizione. Solo le forniture rimaste incomplete vengono riprovate.'),f:N('Incompleto','tentativi del giorno esauriti',499,209,'Il workflow segnala il fallimento. Rimane disponibile l’ultima edizione completa della fornitura, se presente. In Production è previsto un avviso al gestore.')},
- edges:[E('w','b','M193 67 H236','Finestra utile',214,47),E('b','d','M416 67 H459','Riuscito',440,47),E('b','r','M296 97 L211 177','Primo errore',225,132),E('r','b','M268 184 Q329 155 330 101','Ore 08:00',315,167),E('b','f','M373 97 L466 178','Errore al recupero',464,134)],
+ nodes:{
+  w:N('In programma','workflow avviato',[105,67],[79,37],'Il workflow attende la finestra utile. Se arriva dopo le 08:00 passa direttamente al tentativo di recupero.'),
+  b:N('Acquisizione','XML offerte e CSV parametri',[328,67],[300,37],'L’importatore acquisisce e valida i file della singola fornitura. Se trova la stessa edizione già acquisita può riusarla.'),
+  d:N('Acquisito','controllo offerte avviabile',[551,67],[300,123],'L’edizione completa è archiviata. La più recente è il catalogo corrente. Anche un esito invariato permette di avviare i controlli sulle revisioni pendenti.'),
+  r:N('In recupero','attesa delle 08:00',[186,209],[79,123],'Il primo tentativo non ha completato l’acquisizione. Solo le forniture rimaste incomplete vengono riprovate.'),
+  f:N('Incompleto','tentativi del giorno esauriti',[499,209],[190,214],'Il workflow segnala il fallimento. Rimane disponibile l’ultima edizione completa della fornitura, se presente. In Production è previsto un avviso al gestore.')
+ },
+ edges:[
+  E('w','b',['M193 67 H236','Finestra utile',214,47],["M148 36 H228","Finestra utile",190,25]),
+  E('b','d',['M416 67 H459','Riuscito',440,47],["M300 65 V92","Riuscito",331,83]),
+  E('b','r',['M296 97 L211 177','Primo errore',225,132],["M233 54 L120 92","Primo errore",140,69]),
+  E('r','b',['M268 184 Q329 155 330 101','Ore 08:00',315,167],["M150 124 Q196 124 246 68","Ore 08:00",196,123]),
+  E('b','f',['M373 97 L466 178','Errore al recupero',464,134],["M350 66 Q385 187 263 214","Ultimo errore",316,182])
+ ],
  scenarios:[S('Giornata ordinaria','w'),S('Prima acquisizione fallita','r'),S('Avvio dopo le 08:00','w',{late:true})],actions:[A('w','b','Apri la finestra delle 01:30','Inizia il controllo della singola fornitura.',d=>!d.late),A('w','b','Usa la finestra di recupero','L’avvio tardivo usa direttamente il tentativo delle 08:00.',d=>d.late,()=>({retry:true})),A('b','d','File validi','Viene registrata l’edizione. Il workflow avvia il figlio per le offerte pendenti.'),A('b','d','Edizione già acquisita','Il catalogo è disponibile. Anche le note ancora in attesa possono essere controllate.'),A('b','r','Primo tentativo fallito','L’altra fornitura può procedere indipendentemente.',d=>!d.retry),A('r','b','Riprova alle 08:00','Il workflow ritenta la sola fornitura incompleta.',undefined,()=>({retry:true})),A('b','f','Recupero fallito','L’ultima edizione completa rimane corrente.',d=>d.retry)],sources:['workflows/import-catalog.ts','lib/importer/schedule.ts','lib/importer/catalog.ts','workflows/review-notes.ts']},
  review:{title:'Caso di esclusione',intro:'Una decisione del gestore riguarda un singolo motivo. La stessa offerta può avere più casi bloccanti.',guide:'L’area interna conserva lo storico delle decisioni. I casi aperti o confermati bloccano l’identità dell’offerta anche se nel frattempo è arrivata una nuova revisione.',
- nodes:{o:N('Aperto','blocca l’offerta',330,58,'L’importatore ha registrato un motivo di esclusione. Il gestore può leggere l’evidenza e decidere.'),c:N('Confermato','blocca l’offerta',151,209,'Il gestore ha confermato il motivo. Una successiva decisione motivata può riammettere l’offerta per questo caso.'),r:N('Riammesso','motivo risolto',509,209,'Questo singolo motivo ha smesso di bloccare l’offerta. Gli altri casi e il controllo della revisione determinano lo stato finale.')},
- edges:[E('o','c','M290 88 L182 177','Conferma',214,126),E('o','r','M368 88 L474 176','Riammissione',452,126),E('c','r','M239 197 H417','Riammissione',328,184),E('r','c','M421 225 H243','Conferma successiva',331,248)],scenarios:[S('Nuovo caso','o'),S('Caso già riammesso','r')],actions:[A('o','c','Conferma il motivo','Il gestore registra motivazione e decisione.'),A('o','r','Riammetti per questo motivo','Il gestore registra la motivazione e risolve questo blocco.'),A('c','r','Riammetti per questo motivo','La nuova decisione motivata diventa quella corrente.'),A('r','c','Conferma nuovamente il motivo','Il motivo torna a bloccare l’offerta, se presente nel catalogo corrente.')],sources:['lib/review/repository.ts','lib/db/schema.ts','app/interno/revisioni/page.tsx']},
+ nodes:{
+  o:N('Aperto','blocca l’offerta',[330,58],[190,45],'L’importatore ha registrato un motivo di esclusione. Il gestore può leggere l’evidenza e decidere.'),
+  c:N('Confermato','blocca l’offerta',[151,209],[78,188],'Il gestore ha confermato il motivo. Una successiva decisione motivata può riammettere l’offerta per questo caso.'),
+  r:N('Riammesso','motivo risolto',[509,209],[302,188],'Questo singolo motivo ha smesso di bloccare l’offerta. Gli altri casi e il controllo della revisione determinano lo stato finale.')
+ },
+ edges:[
+  E('o','c',['M290 88 L182 177','Conferma',214,126],["M167 74 L95 155","Conferma",106,113]),
+  E('o','r',['M368 88 L474 176','Riammissione',452,126],["M213 74 L284 155","Riammetti",276,113]),
+  E('c','r',['M239 197 H417','Riammissione',328,184],["M147 178 H230","Riammetti",190,167]),
+  E('r','c',['M421 225 H243','Conferma successiva',331,248],["M233 201 H150","Riconferma",190,220])
+ ],scenarios:[S('Nuovo caso','o'),S('Caso già riammesso','r')],actions:[A('o','c','Conferma il motivo','Il gestore registra motivazione e decisione.'),A('o','r','Riammetti per questo motivo','Il gestore registra la motivazione e risolve questo blocco.'),A('c','r','Riammetti per questo motivo','La nuova decisione motivata diventa quella corrente.'),A('r','c','Conferma nuovamente il motivo','Il motivo torna a bloccare l’offerta, se presente nel catalogo corrente.')],sources:['lib/review/repository.ts','lib/db/schema.ts','app/interno/revisioni/page.tsx']},
  client:{title:'Ricerca cliente',intro:'Percorso previsto per il cliente. La consultazione pubblica e il calcolo della classifica sono ancora da implementare.',guide:'Il consumo annuo proviene di norma dalla bolletta. Il cliente sceglie prima prezzo fisso o variabile. Le offerte con acquisti obbligatori sono filtrate a monte. È prevista anche la possibilità di segnalare un’offerta.',
- nodes:{p:N('Profilo','fornitura e consumi',107,72,'Il cliente indica luce o gas e i dati necessari per confrontare le offerte per la sua utenza.'),t:N('Tipo di prezzo','fisso oppure variabile',330,72,'La ricerca riguarda la tipologia scelta dal cliente.'),l:N('Risultati','per convenienza',553,72,'Le offerte ammesse compatibili con il profilo vengono ordinate per convenienza. La prima è l’offerta stimata più conveniente per quel profilo.'),n:N('Nessuna offerta','compatibile col profilo',330,213,'La ricerca non trova offerte ammesse che soddisfino i criteri del cliente.'),i:N('Dettaglio','offerta selezionata',553,213,'Il cliente consulta le condizioni dell’offerta che ha scelto.')},
- edges:[E('p','t','M195 72 H238','Profilo pronto',216,52),E('t','l','M418 72 H461','Ci sono offerte',439,52),E('t','n','M330 102 V180','Nessun risultato',330,145),E('l','i','M536 102 V180','Apri',513,145),E('i','l','M573 183 V105','Torna',600,147),E('n','p','M242 213 Q103 213 107 106','Modifica la ricerca',137,195)],
+ nodes:{
+  p:N('Profilo','fornitura e consumi',[107,72],[78,40],'Il cliente indica luce o gas e i dati necessari per confrontare le offerte per la sua utenza.'),
+  t:N('Tipo di prezzo','fisso oppure variabile',[330,72],[300,40],'La ricerca riguarda la tipologia scelta dal cliente.'),
+  l:N('Risultati','per convenienza',[553,72],[300,130],'Le offerte ammesse compatibili con il profilo vengono ordinate per convenienza. La prima è l’offerta stimata più conveniente per quel profilo.'),
+  n:N('Nessuna offerta','compatibile col profilo',[330,213],[79,130],'La ricerca non trova offerte ammesse che soddisfino i criteri del cliente.'),
+  i:N('Dettaglio','offerta selezionata',[553,213],[300,221],'Il cliente consulta le condizioni dell’offerta che ha scelto.')
+ },
+ edges:[
+  E('p','t',['M195 72 H238','Profilo pronto',216,52],["M146 39 H227","Profilo pronto",188,27]),
+  E('t','l',['M418 72 H461','Ci sono offerte',439,52],["M300 69 V98","Con offerte",336,88]),
+  E('t','n',['M330 102 V180','Nessun risultato',330,145],["M232 56 L117 98","Zero risultati",159,72]),
+  E('l','i',['M536 102 V180','Apri',513,145],["M279 158 V190","Apri",259,180]),
+  E('i','l',['M573 183 V105','Torna',600,147],["M322 192 V161","Torna",345,180]),
+  E('n','p',['M242 213 Q103 213 107 106','Modifica la ricerca',137,195],["M79 102 V72","Modifica",46,90])
+ ],
  scenarios:[S('Nuovo confronto','p')],actions:[A('p','t','Usa il profilo della bolletta','La fornitura e il consumo annuo sono disponibili.'),A('t','l','Prezzo fisso · offerte compatibili','La classifica confronta le offerte a prezzo fisso.',undefined,()=>({type:'fisso'})),A('t','l','Prezzo variabile · offerte compatibili','La classifica confronta le offerte a prezzo variabile.',undefined,()=>({type:'variabile'})),A('t','n','Simula zero offerte compatibili','La ricerca restituisce un elenco vuoto.'),A('n','p','Modifica il profilo','Il cliente può rivedere i criteri.'),A('l','i','Apri un’offerta','Si apre il dettaglio dell’offerta scelta.'),A('i','l','Torna ai risultati','Il cliente ritrova il confronto per lo stesso profilo.')],facts:(id,d)=>['i','l'].includes(id)?`Tipo di prezzo scelto: ${d.type}.`:'',sources:['GLOSSARY.md','app/page.tsx']}
 };
-// Sul telefono i rami lunghi girano intorno ai nodi per restare visibili senza scorrere.
-const compact={
- offer:{points:[[81,49],[299,49],[190,196]],arrows:[
- ['M150 40 H227','Validata',190,32],['M230 59 H153','Nuova revisione',190,77],
- ['M99 77 L170 166','Anomalia',112,123],['M120 198 Q17 194 43 79','Da verificare',65,181],
- ['M212 167 L279 80','Blocco risolto',257,122],['M339 78 Q371 190 262 197','Caso bloccante',319,181]]},
- review:{points:[[190,45],[78,188],[302,188]],arrows:[
- ['M167 74 L95 155','Conferma',106,113],['M213 74 L284 155','Riammetti',276,113],
- ['M147 178 H230','Riammetti',190,167],['M233 201 H150','Riconferma',190,220]]},
- catalog:{points:[[79,37],[300,37],[300,123],[79,123],[190,214]],arrows:[
- ['M148 36 H228','Finestra utile',190,25],['M300 65 V92','Riuscito',331,83],
- ['M233 54 L120 92','Primo errore',140,69],['M150 124 Q196 124 246 68','Ore 08:00',196,123],
- ['M350 66 Q385 187 263 214','Ultimo errore',316,182]]},
- client:{points:[[78,40],[300,40],[300,130],[79,130],[300,221]],arrows:[
- ['M146 39 H227','Profilo pronto',188,27],['M300 69 V98','Con offerte',336,88],
- ['M232 56 L117 98','Zero risultati',159,72],['M279 158 V190','Apri',259,180],
- ['M322 192 V161','Torna',345,180],['M79 102 V72','Modifica',46,90]]}};
 const narrow=matchMedia('(max-width:540px)');
 const $=id=>document.getElementById(id);
 const svgNS='http://www.w3.org/2000/svg';
@@ -106,39 +134,40 @@ function draw(){
   const m=model(), plot=$('plot');
   const def=svg('defs'), marker=svg('marker',{id:'head',viewBox:'0 0 8 8',refX:7,refY:4,markerWidth:6,markerHeight:6,orient:'auto'});
   marker.append(svg('path',{d:'M0 0L8 4L0 8Z',fill:'var(--muted)'}));def.append(marker);plot.replaceChildren(def);
-  const small=narrow.matches?compact[active]:null;
+  const small=narrow.matches;
+  const layout=small?'compact':'wide';
   plot.setAttribute('viewBox',small?'0 0 380 256':'0 0 660 265');
   const seen=new Set(history.map(step=>step.id));
-  for(const [index,edge] of m.edges.entries()){
-    const [path,label,x,y]=small?small.arrows[index]:[edge.path,edge.label,edge.x,edge.y];
+  for(const edge of m.edges){
+    const {path,label,x,y}=edge[layout];
     plot.append(svg('path',{d:path,class:'edge','marker-end':'url(#head)'}));
     plot.append(svg('text',{x,y,class:'edge-label'},label));
   }
-  for(const [index,[id,node]] of Object.entries(m.nodes).entries()){
-    const [x,y]=small?small.points[index]:[node.x,node.y];
+  for(const [id,node] of Object.entries(m.nodes)){
+    const [x,y]=node[layout];
     const half=small?68:87;
     const classes=['node'];if(seen.has(id))classes.push('visited');if(id===current().id)classes.push('current');if(id===selected&&id!==current().id)classes.push('selected');
-    const g=svg('g',{class:classes.join(' '),role:'button',tabindex:'0','aria-label':node.name+(id===current().id?' · stato corrente':''),'aria-pressed':id===selected,transform:'translate('+x+' '+y+')'});
+    const g=svg('g',{class:classes.join(' '),role:'button',tabindex:'0','aria-label':node.name+(id===current().id?' · stato corrente':''),'aria-pressed':id===selected,transform:`translate(${x} ${y})`});
     g.append(svg('rect',{x:-half,y:-28,width:2*half,height:56,rx:11}),svg('text',{y:-2},node.name),svg('text',{y:15,class:'hint'},node.hint));
     const show=()=>{inspect(id);$('plot').querySelector('[aria-pressed=true]')?.focus();};
     g.addEventListener('click',show);g.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();show();}});plot.append(g);
   }
-  $('edges').replaceChildren(...m.edges.map(e=>{const li=document.createElement('li');li.textContent=m.nodes[e.from].name+' → '+m.nodes[e.to].name+' · '+e.label;return li;}));
+  $('edges').replaceChildren(...m.edges.map(e=>{const li=document.createElement('li');li.textContent=`${m.nodes[e.from].name} → ${m.nodes[e.to].name} · ${e.wide.label}`;return li;}));
 }
 function render(){
   const m=model(),state=current(),node=m.nodes[selected],simulated=state.id===selected;
   $('intro').textContent=m.intro; $('guide').textContent=m.guide;
   $('heading').textContent=(simulated?'Stato corrente · ':'Stato in esame · ')+node.name;
-  $('description').textContent=node.description+(simulated&&m.facts?' '+m.facts(state.id,state.data):'');
+  $('description').textContent=node.description+(simulated&&m.facts?` ${m.facts(state.id,state.data)}`:'');
   $('return').hidden=simulated;
   const actions=m.actions.filter(a=>a.from===selected&&(!simulated||a.when(state.data)));
   $('prompt').textContent=simulated?(actions.length?'Simula un evento':'Il percorso della giornata termina qui.'):'Eventi possibili da questo stato';
   $('actions').replaceChildren(...actions.map(a=>{const el=button(a.label,()=>apply(a));el.disabled=!simulated;return el;}));
-  $('result').textContent=simulated?(state.detail??''):'Il clic su un nodo mostra i dettagli. La simulazione è ancora in «'+m.nodes[state.id].name+'».';
+  $('result').textContent=simulated?(state.detail??''):`Il clic su un nodo mostra i dettagli. La simulazione è ancora in «${m.nodes[state.id].name}».`;
   $('undo').disabled=history.length<2;
-  $('log').replaceChildren(...history.map(step=>{const el=document.createElement('li');el.textContent=step.event+' → '+m.nodes[step.id].name;return el;}));
+  $('log').replaceChildren(...history.map(step=>{const el=document.createElement('li');el.textContent=`${step.event} → ${m.nodes[step.id].name}`;return el;}));
   $('sources').replaceChildren('Riferimenti nel repository · ');
-  m.sources.forEach((s,i)=>{const a=document.createElement('a');a.textContent=s;a.href='../'+s;$('sources').append(i?' · ':'',a);});
+  m.sources.forEach((s,i)=>{const a=document.createElement('a');a.textContent=s;a.href=`../${s}`;$('sources').append(i?' · ':'',a);});
   draw();
 }
 $('scenario').addEventListener('change',reset);$('restart').addEventListener('click',reset);

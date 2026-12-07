@@ -1,11 +1,11 @@
 import { catalogDates } from "@/lib/importer/catalog-queries";
-import { importErrorDetail } from "@/lib/importer/error";
+import { type CatalogFailure, importErrorDetail } from "@/lib/importer/error";
 import type { Fuel } from "@/lib/importer/fuel";
 import { claimSlot } from "@/lib/importer/import-slots";
 import { recheckCurrentCatalog } from "@/lib/importer/recheck";
 import { runCatalogImport } from "@/lib/importer/run-import";
 import type { Slot } from "@/lib/importer/slot";
-import { type CatalogFailure, sendIncompleteAlert } from "./catalog-alert";
+import { sendIncompleteAlert } from "./catalog-alert";
 
 export type CheckResult = { fuel: Fuel; error: null } | CatalogFailure;
 

@@ -1,12 +1,11 @@
-import { z } from "zod";
 import type { Section } from "../importer/sections";
+import type { ExtractedClause, ReviewedPurchase } from "./clause-schema";
 import { compareEconomicDuration } from "./economic-duration";
 
-export type AdmissionSection = Section;
 const freeTextField =
   /^(DESCRIZIONE(?:_.*)?|DETTAGLIO|DETTAGLI_MACROAREA|GARANZIE|ALTRO|NOT[AE](?:_.*)?|NOME(?:_OFFERTA)?)$/;
 
-export function offerNotes(sections: Section[]) {
+export function offerEvidence(sections: Section[]) {
   const notes: Record<string, string> = {};
   for (const section of sections) {
     for (const [field, value] of Object.entries(section.fields)) {
@@ -23,97 +22,11 @@ export function offerNotes(sections: Section[]) {
       notes[isLeaf ? section.key : `${section.key}/${field}`] = value;
     }
   }
-  return notes;
+  return { sections, notes };
 }
 
-const clauseSchema = z.object({
-  kind: z.enum([
-    "purchase_for_supply",
-    "discount_condition",
-    "charge",
-    "economic_term",
-    "eligibility",
-    "optional",
-  ]),
-  sourceId: z
-    .number()
-    .int()
-    .describe("ID del campo notes contenente la citazione"),
-  quote: z
-    .string()
-    .describe("Passaggio continuo e letterale copiato dal campo notes"),
-  targetId: z
-    .number()
-    .int()
-    .describe(
-      "ID della sezione XML a cui si applica; per lo sconto il nodo Sconto[n]",
-    ),
-  object: z
-    .string()
-    .describe("Nome del prodotto, sconto, addebito o requisito"),
-  discountRequirement: z
-    .object({
-      kind: z.enum([
-        "direct_debit",
-        "electronic_billing",
-        "other_customer_requirement",
-      ]),
-      evidence: z
-        .string()
-        .describe(
-          "Parole testuali che identificano l'azione o lo status del cliente necessario per il beneficio, es. pagamento automatico SDD. Non importo, calendario o scaglione dello sconto.",
-        ),
-    })
-    .nullable()
-    .describe(
-      "Null se manca un requisito concreto del cliente, anche se il beneficio matura in mesi precisi o viene ripartito in fattura.",
-    ),
-  purchaseProof: z
-    .object({
-      product: z
-        .string()
-        .describe(
-          "Nome testuale del distinto bene/servizio, copiato dal passaggio",
-        ),
-      requirement: z
-        .string()
-        .describe(
-          "Passaggio letterale che include il bene e rende il suo acquisto o possesso condizione per aderire",
-        ),
-    })
-    .nullable()
-    .describe(
-      "Obbligatorio per purchase_for_supply; null per tutti gli altri tipi",
-    ),
-  comparison: z.enum(["consistent", "conflict", "material_doubt"]),
-  explanation: z
-    .string()
-    .describe(
-      "Spiegazione concisa in italiano del confronto con i campi XML del medesimo oggetto",
-    ),
-});
-const extractedClauseSchema = z.union([
-  clauseSchema,
-  clauseSchema.extend({
-    kind: z.literal("initial_economic_duration"),
-    months: z
-      .union([z.number().int().positive(), z.literal(-1)])
-      .describe(
-        "Durata iniziale complessiva delle condizioni economiche, in mesi; -1 se esplicitamente indeterminata.",
-      ),
-  }),
-]);
-export const extractionSchema = z.object({
-  clauses: z.array(extractedClauseSchema),
-});
-type WithXmlPaths<T> = T extends { sourceId: number; targetId: number }
-  ? Omit<T, "sourceId" | "targetId"> & { source: string; target: string }
-  : never;
-export type ExtractedClause = WithXmlPaths<
-  z.infer<typeof extractedClauseSchema>
->;
+export type OfferEvidence = ReturnType<typeof offerEvidence>;
 
-// Consente differenze tipografiche, restituendo sempre il testo originale del venditore.
 function sourceSpan(text: string, quote: string) {
   if (!quote.trim()) return null;
   if (text.includes(quote)) return quote;
@@ -148,25 +61,12 @@ function purchaseEvidence(
   return { product, requirement: obligation };
 }
 
-export const purchaseReviewSchema = z.object({
-  reviews: z.array(
-    clauseSchema.omit({ sourceId: true }).extend({
-      candidateId: z.number().int(),
-    }),
-  ),
-});
-
 type PurchaseCandidate = {
   id: number;
   source: string;
   quote: string;
   fieldText: string;
 };
-type ReviewedPurchase = Omit<
-  z.infer<typeof purchaseReviewSchema>["reviews"][number],
-  "targetId"
-> & { target: string };
-
 function additionalProduct(key: string) {
   return key.startsWith("ProdottiServiziAggiuntivi[");
 }
@@ -195,7 +95,11 @@ export async function reviewPurchaseClauses(
     if (quote)
       candidates.push({ id, source: clause.source, quote, fieldText: source });
   }
-  if (!candidates.length) return { clauses, candidates };
+  const decisions: Pick<
+    ExtractedClause,
+    "source" | "quote" | "kind" | "comparison"
+  >[] = [];
+  if (!candidates.length) return { clauses, decisions };
   const reviewed = await classify(candidates);
   const byId = new Map(reviewed.map((review) => [review.candidateId, review]));
   const result = clauses.slice();
@@ -213,8 +117,14 @@ export async function reviewPurchaseClauses(
         `La citazione confermata deve contenere il passaggio originale dello stesso campo (${source}).`,
       );
     result[id] = { ...clause, source, quote: evidence };
+    decisions.push({
+      source,
+      quote: evidence,
+      kind: clause.kind,
+      comparison: clause.comparison,
+    });
   }
-  return { clauses: result, candidates };
+  return { clauses: result, decisions };
 }
 
 function verifyClause(
@@ -344,8 +254,7 @@ function verifyClause(
 }
 
 export function verifyClauses(
-  sections: Section[],
-  notes: Record<string, string>,
+  { sections, notes }: OfferEvidence,
   clauses: ExtractedClause[],
 ) {
   let exclusion: { reason: string; evidence: string; path: string } | undefined;

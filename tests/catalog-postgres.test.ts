@@ -163,19 +163,21 @@ test(
       } as const;
       assert.equal(await saveAdmission(oldB, excluded), false);
       assert.equal(await loadCurrentRevision(oldB), null);
-      const pending = await connection.query(
-        "select code,revision_id from current_offers where state='pending' order by revision_id",
+      const pending = await pendingRevisionIds("E", 10, 0);
+      const codes = await Promise.all(
+        pending.map(async (id) => {
+          const sections = await loadCurrentRevision(id);
+          return sections?.find((s) => s.path === "IdentificativiOfferta")
+            ?.fields.COD_OFFERTA;
+        }),
       );
-      assert.deepEqual(
-        await pendingRevisionIds("E", 10, 0),
-        pending.rows.map((r) => r.revision_id),
-      );
-      const b = pending.rows.find((r) => r.code === "B").revision_id;
-      const c = pending.rows.find((r) => r.code === "C").revision_id;
-      assert.deepEqual(
-        await pendingRevisionIds("E", 1, pending.rows[0].revision_id),
-        [pending.rows[1].revision_id],
-      );
+      assert.deepEqual(codes.toSorted(), ["B", "C"]);
+      assert.ok(pending[0] < pending[1]);
+      const b = pending[codes.indexOf("B")];
+      const c = pending[codes.indexOf("C")];
+      assert.deepEqual(await pendingRevisionIds("E", 1, pending[0]), [
+        pending[1],
+      ]);
       const saved = await Promise.all([
         saveAdmission(c, { status: "admitted", audit }),
         saveAdmission(c, { status: "admitted", audit }),
@@ -441,6 +443,10 @@ test(
         { code: "DUAL", standalone: "NO" },
         { code: "PREZZI", secondPrice: "0.32" },
         { code: "VALIDA" },
+        { code: "VALIDA" },
+        { code: "VARIANTI", price: "0.20" },
+        { code: "VARIANTI", price: "0.25" },
+        { code: "VARIANTI", price: "0.25" },
       ]);
       const day = "2026-12-04";
       const { edition_id } = await importCatalog(day, "E", current);
@@ -450,7 +456,7 @@ test(
         files([{ code: "VALIDA", standalone: "NO" }]),
       );
 
-      // Simula le ammissioni registrate prima dell'introduzione dei due controlli.
+      // L'edizione storica precede i controlli che il ricontrollo deve recuperare.
       await connection.query("delete from exclusion where edition_id=$1", [
         edition_id,
       ]);
@@ -458,14 +464,15 @@ test(
         edition_id,
       ]);
       await connection.query(`insert into revision_note_check (revision_id,outcome,audit)
-        select revision_id,'admitted','{"version":"notes-v4"}'::jsonb from current_offers`);
+        select revision_id,'admitted','{"version":"notes-v4"}'::jsonb from current_offers
+        where revision_id is not null`);
 
       assert.deepEqual(await recheckCurrentCatalog("E"), {
         fuel: "E",
         day,
         edition_id,
-        findingsAdded: 2,
-        exclusionsAdded: 2,
+        findingsAdded: 4,
+        exclusionsAdded: 4,
       });
       const states = () =>
         connection
@@ -477,7 +484,20 @@ test(
         { code: "DUAL", state: "excluded" },
         { code: "PREZZI", state: "excluded" },
         { code: "VALIDA", state: "admitted" },
+        { code: "VARIANTI", state: "excluded" },
       ]);
+      const variants = await listReviewCases({ query: "VARIANTI" });
+      assert.equal(variants.total, 2);
+      assert.equal(
+        new Set(variants.cases.map((entry) => entry.revisionId)).size,
+        2,
+      );
+      for (const entry of variants.cases) {
+        assert.equal(
+          entry.reason,
+          "Versioni discordanti della stessa offerta nella stessa edizione",
+        );
+      }
 
       const [dual] = (await listReviewCases({ query: "DUAL" })).cases;
       assert.equal(
@@ -502,8 +522,9 @@ test(
         { code: "DUAL", state: "admitted" },
         { code: "PREZZI", state: "excluded" },
         { code: "VALIDA", state: "admitted" },
+        { code: "VARIANTI", state: "excluded" },
       ]);
-      assert.equal((await listReviewCases({ status: "all" })).total, 2);
+      assert.equal((await listReviewCases({ status: "all" })).total, 4);
       assert.equal((await getReviewCase(dual.id))?.status, "readmitted");
     }),
 );

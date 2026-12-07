@@ -1,12 +1,17 @@
 import { desc, eq, sql } from "drizzle-orm";
 import { z } from "zod";
 import { getDb } from "../db/client";
-import { exclusions, reviewDecisions, sections } from "../db/schema";
+import { blocksCatalogOffer, casesWithEvidence } from "../db/review-cases";
+import {
+  exclusions,
+  reviewCases,
+  reviewDecisions,
+  sections,
+} from "../db/schema";
 import type { Fuel } from "../importer/fuel";
+import { canApplyDecision, type ReviewStatus, reviewActions } from "./status";
 
-type ReviewAction = typeof reviewDecisions.$inferInsert.action;
-export type ReviewStatus = "open" | ReviewAction;
-export type ReviewCase = {
+type ReviewCase = {
   id: number;
   offerId: number;
   revisionId: number;
@@ -23,12 +28,10 @@ export type ReviewCase = {
 };
 
 const caseFields = sql`x.id, x.offer_id as "offerId", x.revision_id as "revisionId",
-  o.fuel, o.vat, o.code, r.name, e.day::text as "observedDay", f.reason, f.evidence, f.path,
+  o.fuel, o.vat, o.code, r.name, x.observed_day::text as "observedDay", x.reason, x.evidence, x.path,
   x.status, x.last_decision_id as "lastDecisionId"`;
-const caseTables = sql`from review_cases x join offer o on o.id=x.offer_id
-  join revision r on r.id=x.revision_id join edition e on e.id=x.edition_id
-  join finding f on (f.edition_id,f.offer_id,f.revision_id,f.reason_hash)=
-    (x.edition_id,x.offer_id,x.revision_id,x.reason_hash)`;
+const caseTables = sql`from (${casesWithEvidence}) x join offer o on o.id=x.offer_id
+  join revision r on r.id=x.revision_id`;
 
 const snapshot = {
   isolationLevel: "repeatable read",
@@ -55,14 +58,12 @@ export async function listReviewCases({
     );
     const { total } = count.rows[0];
     const requestedPage = Number.isSafeInteger(page) ? page : 1;
-    const currentPage = Math.max(
-      1,
-      Math.min(requestedPage, Math.ceil(total / pageSize)),
-    );
+    const pages = Math.ceil(total / pageSize);
+    const currentPage = Math.max(1, Math.min(requestedPage, pages));
     const list =
       await tx.execute<ReviewCase>(sql`select ${caseFields} ${caseTables} ${where}
-      order by e.day desc, x.id desc limit ${pageSize} offset ${(currentPage - 1) * pageSize}`);
-    return { cases: list.rows, total, page: currentPage, pageSize };
+      order by x.observed_day desc, x.id desc limit ${pageSize} offset ${(currentPage - 1) * pageSize}`);
+    return { cases: list.rows, total, page: currentPage, pages, pageSize };
   }, snapshot);
 }
 
@@ -75,9 +76,9 @@ export async function getReviewCase(id: number) {
         currentState: "admitted" | "pending" | "excluded" | null;
         otherBlockingCases: number;
       }
-    >(sql`select ${caseFields}, e.xml_url as "xmlUrl", c.state as "currentState",
+    >(sql`select ${caseFields}, x.xml_url as "xmlUrl", c.state as "currentState",
       (select count(*)::int from review_cases other where other.offer_id=x.offer_id and other.id<>x.id
-        and other.status<>'readmitted') as "otherBlockingCases"
+        and ${blocksCatalogOffer(sql`other.status`)}) as "otherBlockingCases"
       ${caseTables} left join current_offers c on c.offer_id=x.offer_id where x.id=${id}`);
     const entry = result.rows[0];
     if (!entry) return null;
@@ -106,32 +107,38 @@ export type ReviewCaseDetail = NonNullable<
 >;
 const decisionSchema = z.object({
   id: caseId,
-  expectedDecisionId: z.int32().positive().nullable(),
-  action: z.enum(["confirmed", "readmitted"]),
+  expectedDecisionId: caseId.nullable(),
+  action: z.enum(reviewActions),
   reason: z.string().trim().min(1),
   reviewer: z.string().trim().min(1),
 });
 
 export async function decideReviewCase(
-  input: z.input<typeof decisionSchema>,
+  input: Omit<z.input<typeof decisionSchema>, "action" | "reason"> & {
+    action: unknown;
+    reason: unknown;
+  },
 ): Promise<"saved" | "conflict" | "not_found"> {
   const { id, expectedDecisionId, action, reason, reviewer } =
     decisionSchema.parse(input);
   return getDb().transaction(async (tx) => {
-    // Serialize decisions on the same exclusion before checking the version the reviewer saw.
     const [entry] = await tx
       .select({ id: exclusions.id })
       .from(exclusions)
       .where(eq(exclusions.id, id))
       .for("update");
     if (!entry) return "not_found";
-    const [last] = await tx
-      .select({ id: reviewDecisions.id, action: reviewDecisions.action })
-      .from(reviewDecisions)
-      .where(eq(reviewDecisions.exclusionId, id))
-      .orderBy(desc(reviewDecisions.id))
-      .limit(1);
-    if ((last?.id ?? null) !== expectedDecisionId || last?.action === action)
+    const [current] = await tx
+      .select({
+        status: reviewCases.status,
+        lastDecisionId: reviewCases.lastDecisionId,
+      })
+      .from(reviewCases)
+      .where(eq(reviewCases.id, id));
+    if (
+      current.lastDecisionId !== expectedDecisionId ||
+      !canApplyDecision(current.status, action)
+    )
       return "conflict";
     await tx
       .insert(reviewDecisions)

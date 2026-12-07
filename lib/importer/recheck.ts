@@ -1,34 +1,24 @@
-import { inflateSync } from "node:zlib";
 import { eq } from "drizzle-orm";
-import {
-  currentEditions,
-  editions,
-  offers,
-  presences,
-  revisions,
-  sourceBlobs,
-} from "../db/schema";
+import { offers, presences, revisions } from "../db/schema";
 import { withCatalogLock } from "./catalog-transaction";
 import { storeEditionFindings } from "./edition-findings";
+import { readEditionOffers } from "./edition-revisions";
 import type { Fuel } from "./fuel";
-import { parseOffers } from "./parse";
+import type { ParsedOffer } from "./parse";
+import { readCurrentEditionXml } from "./source-archive";
 
 export function recheckCurrentCatalog(fuel: Fuel) {
   return withCatalogLock(fuel, async (tx) => {
-    const [edition] = await tx
-      .select({
-        id: currentEditions.id,
-        day: currentEditions.day,
-        xml: sourceBlobs.compressed,
-      })
-      .from(currentEditions)
-      .innerJoin(editions, eq(editions.id, currentEditions.id))
-      .innerJoin(sourceBlobs, eq(sourceBlobs.sha, editions.xmlSha))
-      .where(eq(currentEditions.fuel, fuel));
+    const edition = await readCurrentEditionXml(tx, fuel);
     if (!edition) return null;
 
-    const parsed = parseOffers(inflateSync(edition.xml), fuel);
-    const byFingerprint = new Map(parsed.offers.map((o) => [o.fingerprint, o]));
+    const parsed = readEditionOffers(edition.xml, fuel);
+    const byFingerprint = new Map<string, ParsedOffer>();
+    for (const group of parsed.offers) {
+      for (const revision of group.revisions) {
+        byFingerprint.set(revision.fingerprint, revision);
+      }
+    }
     const saved = await tx
       .select({
         offerId: presences.offerId,
