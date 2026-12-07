@@ -17,7 +17,11 @@ export async function recheckCatalogs() {
   return Promise.all(fuels.map((fuel) => recheckCatalogEdition(fuel)));
 }
 
-async function failedChecks(day: string, pending: readonly Fuel[], slot: Slot) {
+async function checkCatalogsAndStartReviews(
+  day: string,
+  pending: readonly Fuel[],
+  slot: Slot,
+) {
   const results = await Promise.all(
     pending.map(async (fuel): Promise<CheckResult> => {
       try {
@@ -56,12 +60,16 @@ export async function importDailyCatalog(schedule: CatalogSchedule) {
   let pending: readonly Fuel[] = fuels;
   if (Date.now() < primaryAt) await sleep(new Date(primaryAt));
   if (Date.now() < retryAt) {
-    const failures = await failedChecks(day, pending, "primary");
+    const failures = await checkCatalogsAndStartReviews(
+      day,
+      pending,
+      "primary",
+    );
     if (!failures.length) return { day };
     pending = failures.map((result) => result.fuel);
   }
   if (Date.now() < retryAt) await sleep(new Date(retryAt));
-  const failures = await failedChecks(day, pending, "retry");
+  const failures = await checkCatalogsAndStartReviews(day, pending, "retry");
   if (failures.length) {
     const dates = await lastCatalogDates().catch(() => ({}));
     await notifyIncomplete(day, failures, dates);

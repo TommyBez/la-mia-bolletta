@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { z } from "zod";
+import { ZodError } from "zod";
 import { requireReviewer } from "@/lib/review/auth";
 import { decideReviewCase } from "@/lib/review/repository";
 
@@ -10,11 +10,6 @@ export type DecisionFeedback = {
   message: string;
 } | null;
 
-const identifiers = z.object({
-  id: z.int32().positive(),
-  expectedDecisionId: z.int32().positive().nullable(),
-});
-
 export async function saveDecision(
   id: number,
   expectedDecisionId: number | null,
@@ -22,29 +17,24 @@ export async function saveDecision(
   formData: FormData,
 ): Promise<DecisionFeedback> {
   const reviewer = await requireReviewer();
-  const target = identifiers.safeParse({ id, expectedDecisionId });
-  const action = z
-    .enum(["confirmed", "readmitted"])
-    .safeParse(formData.get("azione"));
-  const reason = z
-    .string()
-    .trim()
-    .min(1)
-    .safeParse(formData.get("motivazione"));
-  if (!target.success || !action.success)
+  let result: Awaited<ReturnType<typeof decideReviewCase>>;
+  try {
+    result = await decideReviewCase({
+      id,
+      expectedDecisionId,
+      action: formData.get("azione"),
+      reason: formData.get("motivazione"),
+      reviewer,
+    });
+  } catch (error) {
+    if (!(error instanceof ZodError)) throw error;
+    if (error.issues.every((issue) => issue.path[0] === "reason"))
+      return {
+        kind: "invalid",
+        message: "Inserisci la motivazione della decisione.",
+      };
     return { kind: "error", message: "La decisione richiesta non è valida." };
-  if (!reason.success)
-    return {
-      kind: "invalid",
-      message: "Inserisci la motivazione della decisione.",
-    };
-
-  const result = await decideReviewCase({
-    ...target.data,
-    action: action.data,
-    reason: reason.data,
-    reviewer,
-  });
+  }
   if (result === "not_found")
     return { kind: "error", message: "Il caso non è più disponibile." };
   revalidatePath(`/interno/revisioni/${id}`);

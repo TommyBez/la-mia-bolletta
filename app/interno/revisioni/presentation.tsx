@@ -1,4 +1,4 @@
-import type { ReviewStatus } from "@/lib/review/repository";
+import type { ReviewStatus } from "@/lib/review/status";
 
 export type ReviewFilter = ReviewStatus | "all";
 

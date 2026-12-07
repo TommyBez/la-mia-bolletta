@@ -19,6 +19,8 @@ import {
 
 import { fuels } from "../importer/fuel";
 import { catalogSlots } from "../importer/slot";
+import { type ReviewStatus, reviewActions } from "../review/status";
+import { blocksCatalogOffer } from "./review-cases";
 
 export const fuelType = pgEnum("catalog_fuel", fuels);
 export const slotType = pgEnum("catalog_slot", catalogSlots);
@@ -204,10 +206,7 @@ export const exclusions = pgTable(
   ],
 );
 
-export const reviewAction = pgEnum("review_action", [
-  "confirmed",
-  "readmitted",
-]);
+export const reviewAction = pgEnum("review_action", reviewActions);
 export const reviewDecisions = pgTable(
   "review_decision",
   {
@@ -233,7 +232,7 @@ export const reviewCases = pgView("review_cases", {
   revisionId: integer("revision_id").notNull(),
   editionId: integer("edition_id").notNull(),
   reasonHash: text("reason_hash").notNull(),
-  status: text("status").$type<"open" | "confirmed" | "readmitted">().notNull(),
+  status: text("status").$type<ReviewStatus>().notNull(),
   lastDecisionId: integer("last_decision_id"),
 }).as(sql`select x.id, x.offer_id, x.revision_id, x.edition_id, x.reason_hash,
           coalesce(d.action::text, 'open') as status, d.id as last_decision_id
@@ -282,7 +281,7 @@ export const currentOffers = pgView("current_offers", {
   state: text("state").notNull(),
 }).as(sql`select e.fuel, e.day, e.id as edition_id, o.id as offer_id, o.vat, o.code,
          case when count(*)=1 then min(p.revision_id) end as revision_id,
-         case when exists(select 1 from review_cases x where x.offer_id=o.id and x.status <> 'readmitted') then 'excluded'
+         case when exists(select 1 from review_cases x where x.offer_id=o.id and ${blocksCatalogOffer(sql`x.status`)}) then 'excluded'
               when count(*)=1 and count(c.revision_id)=1 then 'admitted'
               else 'pending' end as state
          from current_editions e join presence p on p.edition_id=e.id

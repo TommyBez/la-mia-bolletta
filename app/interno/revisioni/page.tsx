@@ -5,6 +5,7 @@ import Form from "next/form";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Button } from "@/components/ui/button";
+import { fuelLabels } from "@/lib/importer/fuel";
 import { requireReviewer } from "@/lib/review/auth";
 import { listReviewCases } from "@/lib/review/repository";
 import {
@@ -47,16 +48,11 @@ async function ReviewResults({ searchParams }: Props) {
       ? (params.stato as ReviewFilter)
       : "open";
   const query = typeof params.q === "string" ? params.q.trim() : "";
-  const requestedPage = Number(params.pagina);
-  const { cases, page, total, pageSize } = await listReviewCases({
+  const { cases, page, total, pages } = await listReviewCases({
     status,
     query,
-    page:
-      Number.isSafeInteger(requestedPage) && requestedPage > 0
-        ? requestedPage
-        : 1,
+    page: Number(params.pagina),
   });
-  const pages = Math.ceil(total / pageSize);
   return (
     <>
       <Form action="/interno/revisioni" className="mb-7 flex items-end gap-2">
@@ -119,8 +115,7 @@ async function ReviewResults({ searchParams }: Props) {
               >
                 <div className="min-w-0">
                   <p className="mb-1 text-xs font-medium text-stone-600">
-                    {item.fuel === "E" ? "Luce" : "Gas"}{" "}
-                    <span aria-hidden="true">·</span>{" "}
+                    {fuelLabels[item.fuel]} <span aria-hidden="true">·</span>{" "}
                     {catalogDate(item.observedDay)}
                   </p>
                   <h2 className="text-base font-semibold leading-snug text-stone-950 group-hover:underline">

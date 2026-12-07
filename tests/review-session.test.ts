@@ -34,11 +34,8 @@ test("a review session expires, detects tampering and binds the configured opera
     sessionReviewer(access, session, now + reviewSessionSeconds * 1000),
     null,
   );
-  const [expiry, mac] = session.split(".");
-  assert.equal(
-    sessionReviewer(access, `${Number(expiry) + 10}.${mac}`, now),
-    null,
-  );
+  const tampered = (session.startsWith("9") ? "8" : "9") + session.slice(1);
+  assert.equal(sessionReviewer(access, tampered, now), null);
   assert.equal(
     sessionReviewer(reviewAccess(token, "Operatore B"), session, now),
     null,

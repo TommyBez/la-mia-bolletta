@@ -4,7 +4,7 @@ import { Field, FieldLabel } from "@ui-sdk/react/field";
 import { Textarea } from "@ui-sdk/react/textarea";
 import { useActionState, useState } from "react";
 import { Button } from "@/components/ui/button";
-import type { ReviewStatus } from "@/lib/review/repository";
+import { canApplyDecision, type ReviewStatus } from "@/lib/review/status";
 import type { DecisionFeedback } from "./actions";
 
 type Props = {
@@ -51,7 +51,7 @@ export function DecisionForm({
         />
       </Field>
       <div className="flex flex-wrap gap-2">
-        {status !== "confirmed" && (
+        {canApplyDecision(status, "confirmed") && (
           <Button
             type="submit"
             name="azione"
@@ -66,7 +66,7 @@ export function DecisionForm({
               : "Conferma esclusione"}
           </Button>
         )}
-        {status !== "readmitted" && (
+        {canApplyDecision(status, "readmitted") && (
           <Button
             type="submit"
             name="azione"

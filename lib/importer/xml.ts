@@ -30,7 +30,7 @@ export function hasMixedContent(node: XmlElement) {
   );
 }
 
-export function signature(node: XmlElement): unknown[] {
+function signature(node: XmlElement): unknown[] {
   const elements = hasMixedContent(node)
     ? node.children
     : [...node.children].sort((a, b) => byName(a.tag, b.tag));

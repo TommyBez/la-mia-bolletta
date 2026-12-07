@@ -7,7 +7,7 @@ import { ArrowLeft, ChevronDown, ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { z } from "zod";
+import { fuelLabels } from "@/lib/importer/fuel";
 import { requireReviewer } from "@/lib/review/auth";
 import { getReviewCase, type ReviewCaseDetail } from "@/lib/review/repository";
 import { catalogDate, ReviewBadge } from "../presentation";
@@ -49,12 +49,7 @@ export default function DetailPage({ params }: Props) {
 
 async function CaseDetails({ params }: Props) {
   await requireReviewer();
-  const id = z
-    .int32()
-    .positive()
-    .safeParse(Number((await params).id));
-  if (!id.success) notFound();
-  const item = await getReviewCase(id.data);
+  const item = await getReviewCase(Number((await params).id));
   if (!item) notFound();
   return (
     <>
@@ -93,7 +88,7 @@ async function CaseDetails({ params }: Props) {
                 <code className="break-all font-mono">{item.path}</code>
               </p>
             )}
-            <OriginalFields item={item} />
+            <OriginalFields sections={item.sections} />
           </section>
           <section
             aria-labelledby="decision-title"
@@ -139,7 +134,7 @@ async function CaseDetails({ params }: Props) {
                   : "Assente dall’ultima edizione"}
               </dd>
               <dt>Fornitura</dt>
-              <dd>{item.fuel === "E" ? "Luce" : "Gas"}</dd>
+              <dd>{fuelLabels[item.fuel]}</dd>
               <dt>P. IVA venditore</dt>
               <dd>{item.vat}</dd>
               <dt>Codice offerta</dt>
@@ -213,8 +208,8 @@ async function CaseDetails({ params }: Props) {
   );
 }
 
-function OriginalFields({ item }: { item: ReviewCaseDetail }) {
-  if (!item.sections.length) return null;
+function OriginalFields({ sections }: Pick<ReviewCaseDetail, "sections">) {
+  if (!sections.length) return null;
   return (
     <Collapsible className="mt-5 border-t border-stone-200 pt-4">
       <CollapsibleTrigger className="group inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-teal-900 underline-offset-2 hover:underline">
@@ -226,7 +221,7 @@ function OriginalFields({ item }: { item: ReviewCaseDetail }) {
         />
       </CollapsibleTrigger>
       <CollapsiblePanel className="mt-4 space-y-4">
-        {item.sections.map((section) => (
+        {sections.map((section) => (
           <div key={section.key}>
             <h3 className="break-all font-mono text-xs font-semibold">
               {section.key}

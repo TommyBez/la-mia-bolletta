@@ -1,5 +1,18 @@
-const hour = 60 * 60 * 1000;
-const cronHourUtc = 22;
+import vercel from "../../vercel.json";
+
+function dailyTickUtcMinutes() {
+  const job = vercel.crons.find(
+    (job) => job.path === "/api/cron/import-catalog",
+  );
+  const tick = job?.schedule.match(/^(\d{1,2}) (\d{1,2}) \* \* \*$/);
+  if (!tick || Number(tick[1]) > 59 || Number(tick[2]) > 23)
+    throw new Error(
+      "Il cron del catalogo deve avere un orario UTC giornaliero.",
+    );
+  return Number(tick[2]) * 60 + Number(tick[1]);
+}
+
+const editionOffsetMs = (24 * 60 - dailyTickUtcMinutes()) * 60_000;
 const rome = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Europe/Rome",
   year: "numeric",
@@ -10,8 +23,7 @@ const rome = new Intl.DateTimeFormat("en-GB", {
   hourCycle: "h23",
 });
 
-// Convert a Rome wall-clock time to an instant using the offset in effect
-// at that time. The offset can differ between the two runs on a DST Sunday.
+// The two import windows can have different UTC offsets on the same DST Sunday.
 function romeInstant(day: string, time: string) {
   const desired = Date.parse(`${day}T${time}:00Z`);
   let guess = desired;
@@ -33,9 +45,8 @@ function romeInstant(day: string, time: string) {
 }
 
 export function scheduleForTick(now: Date) {
-  // The tick at 22:00 UTC belongs to the following edition. A late delivery
-  // after midnight UTC still belongs to that same edition.
-  const day = new Date(now.getTime() + (24 - cronHourUtc) * hour)
+  // The daily tick opens the next edition, including deliveries delayed past midnight.
+  const day = new Date(now.getTime() + editionOffsetMs)
     .toISOString()
     .slice(0, 10);
   return {

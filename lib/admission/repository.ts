@@ -1,18 +1,17 @@
-import { createHash } from "node:crypto";
 import { and, eq, sql } from "drizzle-orm";
 import { getDb } from "../db/client";
 import {
   currentOffers,
-  exclusions,
-  findings,
   noteChecks,
   offers,
   revisions,
   sections,
 } from "../db/schema";
 import { withCatalogLock } from "../importer/catalog-transaction";
+import { storeEditionFindings } from "../importer/edition-findings";
 import type { Fuel } from "../importer/fuel";
-import type { AdmissionResult, AdmissionSection } from "./analyze";
+import type { Section } from "../importer/sections";
+import type { AdmissionResult } from "./analyze";
 
 export async function pendingRevisionIds(
   fuel: Fuel,
@@ -30,7 +29,7 @@ export async function pendingRevisionIds(
 export async function loadCurrentRevision(
   id: number,
   includeReviewed = false,
-): Promise<AdmissionSection[] | null> {
+): Promise<Section[] | null> {
   const rows = await getDb()
     .select({
       key: sections.key,
@@ -90,17 +89,18 @@ export async function saveAdmission(
     });
     if (result.status === "excluded") {
       const { reason, path, evidence } = result;
-      const reasonHash = createHash("sha256")
-        .update(JSON.stringify([path, evidence, reason]))
-        .digest("hex");
-      const source = {
-        editionId: current.editionId,
-        offerId: offer.id,
-        revisionId: id,
-        reasonHash,
-      };
-      await tx.insert(findings).values({ ...source, reason, path, evidence });
-      await tx.insert(exclusions).values(source);
+      await storeEditionFindings(
+        tx,
+        [
+          {
+            editionId: current.editionId,
+            offerId: offer.id,
+            revisionId: id,
+            reasons: [{ reason, path, evidence }],
+          },
+        ],
+        true,
+      );
     }
     return true;
   });

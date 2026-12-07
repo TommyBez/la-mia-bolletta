@@ -1,6 +1,7 @@
 import "server-only";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import {
   openReviewSession,
   reviewAccess,
@@ -24,6 +25,7 @@ function configuredAccess() {
 }
 
 export async function requireReviewer(): Promise<string> {
+  await connection();
   const session = (await cookies()).get(cookieName)?.value;
   const reviewer = sessionReviewer(configuredAccess(), session, Date.now());
   if (!reviewer) redirect("/interno/accesso");

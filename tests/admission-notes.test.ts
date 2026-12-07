@@ -1,18 +1,15 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { analyzeNotes } from "../lib/admission/analyze";
+import type { ExtractedClause } from "../lib/admission/clause-schema";
 import {
-  type AdmissionSection,
-  type ExtractedClause,
-  offerNotes,
+  offerEvidence,
   reviewPurchaseClauses,
   verifyClauses,
 } from "../lib/admission/clauses";
+import type { Section } from "../lib/importer/sections";
 
-function section(
-  key: string,
-  fields: AdmissionSection["fields"],
-): AdmissionSection {
+function section(key: string, fields: Section["fields"]): Section {
   const segments = key.split("/");
   return {
     key,
@@ -54,14 +51,11 @@ test("l’obbligo di acquisto nelle note esclude l’offerta con una citazione v
     comparison: "consistent",
     explanation: "Sottoscrizione contestuale.",
   };
-  const notes = offerNotes(revision);
-  assert.equal(
-    verifyClauses(revision, notes, [clause]).exclusion?.evidence,
-    quote,
-  );
+  const evidence = offerEvidence(revision);
+  assert.equal(verifyClauses(evidence, [clause]).exclusion?.evidence, quote);
   assert.throws(
     () =>
-      verifyClauses(revision, notes, [
+      verifyClauses(evidence, [
         { ...clause, quote: "Installazione obbligatoria di pannelli solari." },
       ]),
     /citazione/i,
@@ -91,11 +85,11 @@ test("la condizione riguarda il singolo sconto anche se un altro sconto ha codic
     comparison: "consistent",
     explanation: "I requisiti corrispondono al codice 03.",
   };
-  const notes = offerNotes(revision);
-  assert.equal(verifyClauses(revision, notes, [clause]).exclusion, undefined);
+  const evidence = offerEvidence(revision);
+  assert.equal(verifyClauses(evidence, [clause]).exclusion, undefined);
   assert.throws(
     () =>
-      verifyClauses(revision, notes, [
+      verifyClauses(evidence, [
         {
           ...clause,
           discountRequirement: {
@@ -107,12 +101,12 @@ test("la condizione riguarda il singolo sconto anche se un altro sconto ha codic
     /Requisito dello sconto privo di riscontro/,
   );
   assert.throws(
-    () => verifyClauses(revision, notes, [{ ...clause, target: "Sconto[1]" }]),
+    () => verifyClauses(evidence, [{ ...clause, target: "Sconto[1]" }]),
     /altro sconto/,
   );
   revision[3].fields.CONDIZIONE_APPLICAZIONE = "00";
   assert.match(
-    verifyClauses(revision, notes, [clause]).exclusion?.reason ?? "",
+    verifyClauses(evidence, [clause]).exclusion?.reason ?? "",
     /incondizionato/,
   );
 });
@@ -140,19 +134,19 @@ test("il requisito di provenienza Illumia non prova l'acquisto di un secondo pro
     discountRequirement: null,
     purchaseProof: null,
   };
-  const notes = offerNotes(revision);
+  const evidence = offerEvidence(revision);
   for (const purchaseProof of [
     null,
     { product: "Energia Lunga Gas", requirement: quote },
     { product: "Manutenzione della Caldaia", requirement: quote },
   ]) {
     assert.throws(
-      () => verifyClauses(revision, notes, [{ ...bad, purchaseProof }]),
+      () => verifyClauses(evidence, [{ ...bad, purchaseProof }]),
       /prova dell'obbligo/,
     );
   }
   const review = await reviewPurchaseClauses(
-    notes,
+    evidence.notes,
     [bad],
     async ([candidate]) => {
       assert.equal(candidate.source, bad.source);
@@ -167,19 +161,16 @@ test("il requisito di provenienza Illumia non prova l'acquisto di un secondo pro
       ];
     },
   );
-  assert.equal(
-    verifyClauses(revision, notes, review.clauses).exclusion,
-    undefined,
-  );
+  assert.equal(verifyClauses(evidence, review.clauses).exclusion, undefined);
   const unproved = await reviewPurchaseClauses(
-    notes,
+    evidence.notes,
     [bad],
     async ([candidate]) => [
       { ...bad, candidateId: candidate.id, purchaseProof: null },
     ],
   );
   assert.throws(
-    () => verifyClauses(revision, notes, unproved.clauses),
+    () => verifyClauses(evidence, unproved.clauses),
     /prova dell'obbligo/,
   );
 });
@@ -203,11 +194,10 @@ test("l’esclusione provata mantiene il passaggio originale e scarta le citazio
     ...proved,
     quote: "Un secondo servizio disattivabile in ogni momento.",
   };
-  const { exclusion, verified } = verifyClauses(
-    revision,
-    offerNotes(revision),
-    [invalid, proved],
-  );
+  const { exclusion, verified } = verifyClauses(offerEvidence(revision), [
+    invalid,
+    proved,
+  ]);
   assert.equal(verified.length, 1);
   assert.equal(verified[0].quote, quote);
   assert.equal(verified[0].purchaseProof?.requirement, quote);
@@ -236,9 +226,9 @@ test("riclassifica un servizio facoltativo e uno addebitato per default con una 
     comparison: "consistent",
     explanation: "L’estrattore identifica un acquisto obbligatorio.",
   }));
-  const notes = offerNotes(revision);
+  const evidence = offerEvidence(revision);
   const review = await reviewPurchaseClauses(
-    notes,
+    evidence.notes,
     clauses,
     async (candidates) => {
       assert.deepEqual(
@@ -266,14 +256,14 @@ test("riclassifica un servizio facoltativo e uno addebitato per default con una 
       ];
     },
   );
-  const result = verifyClauses(revision, notes, review.clauses);
+  const result = verifyClauses(evidence, review.clauses);
   assert.deepEqual(
     result.verified.map((c) => c.kind),
     ["optional", "charge"],
   );
   assert.equal(result.exclusion?.evidence, charged);
   await assert.rejects(
-    () => reviewPurchaseClauses(notes, clauses, async () => []),
+    () => reviewPurchaseClauses(evidence.notes, clauses, async () => []),
     /incompleta/,
   );
 });
@@ -308,9 +298,9 @@ test("Logicard e Stai Sereno sono prodotti obbligatori anche con la prova nel no
       comparison: "consistent",
       explanation: "L'importo è dichiarato nel dettaglio del prodotto.",
     };
-    const notes = offerNotes(revision);
+    const evidence = offerEvidence(revision);
     const review = await reviewPurchaseClauses(
-      notes,
+      evidence.notes,
       [clause],
       async ([candidate]) => [
         {
@@ -322,12 +312,12 @@ test("Logicard e Stai Sereno sono prodotti obbligatori anche con la prova nel no
       ],
     );
     assert.equal(
-      verifyClauses(revision, notes, review.clauses).exclusion?.evidence,
+      verifyClauses(evidence, review.clauses).exclusion?.evidence,
       quote,
     );
     assert.throws(
       () =>
-        verifyClauses(revision, notes, [
+        verifyClauses(evidence, [
           { ...review.clauses[0], target: "ProdottiServiziAggiuntivi[2]" },
         ]),
       /vincolo di acquisto/,
@@ -343,7 +333,7 @@ test("il segnale prodotto di Jev estende la rilettura ai requisiti di accesso Co
   const revision = [
     section("DettaglioOfferta[1]", { DESCRIZIONE: coop, GARANZIE: iren }),
   ];
-  const notes = offerNotes(revision);
+  const evidence = offerEvidence(revision);
   const irenQuote = iren.slice(0, iren.indexOf(".") + 1);
   const base: ExtractedClause = {
     kind: "eligibility",
@@ -360,14 +350,17 @@ test("il segnale prodotto di Jev estende la rilettura ai requisiti di accesso Co
     base,
     { ...base, source: "DettaglioOfferta[1]/GARANZIE", quote: irenQuote },
   ];
-  const skipped = await reviewPurchaseClauses(notes, clauses, async () =>
-    assert.fail(
-      "Un requisito di accesso ordinario non richiede un altro modello.",
-    ),
+  const skipped = await reviewPurchaseClauses(
+    evidence.notes,
+    clauses,
+    async () =>
+      assert.fail(
+        "Un requisito di accesso ordinario non richiede un altro modello.",
+      ),
   );
-  assert.deepEqual(skipped.candidates, []);
+  assert.deepEqual(skipped.decisions, []);
   const reviewed = await reviewPurchaseClauses(
-    notes,
+    evidence.notes,
     clauses,
     async ([a, b]) => {
       assert.equal(a.fieldText, coop);
@@ -396,17 +389,17 @@ test("il segnale prodotto di Jev estende la rilettura ai requisiti di accesso Co
     true,
   );
   assert.equal(
-    verifyClauses(revision, notes, [reviewed.clauses[0]]).exclusion?.evidence,
+    verifyClauses(evidence, [reviewed.clauses[0]]).exclusion?.evidence,
     coop,
   );
   assert.equal(
-    verifyClauses(revision, notes, [reviewed.clauses[1]]).exclusion,
+    verifyClauses(evidence, [reviewed.clauses[1]]).exclusion,
     undefined,
   );
   await assert.rejects(
     () =>
       reviewPurchaseClauses(
-        notes,
+        evidence.notes,
         [base],
         async ([c]) => [{ ...base, candidateId: c.id, quote: iren }],
         true,
@@ -420,7 +413,7 @@ test("il vincolo dual citato nelle condizioni contrattuali conserva il testo ori
     "L'offerta indicata è attivabile esclusivamente in modalità dual, ovvero con la sottoscrizione congiunta delle forniture di energia elettrica e gas naturale. In assenza dell’attivazione di entrambe le forniture, l’offerta non potrà essere applicata.";
   const target = "CondizioniContrattuali[1]";
   const revision = [section(target, { DESCRIZIONE: quote })];
-  const notes = offerNotes(revision);
+  const evidence = offerEvidence(revision);
   const proof = quote.slice(0, quote.indexOf(".") + 1);
   const clause: ExtractedClause = {
     kind: "purchase_for_supply",
@@ -433,20 +426,22 @@ test("il vincolo dual citato nelle condizioni contrattuali conserva il testo ori
     comparison: "consistent",
     explanation: "Sottoscrizione congiunta.",
   };
-  const reviewed = await reviewPurchaseClauses(notes, [clause], async ([c]) => [
-    { ...clause, candidateId: c.id, quote: proof },
-  ]);
+  const reviewed = await reviewPurchaseClauses(
+    evidence.notes,
+    [clause],
+    async ([c]) => [{ ...clause, candidateId: c.id, quote: proof }],
+  );
   assert.equal(
-    verifyClauses(revision, notes, reviewed.clauses).exclusion?.evidence,
+    verifyClauses(evidence, reviewed.clauses).exclusion?.evidence,
     quote,
   );
 });
 
-test("l'obbligo verificato conserva il significato anche se espresso con parole diverse", async () => {
+test("la conferma conserva il testo del venditore e registra soltanto il candidato riesaminato", async () => {
   const quote =
     "La tariffa va di pari passo con il noleggio della batteria: senza l'una non si può avere l'altra.";
   const revision = [section("DettaglioOfferta[1]", { DESCRIZIONE: quote })];
-  const notes = offerNotes(revision);
+  const evidence = offerEvidence(revision);
   const clause: ExtractedClause = {
     kind: "purchase_for_supply",
     object: "batteria",
@@ -459,12 +454,20 @@ test("l'obbligo verificato conserva il significato anche se espresso con parole 
     explanation: "La tariffa è accessibile insieme al noleggio.",
   };
   const reviewed = await reviewPurchaseClauses(
-    notes,
-    [clause],
+    evidence.notes,
+    [{ ...clause, kind: "optional", purchaseProof: null }, clause],
     async ([candidate]) => [{ ...clause, candidateId: candidate.id }],
   );
+  assert.deepEqual(reviewed.decisions, [
+    {
+      source: clause.source,
+      quote,
+      kind: "purchase_for_supply",
+      comparison: "consistent",
+    },
+  ]);
   assert.equal(
-    verifyClauses(revision, notes, reviewed.clauses).exclusion?.evidence,
+    verifyClauses(evidence, reviewed.clauses).exclusion?.evidence,
     quote,
   );
 });
@@ -502,9 +505,9 @@ test("viviplan: lo sconto automatico per sei mesi è compatibile con 00; la domi
       evidence: "domiciliazione diretta con pagamento automatico SDD",
     },
   };
-  const notes = offerNotes(revision);
-  assert.equal(verifyClauses(revision, notes, [temporal]).exclusion, undefined);
-  const { exclusion } = verifyClauses(revision, notes, [temporal, debit]);
+  const evidence = offerEvidence(revision);
+  assert.equal(verifyClauses(evidence, [temporal]).exclusion, undefined);
+  const { exclusion } = verifyClauses(evidence, [temporal, debit]);
   assert.equal(exclusion?.path, "Sconto[4]/DESCRIZIONE");
   assert.match(exclusion?.reason ?? "", /domiciliazione.*codice 01/);
 });
