@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { Section } from "../importer/sections";
+import { compareEconomicDuration } from "./economic-duration";
 
 export type AdmissionSection = Section;
 const freeTextField =
@@ -91,11 +92,26 @@ const clauseSchema = z.object({
       "Spiegazione concisa in italiano del confronto con i campi XML del medesimo oggetto",
     ),
 });
-export const extractionSchema = z.object({ clauses: z.array(clauseSchema) });
-export type ExtractedClause = Omit<
-  z.infer<typeof clauseSchema>,
-  "sourceId" | "targetId"
-> & { source: string; target: string };
+const extractedClauseSchema = z.union([
+  clauseSchema,
+  clauseSchema.extend({
+    kind: z.literal("initial_economic_duration"),
+    months: z
+      .union([z.number().int().positive(), z.literal(-1)])
+      .describe(
+        "Durata iniziale complessiva delle condizioni economiche, in mesi; -1 se esplicitamente indeterminata.",
+      ),
+  }),
+]);
+export const extractionSchema = z.object({
+  clauses: z.array(extractedClauseSchema),
+});
+type WithXmlPaths<T> = T extends { sourceId: number; targetId: number }
+  ? Omit<T, "sourceId" | "targetId"> & { source: string; target: string }
+  : never;
+export type ExtractedClause = WithXmlPaths<
+  z.infer<typeof extractedClauseSchema>
+>;
 
 // Consente differenze tipografiche, restituendo sempre il testo originale del venditore.
 function sourceSpan(text: string, quote: string) {
@@ -129,20 +145,76 @@ function purchaseEvidence(
       product.trim().toLowerCase() === offerName.trim().toLowerCase())
   )
     return null;
-  // Le due prove devono nominare anche l'atto di acquisto/possesso e il legame con l'adesione.
-  const transaction =
-    /\b(?:acquist|acquis|sottoscri|sottoscriz|abbon|attiv|aderi|adesion|possess|possied|titol[ao]r|deten|detien|abbina|congiunt|dotat|install|nolegg|nolegi|stipul)\p{L}*/iu;
-  const required =
-    /\b(?:riservat|esclusiv|obblig|necessar|richie|richiesto|contestual|congiunt|abbin|unitamente|subordinat|condizion|requisit|debb|deve|devono|solo|soltanto|già|previa|previo)\p{L}*|\bper (?:chi|coloro|i clienti che|aderire)\b/iu;
-  const optional =
-    /\b(?:opzional|facoltativ)\p{L}*|\bsu (?:esplicita )?richiesta\b|\bnon (?:è |e['’] )?(?:obbligatori|necessari)\p{L}*/iu;
-  if (
-    !transaction.test(obligation) ||
-    !required.test(obligation) ||
-    optional.test(obligation)
-  )
-    return null;
   return { product, requirement: obligation };
+}
+
+export const purchaseReviewSchema = z.object({
+  reviews: z.array(
+    clauseSchema.omit({ sourceId: true }).extend({
+      candidateId: z.number().int(),
+    }),
+  ),
+});
+
+type PurchaseCandidate = {
+  id: number;
+  source: string;
+  quote: string;
+  fieldText: string;
+};
+type ReviewedPurchase = Omit<
+  z.infer<typeof purchaseReviewSchema>["reviews"][number],
+  "targetId"
+> & { target: string };
+
+function additionalProduct(key: string) {
+  return key.startsWith("ProdottiServiziAggiuntivi[");
+}
+
+export async function reviewPurchaseClauses(
+  notes: Record<string, string>,
+  clauses: ExtractedClause[],
+  classify: (candidates: PurchaseCandidate[]) => Promise<ReviewedPurchase[]>,
+  productFlagged = false,
+) {
+  const candidates: PurchaseCandidate[] = [];
+  for (const [id, clause] of clauses.entries()) {
+    const productCharge =
+      clause.kind === "charge" &&
+      (additionalProduct(clause.source) || additionalProduct(clause.target));
+    const possibleProductRequirement =
+      clause.kind === "eligibility" && productFlagged;
+    if (
+      clause.kind !== "purchase_for_supply" &&
+      !productCharge &&
+      !possibleProductRequirement
+    )
+      continue;
+    const source = Object.hasOwn(notes, clause.source) && notes[clause.source];
+    const quote = source && sourceSpan(source, clause.quote);
+    if (quote)
+      candidates.push({ id, source: clause.source, quote, fieldText: source });
+  }
+  if (!candidates.length) return { clauses, candidates };
+  const reviewed = await classify(candidates);
+  const byId = new Map(reviewed.map((review) => [review.candidateId, review]));
+  const result = clauses.slice();
+  if (reviewed.length !== candidates.length)
+    throw new Error("Conferma degli acquisti incompleta.");
+  for (const { id, source, quote, fieldText } of candidates) {
+    const review = byId.get(id);
+    if (!review) throw new Error("Conferma degli acquisti incompleta.");
+    const { candidateId: _, quote: reviewedQuote, ...clause } = review;
+    const evidence = sourceSpan(quote, reviewedQuote)
+      ? quote
+      : sourceSpan(fieldText, reviewedQuote);
+    if (!evidence || !sourceSpan(evidence, quote))
+      throw new Error(
+        `La citazione confermata deve contenere il passaggio originale dello stesso campo (${source}).`,
+      );
+    result[id] = { ...clause, source, quote: evidence };
+  }
+  return { clauses: result, candidates };
 }
 
 function verifyClause(
@@ -174,10 +246,49 @@ function verifyClause(
       "La citazione della condizione appartiene a un altro sconto.",
     );
 
+  if (clause.kind === "initial_economic_duration") {
+    const detail = sections.find(
+      (section) => section.path === "DettaglioOfferta",
+    );
+    if (!detail || clause.target !== detail.key)
+      throw new Error(
+        "La durata delle condizioni economiche deve riferirsi al dettaglio dell'offerta.",
+      );
+    const reason = compareEconomicDuration(detail.fields.DURATA, clause.months);
+    const comparison: ExtractedClause["comparison"] = reason
+      ? "conflict"
+      : "consistent";
+    return {
+      clause: {
+        ...clause,
+        quote,
+        comparison,
+        explanation:
+          reason ??
+          "La durata iniziale dichiarata coincide con il campo DURATA.",
+        discountRequirement: null,
+        purchaseProof: null,
+      },
+      reason,
+    };
+  }
+
   let reason: string | undefined;
   let purchaseProof: ExtractedClause["purchaseProof"] = null;
   let discountRequirement: ExtractedClause["discountRequirement"] = null;
   if (clause.kind === "purchase_for_supply") {
+    const citesTarget =
+      clause.source === clause.target ||
+      clause.source.startsWith(`${clause.target}/`);
+    if (
+      !citesTarget &&
+      !sections.some(
+        (s) => s.key === clause.target && s.path === "DettaglioOfferta",
+      )
+    )
+      throw new Error(
+        "Il vincolo di acquisto deve riferirsi all’adesione alla fornitura.",
+      );
     purchaseProof = purchaseEvidence(sections, quote, clause.purchaseProof);
     if (!purchaseProof)
       throw new Error(
@@ -190,11 +301,7 @@ function verifyClause(
   ) {
     const { kind } = clause.discountRequirement;
     const evidence = sourceSpan(quote, clause.discountRequirement.evidence);
-    if (
-      !evidence ||
-      (kind === "direct_debit" &&
-        !/domiciliazion|addebito diretto|\b(?:sdd|rid)\b/iu.test(evidence))
-    )
+    if (!evidence)
       throw new Error(
         `Requisito dello sconto privo di riscontro (${clause.source}).`,
       );

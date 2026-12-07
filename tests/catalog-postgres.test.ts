@@ -134,7 +134,7 @@ test(
       assert.deepEqual(changes.changed, [identity("B")]);
       assert.equal(changes.previous_day, day1);
       const audit = {
-        version: "notes-v4",
+        version: "notes-v6",
         screen: null,
         extraction: null,
       } as const;
@@ -341,7 +341,7 @@ test(
       );
       assert.equal((await getReviewCase(second.id))?.currentState, "pending");
       const audit = {
-        version: "notes-v4",
+        version: "notes-v6",
         screen: null,
         extraction: null,
       } as const;

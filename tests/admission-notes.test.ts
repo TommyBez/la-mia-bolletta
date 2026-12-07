@@ -5,6 +5,7 @@ import {
   type AdmissionSection,
   type ExtractedClause,
   offerNotes,
+  reviewPurchaseClauses,
   verifyClauses,
 } from "../lib/admission/clauses";
 
@@ -68,7 +69,8 @@ test("l’obbligo di acquisto nelle note esclude l’offerta con una citazione v
 });
 
 test("la condizione riguarda il singolo sconto anche se un altro sconto ha codice 00", () => {
-  const quote = "Solo con fattura elettronica e domiciliazione bancaria.";
+  const quote =
+    "Per chi riceve la fattura elettronica e paga con addebito automatico.";
   const revision = [
     section("Sconto[1]", { NOME: "Benvenuto" }),
     section("Sconto[1]/Condizione[1]", { CONDIZIONE_APPLICAZIONE: "00" }),
@@ -78,7 +80,7 @@ test("la condizione riguarda il singolo sconto anche se un altro sconto ha codic
   const clause: ExtractedClause = {
     discountRequirement: {
       kind: "direct_debit",
-      evidence: "domiciliazione bancaria",
+      evidence: "paga con addebito automatico",
     },
     purchaseProof: null,
     kind: "discount_condition",
@@ -92,6 +94,19 @@ test("la condizione riguarda il singolo sconto anche se un altro sconto ha codic
   const notes = offerNotes(revision);
   assert.equal(verifyClauses(revision, notes, [clause]).exclusion, undefined);
   assert.throws(
+    () =>
+      verifyClauses(revision, notes, [
+        {
+          ...clause,
+          discountRequirement: {
+            kind: "direct_debit",
+            evidence: "pagamento con SDD",
+          },
+        },
+      ]),
+    /Requisito dello sconto privo di riscontro/,
+  );
+  assert.throws(
     () => verifyClauses(revision, notes, [{ ...clause, target: "Sconto[1]" }]),
     /altro sconto/,
   );
@@ -102,7 +117,7 @@ test("la condizione riguarda il singolo sconto anche se un altro sconto ha codic
   );
 });
 
-test("il requisito di provenienza Illumia non prova l'acquisto di un secondo prodotto", () => {
+test("il requisito di provenienza Illumia non prova l'acquisto di un secondo prodotto", async () => {
   const quote = "Offerta riservata ai clienti provenienti da altro fornitore";
   const revision = [
     section("DettaglioOfferta[1]", { NOME_OFFERTA: "Energia Lunga Gas" }),
@@ -129,7 +144,6 @@ test("il requisito di provenienza Illumia non prova l'acquisto di un secondo pro
   for (const purchaseProof of [
     null,
     { product: "Energia Lunga Gas", requirement: quote },
-    { product: "altro fornitore", requirement: quote },
     { product: "Manutenzione della Caldaia", requirement: quote },
   ]) {
     assert.throws(
@@ -137,9 +151,36 @@ test("il requisito di provenienza Illumia non prova l'acquisto di un secondo pro
       /prova dell'obbligo/,
     );
   }
+  const review = await reviewPurchaseClauses(
+    notes,
+    [bad],
+    async ([candidate]) => {
+      assert.equal(candidate.source, bad.source);
+      assert.equal(candidate.quote, quote);
+      return [
+        {
+          ...bad,
+          candidateId: candidate.id,
+          kind: "eligibility",
+          purchaseProof: null,
+        },
+      ];
+    },
+  );
   assert.equal(
-    verifyClauses(revision, notes, [{ ...bad, kind: "eligibility" }]).exclusion,
+    verifyClauses(revision, notes, review.clauses).exclusion,
     undefined,
+  );
+  const unproved = await reviewPurchaseClauses(
+    notes,
+    [bad],
+    async ([candidate]) => [
+      { ...bad, candidateId: candidate.id, purchaseProof: null },
+    ],
+  );
+  assert.throws(
+    () => verifyClauses(revision, notes, unproved.clauses),
+    /prova dell'obbligo/,
   );
 });
 
@@ -173,39 +214,259 @@ test("l’esclusione provata mantiene il passaggio originale e scarta le citazio
   assert.equal(exclusion?.evidence, quote);
 });
 
-test("un servizio facoltativo e il semplice acquisto della stessa offerta non provano il vincolo", () => {
-  for (const [quote, product] of [
+test("riclassifica un servizio facoltativo e uno addebitato per default con una verifica per offerta", async () => {
+  const optional =
+    "Il cliente può scegliere separatamente il servizio di manutenzione.";
+  const charged =
+    "Il servizio di assistenza costa 6 euro al mese dalla sottoscrizione fino alla disdetta.";
+  const revision = [
+    section("DettaglioOfferta[1]", { DESCRIZIONE: `${optional} ${charged}` }),
+  ];
+  const clauses: ExtractedClause[] = [
+    [optional, "manutenzione"],
+    [charged, "assistenza"],
+  ].map(([quote, product]) => ({
+    kind: "purchase_for_supply",
+    object: product,
+    source: "DettaglioOfferta[1]/DESCRIZIONE",
+    target: "DettaglioOfferta[1]",
+    quote,
+    discountRequirement: null,
+    purchaseProof: { product, requirement: quote },
+    comparison: "consistent",
+    explanation: "L’estrattore identifica un acquisto obbligatorio.",
+  }));
+  const notes = offerNotes(revision);
+  const review = await reviewPurchaseClauses(
+    notes,
+    clauses,
+    async (candidates) => {
+      assert.deepEqual(
+        candidates.map((c) => c.quote),
+        [optional, charged],
+      );
+      return [
+        {
+          ...clauses[1],
+          candidateId: 1,
+          kind: "charge",
+          purchaseProof: null,
+          comparison: "conflict",
+          explanation:
+            "Il servizio è addebitato per default e il suo costo manca dall'XML.",
+        },
+        {
+          ...clauses[0],
+          candidateId: 0,
+          kind: "optional",
+          purchaseProof: null,
+          comparison: "consistent",
+          explanation: "Il cliente sceglie separatamente.",
+        },
+      ];
+    },
+  );
+  const result = verifyClauses(revision, notes, review.clauses);
+  assert.deepEqual(
+    result.verified.map((c) => c.kind),
+    ["optional", "charge"],
+  );
+  assert.equal(result.exclusion?.evidence, charged);
+  await assert.rejects(
+    () => reviewPurchaseClauses(notes, clauses, async () => []),
+    /incompleta/,
+  );
+});
+
+test("Logicard e Stai Sereno sono prodotti obbligatori anche con la prova nel nodo del prodotto", async () => {
+  const productKey = "ProdottiServiziAggiuntivi[1]";
+  for (const [product, kind, quote] of [
     [
-      "Per aderire a Energia Lunga Gas è possibile scegliere un servizio opzionale di manutenzione.",
-      "manutenzione",
+      "Logicard Casa",
+      "purchase_for_supply",
+      "Sottoscrivendo la proposta di contratto con Nexicom Spa nel mercato libero, Lei aderisce alla promozione Nexicom Logicard Casa: con soli 168,00 €/anno oltre IVA per ciascuna utenza attivata, pagabili in bolletta a 14,00 €/mese oltre IVA, acquisterà la Logicard Casa",
     ],
     [
-      "Per aderire occorre sottoscrivere Energia Lunga Gas.",
-      "Energia Lunga Gas",
+      "Stai Sereno LUCE",
+      "charge",
+      "L'offerta include un servizio di assistenza ai locali (non opzionale) della durata di 12 mesi, denominato Stai Sereno LUCE, del valore di EUR 29,88/anno, addebitato in bolletta in 12 rate mensili di EUR 2,49 cadauna.",
     ],
-  ]) {
+  ] as const) {
     const revision = [
-      section("DettaglioOfferta[1]", {
-        NOME_OFFERTA: "Energia Lunga Gas",
-        DESCRIZIONE: quote,
-      }),
+      section("DettaglioOfferta[1]", {}),
+      section(productKey, { NOME: product, DETTAGLIO: quote }),
+      section("ProdottiServiziAggiuntivi[2]", { NOME: "Altro servizio" }),
     ];
     const clause: ExtractedClause = {
-      kind: "purchase_for_supply",
+      kind,
       object: product,
-      source: "DettaglioOfferta[1]/DESCRIZIONE",
-      target: "DettaglioOfferta[1]",
       quote,
+      source: `${productKey}/DETTAGLIO`,
+      target: productKey,
       discountRequirement: null,
-      purchaseProof: { product, requirement: quote },
+      purchaseProof: null,
       comparison: "consistent",
-      explanation: "L'estrattore sostiene che l'adesione comporti un acquisto.",
+      explanation: "L'importo è dichiarato nel dettaglio del prodotto.",
     };
+    const notes = offerNotes(revision);
+    const review = await reviewPurchaseClauses(
+      notes,
+      [clause],
+      async ([candidate]) => [
+        {
+          ...clause,
+          candidateId: candidate.id,
+          kind: "purchase_for_supply",
+          purchaseProof: { product, requirement: candidate.quote },
+        },
+      ],
+    );
+    assert.equal(
+      verifyClauses(revision, notes, review.clauses).exclusion?.evidence,
+      quote,
+    );
     assert.throws(
-      () => verifyClauses(revision, offerNotes(revision), [clause]),
-      /prova dell'obbligo/,
+      () =>
+        verifyClauses(revision, notes, [
+          { ...review.clauses[0], target: "ProdottiServiziAggiuntivi[2]" },
+        ]),
+      /vincolo di acquisto/,
     );
   }
+});
+
+test("il segnale prodotto di Jev estende la rilettura ai requisiti di accesso Coop e Iren", async () => {
+  const coop =
+    "L'offerta  è dedicata al Cliente finale domestico titolare di un Punto di Prelievo in bassa tensione per Uso Domestico anche Socio Coop Alleanza 3.0 e titolare del libretto nominativo di prestito sociale che scelga come modalità di pagamento la Cessione del credito a Coop Alleanza 3.0 e contestualmente anche la periodicità di fatturazione mensile.";
+  const iren =
+    "La presente offerta richiede l’obbligatorietà del pagamento tramite domiciliazione bancaria e l’adesione al servizio Bolletta Facile. Iren Mercato provvederà ad inviare una e-mail all’indirizzo di posta elettronica indicato ogni qualvolta verrà emessa una fattura a carico del Cliente.";
+  const revision = [
+    section("DettaglioOfferta[1]", { DESCRIZIONE: coop, GARANZIE: iren }),
+  ];
+  const notes = offerNotes(revision);
+  const irenQuote = iren.slice(0, iren.indexOf(".") + 1);
+  const base: ExtractedClause = {
+    kind: "eligibility",
+    source: "DettaglioOfferta[1]/DESCRIZIONE",
+    target: "DettaglioOfferta[1]",
+    quote: "anche Socio Coop Alleanza 3.0",
+    object: "Requisiti di accesso",
+    discountRequirement: null,
+    purchaseProof: null,
+    comparison: "consistent",
+    explanation: "È richiesto lo status di socio.",
+  };
+  const clauses = [
+    base,
+    { ...base, source: "DettaglioOfferta[1]/GARANZIE", quote: irenQuote },
+  ];
+  const skipped = await reviewPurchaseClauses(notes, clauses, async () =>
+    assert.fail(
+      "Un requisito di accesso ordinario non richiede un altro modello.",
+    ),
+  );
+  assert.deepEqual(skipped.candidates, []);
+  const reviewed = await reviewPurchaseClauses(
+    notes,
+    clauses,
+    async ([a, b]) => {
+      assert.equal(a.fieldText, coop);
+      assert.equal(b.fieldText, iren);
+      return [
+        {
+          ...base,
+          candidateId: a.id,
+          kind: "purchase_for_supply",
+          quote: coop,
+          purchaseProof: {
+            product: "libretto nominativo di prestito sociale",
+            requirement: coop,
+          },
+        },
+        {
+          ...base,
+          candidateId: b.id,
+          kind: "eligibility",
+          quote: iren,
+          explanation:
+            "Il servizio consente di ricevere le fatture della stessa fornitura.",
+        },
+      ];
+    },
+    true,
+  );
+  assert.equal(
+    verifyClauses(revision, notes, [reviewed.clauses[0]]).exclusion?.evidence,
+    coop,
+  );
+  assert.equal(
+    verifyClauses(revision, notes, [reviewed.clauses[1]]).exclusion,
+    undefined,
+  );
+  await assert.rejects(
+    () =>
+      reviewPurchaseClauses(
+        notes,
+        [base],
+        async ([c]) => [{ ...base, candidateId: c.id, quote: iren }],
+        true,
+      ),
+    /stesso campo/,
+  );
+});
+
+test("il vincolo dual citato nelle condizioni contrattuali conserva il testo originale se la conferma lo accorcia", async () => {
+  const quote =
+    "L'offerta indicata è attivabile esclusivamente in modalità dual, ovvero con la sottoscrizione congiunta delle forniture di energia elettrica e gas naturale. In assenza dell’attivazione di entrambe le forniture, l’offerta non potrà essere applicata.";
+  const target = "CondizioniContrattuali[1]";
+  const revision = [section(target, { DESCRIZIONE: quote })];
+  const notes = offerNotes(revision);
+  const proof = quote.slice(0, quote.indexOf(".") + 1);
+  const clause: ExtractedClause = {
+    kind: "purchase_for_supply",
+    source: `${target}/DESCRIZIONE`,
+    target,
+    quote,
+    object: "energia elettrica",
+    discountRequirement: null,
+    purchaseProof: { product: "energia elettrica", requirement: proof },
+    comparison: "consistent",
+    explanation: "Sottoscrizione congiunta.",
+  };
+  const reviewed = await reviewPurchaseClauses(notes, [clause], async ([c]) => [
+    { ...clause, candidateId: c.id, quote: proof },
+  ]);
+  assert.equal(
+    verifyClauses(revision, notes, reviewed.clauses).exclusion?.evidence,
+    quote,
+  );
+});
+
+test("l'obbligo verificato conserva il significato anche se espresso con parole diverse", async () => {
+  const quote =
+    "La tariffa va di pari passo con il noleggio della batteria: senza l'una non si può avere l'altra.";
+  const revision = [section("DettaglioOfferta[1]", { DESCRIZIONE: quote })];
+  const notes = offerNotes(revision);
+  const clause: ExtractedClause = {
+    kind: "purchase_for_supply",
+    object: "batteria",
+    source: "DettaglioOfferta[1]/DESCRIZIONE",
+    target: "DettaglioOfferta[1]",
+    quote,
+    discountRequirement: null,
+    purchaseProof: { product: "batteria", requirement: quote },
+    comparison: "consistent",
+    explanation: "La tariffa è accessibile insieme al noleggio.",
+  };
+  const reviewed = await reviewPurchaseClauses(
+    notes,
+    [clause],
+    async ([candidate]) => [{ ...clause, candidateId: candidate.id }],
+  );
+  assert.equal(
+    verifyClauses(revision, notes, reviewed.clauses).exclusion?.evidence,
+    quote,
+  );
 });
 
 test("viviplan: lo sconto automatico per sei mesi è compatibile con 00; la domiciliazione è incompatibile con 01", () => {
