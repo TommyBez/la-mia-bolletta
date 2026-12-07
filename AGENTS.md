@@ -21,3 +21,11 @@ Use the five canonical triage labels defined in `docs/agents/triage-labels.md`.
 ### Domain docs
 
 This app has one domain context. Before exploring a feature, read `docs/agents/domain.md`.
+
+## Product decisions and verification
+
+Use the agreed product behavior in the issue and the project decisions to resolve implementation questions autonomously. If an open choice changes which offers a customer sees or how they rank, bring the owner one concrete example, the recommended outcome and its consequence.
+
+For seller notes, use AI to interpret what the seller requires. Use deterministic checks to locate the quoted passage in the original XML, identify the offer or discount it belongs to, and compare structured codes and amounts. Do not use a keyword list to confirm or overrule the meaning of the seller's words.
+
+When changing an admission or ranking rule, verify the expected outcome on a real offer and a nearby case that should give a different result. For language-sensitive rules, also check that equivalent wording preserves the outcome. When a rule fails, inspect the rest of the import path for the same assumption. Report the customer impact, the evidence and where the check ran.

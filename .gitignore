@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local import archives and Workflow development state
+/data/
+/.workflow-data/
+__pycache__/
+/.swc
