@@ -38,6 +38,12 @@ pnpm catalogo diff --date 2026-12-03 --fuel E
 pnpm catalogo exclusions --fuel G
 ```
 
+Dopo una modifica ai controlli strutturati, il workflow `recheckCatalogs` li riapplica agli XML archiviati dei due cataloghi correnti nell’ambiente del deployment. Registra i nuovi motivi di esclusione e conserva le decisioni manuali già prese per lo stesso motivo e la stessa revisione. Per avviarlo in Preview:
+
+```sh
+pnpm exec workflow start recheckCatalogs -b vercel -e preview --deployment <id-deployment-preview>
+```
+
 Ogni edizione conserva i file compressi con URL e SHA-256, i parametri e le presenze delle offerte. Le sezioni ripetute della revisione mantengono il riferimento al padre. Zod valida identità, perimetro, campi commerciali e parametri. Un file illeggibile lascia corrente l’ultima edizione completa della fornitura. Un prezzo ambiguo o illeggibile con identità valida produce un’esclusione per la singola offerta. Un reimport identico aggiorna il registro dei tentativi.
 
 `diff` confronta l’edizione richiesta con la data precedente più vicina e restituisce P.IVA e codice di ogni offerta entrata, uscita o modificata. Un recupero storico conserva l’edizione corrente.

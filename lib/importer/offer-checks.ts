@@ -1,7 +1,7 @@
 import Decimal from "decimal.js";
 import { z } from "zod";
 import type { Fuel } from "./fuel";
-import { children, signature, value, type XmlElement } from "./xml";
+import { children, value, type XmlElement } from "./xml";
 
 const commercialSchema = z.object({
   NOME_OFFERTA: z.string().trim().min(1),
@@ -28,6 +28,26 @@ const validityDate = z
   .pipe(z.iso.datetime({ precision: 0 }));
 
 type Tier = { position: number; low: Decimal; high: Decimal; price: Decimal };
+
+function priceGroup(row: XmlElement, unit: string) {
+  const periods = children(row, "PeriodoValidita").map((period) =>
+    JSON.stringify([
+      value(period, "DURATA"),
+      value(period, "VALIDO_FINO"),
+      children(period, "MESE_VALIDITA")
+        .map((month) => month.text.trim())
+        .sort(),
+    ]),
+  );
+  return JSON.stringify([
+    unit,
+    value(row, "FASCIA_COMPONENTE"),
+    value(row, "TIPO_PREZZO"),
+    value(row, "TIPOLOGIA"),
+    periods.sort(),
+  ]);
+}
+
 function checkPrices(
   owner: XmlElement,
   tag: "IntervalloPrezzi" | "PrezziSconto",
@@ -38,6 +58,10 @@ function checkPrices(
   const rows = children(owner, tag);
   if (!rows.length) reasons.add(`${path}/${tag} mancante`);
   const tiers = new Map<string, Tier[]>();
+  const ordinaryPrices = new Map<
+    string,
+    { position: number; price: Decimal }
+  >();
   const discount = tag === "PrezziSconto";
   const allowedUnits =
     fuel === "E" ? ["01", "02", "03", "05"] : ["01", "04", "05"];
@@ -56,8 +80,17 @@ function checkPrices(
       reasons.add(`${where}/UNITA_MISURA assente o incompatibile: ${unit}`);
     const from = value(row, discount ? "VALIDO_DA" : "CONSUMO_DA");
     const to = value(row, discount ? "VALIDO_FINO" : "CONSUMO_A");
-    // The ordinary price covers gaps in explicit tiers; it is not itself a tier.
-    if (from === undefined && to === undefined) continue;
+    const group = priceGroup(row, unit);
+    if (from === undefined && to === undefined) {
+      if (discount || !price) continue;
+      const prior = ordinaryPrices.get(group);
+      if (!prior) ordinaryPrices.set(group, { position, price });
+      else if (!price.eq(prior.price))
+        reasons.add(
+          `${path}/${tag}[${prior.position}] e [${position}]: prezzi ordinari incompatibili ${prior.price} e ${price} (UNITA_MISURA=${unit})`,
+        );
+      continue;
+    }
     const low = from === undefined ? new Decimal(0) : decimal(from);
     const high = to === undefined ? new Decimal(Infinity) : decimal(to);
     if (!low || !high || low.lt(0) || low.gt(high)) {
@@ -65,13 +98,6 @@ function checkPrices(
       continue;
     }
     if (!price) continue;
-    const group = JSON.stringify([
-      unit,
-      value(row, "FASCIA_COMPONENTE"),
-      value(row, "TIPO_PREZZO"),
-      value(row, "TIPOLOGIA"),
-      children(row, "PeriodoValidita").map(signature),
-    ]);
     const prior = tiers.get(group) ?? [];
     for (const tier of prior) {
       if (low.lte(tier.high) && high.gte(tier.low) && !price.eq(tier.price)) {
@@ -208,10 +234,11 @@ export function readCommercialTerms(
   const reasons = new Set<string>();
   const name = value(detail, "NOME_OFFERTA");
   const priceType = value(detail, "TIPO_OFFERTA");
+  const standalone = value(detail, "OFFERTA_SINGOLA");
   const header = commercialSchema.safeParse({
     NOME_OFFERTA: name,
     TIPO_OFFERTA: priceType,
-    OFFERTA_SINGOLA: value(detail, "OFFERTA_SINGOLA"),
+    OFFERTA_SINGOLA: standalone,
     TIPOLOGIA_ATT_CONTR: children(detail, "TIPOLOGIA_ATT_CONTR").map((e) =>
       e.text.trim(),
     ),
@@ -222,6 +249,10 @@ export function readCommercialTerms(
         `DettaglioOfferta/${issue.path.join("/")}: valore assente o non valido`,
       );
     }
+  if (standalone === "NO")
+    reasons.add(
+      "DettaglioOfferta/OFFERTA_SINGOLA=NO: offerta sottoscrivibile solo in abbinamento con l’altra fornitura",
+    );
   checkValidity(offer, reasons);
   const indices = checkIndices(offer, priceType, reasons);
   checkSupplyLimits(offer, reasons);

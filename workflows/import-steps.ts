@@ -2,11 +2,17 @@ import { catalogDates } from "@/lib/importer/catalog-queries";
 import { importErrorDetail } from "@/lib/importer/error";
 import type { Fuel } from "@/lib/importer/fuel";
 import { claimSlot } from "@/lib/importer/import-slots";
+import { recheckCurrentCatalog } from "@/lib/importer/recheck";
 import { runCatalogImport } from "@/lib/importer/run-import";
 import type { Slot } from "@/lib/importer/slot";
 import { type CatalogFailure, sendIncompleteAlert } from "./catalog-alert";
 
 export type CheckResult = { fuel: Fuel; error: null } | CatalogFailure;
+
+export async function recheckCatalogEdition(fuel: Fuel) {
+  "use step";
+  return recheckCurrentCatalog(fuel);
+}
 
 export async function checkCatalog(
   day: string,

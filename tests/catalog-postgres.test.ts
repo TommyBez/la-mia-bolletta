@@ -18,6 +18,7 @@ import {
   catalogStatus,
 } from "../lib/importer/catalog-queries";
 import { claimSlot } from "../lib/importer/import-slots";
+import { recheckCurrentCatalog } from "../lib/importer/recheck";
 import { runCatalogImport } from "../lib/importer/run-import";
 import {
   decideReviewCase,
@@ -30,19 +31,34 @@ type TestOffer = {
   code: string;
   name?: string;
   price?: string;
+  secondPrice?: string;
+  standalone?: "SI" | "NO";
   conflicting?: boolean;
 };
 
 function files(offers: TestOffer[]) {
   const rows = offers
     .map(
-      ({ code, name, price, conflicting }) => `<offerta>
+      ({
+        code,
+        name,
+        price,
+        secondPrice,
+        standalone,
+        conflicting,
+      }) => `<offerta>
     <IdentificativiOfferta><PIVA_UTENTE>01234567890</PIVA_UTENTE><COD_OFFERTA>${code}</COD_OFFERTA></IdentificativiOfferta>
     <DettaglioOfferta><NOME_OFFERTA>${name ?? code}</NOME_OFFERTA><TIPO_CLIENTE>01</TIPO_CLIENTE><TIPO_MERCATO>01</TIPO_MERCATO>
-    <OFFERTA_SINGOLA>SI</OFFERTA_SINGOLA><TIPO_OFFERTA>01</TIPO_OFFERTA><TIPOLOGIA_ATT_CONTR>01</TIPOLOGIA_ATT_CONTR></DettaglioOfferta>
+    <OFFERTA_SINGOLA>${standalone ?? "SI"}</OFFERTA_SINGOLA><TIPO_OFFERTA>01</TIPO_OFFERTA><TIPOLOGIA_ATT_CONTR>01</TIPOLOGIA_ATT_CONTR></DettaglioOfferta>
     <ValiditaOfferta><DATA_INIZIO>01/12/2026_00:00:00</DATA_INIZIO><DATA_FINE>31/12/2026_23:59:59</DATA_FINE></ValiditaOfferta>
     ${conflicting ? "<RiferimentiPrezzoEnergia><IDX_PREZZO_ENERGIA>12</IDX_PREZZO_ENERGIA></RiferimentiPrezzoEnergia>" : ""}
-    <ComponenteImpresa><IntervalloPrezzi><PREZZO>${price ?? "0.210000"}</PREZZO><UNITA_MISURA>03</UNITA_MISURA></IntervalloPrezzi></ComponenteImpresa>
+    <ComponenteImpresa>${[price ?? "0.210000", secondPrice]
+      .filter((p) => p !== undefined)
+      .map(
+        (p) =>
+          `<IntervalloPrezzi><PREZZO>${p}</PREZZO><UNITA_MISURA>03</UNITA_MISURA></IntervalloPrezzi>`,
+      )
+      .join("")}</ComponenteImpresa>
   </offerta>`,
     )
     .join("");
@@ -412,6 +428,83 @@ test(
       assert.equal(page1.cases.length, page1.pageSize);
       assert.equal(page2.cases.length, 1);
       assert.ok(!page1.cases.some((c) => c.id === page2.cases[0].id));
+    }),
+);
+
+test(
+  "PostgreSQL: il ricontrollo strutturato recupera solo le offerte correnti e conserva la riammissione",
+  { skip: !adminUrl },
+  () =>
+    withTestDatabase(async (connection) => {
+      await migrate(drizzle(connection), { migrationsFolder: "./drizzle" });
+      const current = files([
+        { code: "DUAL", standalone: "NO" },
+        { code: "PREZZI", secondPrice: "0.32" },
+        { code: "VALIDA" },
+      ]);
+      const day = "2026-12-04";
+      const { edition_id } = await importCatalog(day, "E", current);
+      await importCatalog(
+        "2026-12-03",
+        "E",
+        files([{ code: "VALIDA", standalone: "NO" }]),
+      );
+
+      // Simula le ammissioni registrate prima dell'introduzione dei due controlli.
+      await connection.query("delete from exclusion where edition_id=$1", [
+        edition_id,
+      ]);
+      await connection.query("delete from finding where edition_id=$1", [
+        edition_id,
+      ]);
+      await connection.query(`insert into revision_note_check (revision_id,outcome,audit)
+        select revision_id,'admitted','{"version":"notes-v4"}'::jsonb from current_offers`);
+
+      assert.deepEqual(await recheckCurrentCatalog("E"), {
+        fuel: "E",
+        day,
+        edition_id,
+        findingsAdded: 2,
+        exclusionsAdded: 2,
+      });
+      const states = () =>
+        connection
+          .query<{ code: string; state: string }>(
+            "select code,state from current_offers order by code",
+          )
+          .then(({ rows }) => rows);
+      assert.deepEqual(await states(), [
+        { code: "DUAL", state: "excluded" },
+        { code: "PREZZI", state: "excluded" },
+        { code: "VALIDA", state: "admitted" },
+      ]);
+
+      const [dual] = (await listReviewCases({ query: "DUAL" })).cases;
+      assert.equal(
+        await decideReviewCase({
+          id: dual.id,
+          action: "readmitted",
+          expectedDecisionId: null,
+          reviewer: "test",
+          reason: "Esaminato il vincolo di fornitura",
+        }),
+        "saved",
+      );
+      assert.deepEqual(await recheckCurrentCatalog("E"), {
+        fuel: "E",
+        day,
+        edition_id,
+        findingsAdded: 0,
+        exclusionsAdded: 0,
+      });
+      await importCatalog("2026-12-05", "E", current);
+      assert.deepEqual(await states(), [
+        { code: "DUAL", state: "admitted" },
+        { code: "PREZZI", state: "excluded" },
+        { code: "VALIDA", state: "admitted" },
+      ]);
+      assert.equal((await listReviewCases({ status: "all" })).total, 2);
+      assert.equal((await getReviewCase(dual.id))?.status, "readmitted");
     }),
 );
 

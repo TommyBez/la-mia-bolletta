@@ -8,8 +8,14 @@ import {
   checkCatalog,
   lastCatalogDates,
   notifyIncomplete,
+  recheckCatalogEdition,
 } from "./import-steps";
 import { reviewCatalogNotes } from "./review-notes";
+
+export async function recheckCatalogs() {
+  "use workflow";
+  return Promise.all(fuels.map((fuel) => recheckCatalogEdition(fuel)));
+}
 
 async function failedChecks(day: string, pending: readonly Fuel[], slot: Slot) {
   const results = await Promise.all(

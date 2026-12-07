@@ -93,6 +93,59 @@ test("l'errore sul prezzo o sulla data isola solo la singola offerta", () => {
   assert.deepEqual(offers[1].reasons, []);
 });
 
+test("OFFERTA_SINGOLA decide se si può sottoscrivere la sola fornitura, anche senza collegamento locale", () => {
+  const dual =
+    "<OffertaDual><OFFERTE_CONGIUNTE_EE>LUCE</OFFERTE_CONGIUNTE_EE></OffertaDual>";
+  for (const link of ["", dual]) {
+    const single = offer(link);
+    const bundled = single.replace(
+      "<OFFERTA_SINGOLA>SI",
+      "<OFFERTA_SINGOLA>NO",
+    );
+    const { offers } = parseOffers(wrap(single + bundled), "G");
+    assert.deepEqual(offers[0].reasons, []);
+    assert.equal(offers[1].reasons.length, 1);
+    assert.match(offers[1].reasons[0], /OFFERTA_SINGOLA=NO/);
+  }
+});
+
+test("due prezzi ordinari sono incompatibili solo per la stessa componente, unità, fascia, tipo e validità", () => {
+  const price = (amount: string, fields = "", unit = "04") =>
+    `<IntervalloPrezzi><UNITA_MISURA>${unit}</UNITA_MISURA><PREZZO>${amount}</PREZZO>${fields}</IntervalloPrezzi>`;
+  const component = (rows: string) =>
+    `<ComponenteImpresa>${rows}</ComponenteImpresa>`;
+  const inspect = (components: string) =>
+    parseOffers(wrap(offer(components)), "G").offers[0].reasons;
+  assert.deepEqual(inspect(component(price("0.05") + price("0.20"))), [
+    "ComponenteImpresa[2]/IntervalloPrezzi[1] e [2]: prezzi ordinari incompatibili 0.05 e 0.2 (UNITA_MISURA=04)",
+  ]);
+  assert.deepEqual(inspect(component(price("0.108") + price("0.1080"))), []);
+  assert.deepEqual(
+    inspect(component(price("0.05")) + component(price("0.20"))),
+    [],
+  );
+  for (const other of [
+    price("0.20", "", "01"),
+    price("0.20", "<FASCIA_COMPONENTE>F1</FASCIA_COMPONENTE>"),
+    price("0.20", "<TIPO_PREZZO>01</TIPO_PREZZO>"),
+    price("0.20", "<CONSUMO_DA>501</CONSUMO_DA>"),
+    price("0.20", "<PeriodoValidita><DURATA>2</DURATA></PeriodoValidita>"),
+  ]) {
+    assert.deepEqual(inspect(component(price("0.05") + other)), []);
+  }
+  const months = (...values: string[]) =>
+    `<PeriodoValidita>${values.map((month) => `<MESE_VALIDITA>${month}</MESE_VALIDITA>`).join("")}</PeriodoValidita>`;
+  const winter = price("0.05", months("01", "02"));
+  assert.match(
+    inspect(component(winter + price("0.20", months("02", "01"))))[0],
+    /prezzi ordinari incompatibili/,
+  );
+  assert.deepEqual(
+    inspect(component(winter + price("0.20", months("03", "04")))),
+    [],
+  );
+});
+
 test("il prezzo ordinario, la fascia e il periodo delimitano gli scaglioni da confrontare", () => {
   const tier = (low: number, high: number, value: string) =>
     `<IntervalloPrezzi><CONSUMO_DA>${low}</CONSUMO_DA><CONSUMO_A>${high}</CONSUMO_A><PREZZO>${value}</PREZZO><UNITA_MISURA>04</UNITA_MISURA></IntervalloPrezzi>`;

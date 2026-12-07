@@ -1,14 +1,7 @@
-import { createHash } from "node:crypto";
 import { and, eq, inArray, sql } from "drizzle-orm";
-import {
-  exclusions,
-  findings,
-  offers,
-  presences,
-  revisions,
-  sections,
-} from "../db/schema";
+import { offers, presences, revisions, sections } from "../db/schema";
 import type { CatalogTransaction } from "./catalog-transaction";
+import { storeEditionFindings } from "./edition-findings";
 import type { Fuel } from "./fuel";
 import type { ParsedOffer } from "./parse";
 
@@ -122,7 +115,7 @@ async function storeRevisions(
   );
 
   const editionRows: (typeof presences.$inferInsert)[] = [];
-  const evidence: (typeof findings.$inferInsert)[] = [];
+  const checks = [];
   const newSections: (typeof sections.$inferInsert)[] = [];
   for (const { offerId, offer, conflicting } of observed) {
     const revisionId = ids.get(revisionKey(offerId, offer.fingerprint));
@@ -139,12 +132,7 @@ async function storeRevisions(
       reasons.add(
         "Versioni discordanti della stessa offerta nella stessa edizione",
       );
-    for (const reason of reasons)
-      evidence.push({
-        ...presence,
-        reasonHash: createHash("sha256").update(reason).digest("hex"),
-        reason,
-      });
+    if (reasons.size) checks.push({ ...presence, reasons });
   }
 
   // One JSONB parameter avoids a PostgreSQL bind parameter per field in the XML tree.
@@ -157,22 +145,7 @@ async function storeRevisions(
     `);
   }
   await tx.insert(presences).values(editionRows);
-  for (const rows of batches(evidence, 1000)) {
-    await tx.insert(findings).values(rows);
-    if (applyExclusions) {
-      await tx
-        .insert(exclusions)
-        .values(
-          rows.map(({ offerId, reasonHash, editionId, revisionId }) => ({
-            offerId,
-            reasonHash,
-            editionId,
-            revisionId,
-          })),
-        )
-        .onConflictDoNothing();
-    }
-  }
+  await storeEditionFindings(tx, checks, applyExclusions);
 }
 
 export async function storeEditionOffers(
